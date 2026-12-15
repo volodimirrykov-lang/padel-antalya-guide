@@ -34,3 +34,15 @@ def disclosure_html(lang):
     """<p class="v7-disclosure"> на языке страницы; неизвестный язык — en."""
     text = DISCLOSURE.get(lang) or DISCLOSURE["en"]
     return f'<p class="v7-disclosure" role="note" style="{STYLE}">{escape(text, quote=False)}</p>'
+
+
+# Метка «наш клуб» на карточке V7 — строка выше обещает её (CMO 15.12 21:05, PR #3).
+OUR_CLUB = {"en": "Our club", "tr": "Kendi kulübümüz", "ru": "Наш клуб", "uk": "Наш клуб",
+            "de": "Unser Club", "pl": "Nasz klub", "fr": "Notre club", "es": "Nuestro club"}
+
+
+def our_club_tag(lang):
+    """Бейдж для карточки своего клуба; неизвестный язык — en."""
+    text = OUR_CLUB.get(lang) or OUR_CLUB["en"]
+    return (f'<span class="tag v7-our-club" style="background:#0a7e7b;color:#fff">'
+            f'{escape(text, quote=False)}</span>')

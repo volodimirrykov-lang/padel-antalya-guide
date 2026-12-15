@@ -17,7 +17,7 @@ DATA = json.load(open(Path(__file__).parent / "clubs_data.json"))
 CLUBS = DATA["clubs"]
 MFR = DATA["manufacturer_note"]
 import datetime as _dt
-from disclosure import disclosure_html  # sezon-3m-06 Э5: строка раскрытия до заголовка
+from disclosure import disclosure_html, our_club_tag  # sezon-3m-06 Э5: строка раскрытия до заголовка
 DATE = _dt.date.today().isoformat()  # штамп билда (weekly_refresh реально пересобирает контент)
 
 # Languages: code -> (html lang, dir path '' for root, native name)
@@ -300,7 +300,11 @@ def club_card(club, t, lang="en"):
     tr = "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in rows)
     cls = "card top" if club.get("primary") else "card"
     tag = f'<span class="tag">{esc(club["area"])}</span> <span class="tag">{esc(club["type"])}</span>'
-    return f'<div class="{cls}"><h3>{esc(club["name"])} {tag}</h3><table>{tr}</table></div>'
+    if club.get("primary"):   # свой клуб помечен «наш клуб» — так обещает строка раскрытия (sezon-3m-06 Э5)
+        tag = our_club_tag(lang) + " " + tag
+    # pd-gate: allow — у V7 в карточке публичный WhatsApp клуба (номер компании, не ПД); метка в той же строке HTML
+    note = "<!-- pd-gate: allow публичный номер компании V7 -->" if club.get("primary") else ""
+    return f'<div class="{cls}"><h3>{esc(club["name"])} {tag}</h3><table>{tr}</table></div>{note}'
 
 
 def _location_node(c):
