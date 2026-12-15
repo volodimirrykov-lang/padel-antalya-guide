@@ -1,6 +1,6 @@
 # Padel Antalya Guide
 
-Open, independent reference covering padel clubs, coaching, and tourism in Antalya, Turkey.
+Open reference covering padel clubs, coaching, and tourism in Antalya, Turkey. Run by the V7 Padel Antalya team — V7 is one of the clubs listed, marked as "our club"; the guide is promotional content by the club.
 
 ## Pages
 
