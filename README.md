@@ -24,8 +24,8 @@ Contributions from any source are welcome provided they meet the standards below
 ## Editorial standards
 
 - **Verifiable** — claims should be checkable via public sources (official directories, mapping services, app stores, public websites).
-- **Neutral** — clubs listed by district. No "best" or "premier" claims without independent third-party citation.
-- **No promotion** — this guide does not promote any specific club. All clubs with verifiable Antalya operations may be listed.
+- **Same rules for every club** — clubs listed by district. No "best" or "premier" claims without independent third-party citation, including for V7.
+- **Disclosed** — this guide is promotional content by V7 Padel Antalya, and every page says so at the top. All clubs with verifiable Antalya operations may be listed, described by the same criteria.
 
 ## License
 
