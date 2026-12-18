@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Сужает исключение «phone» из .pd-gate.json до одного номера — публичного телефона клуба.
+
+Общие ворота ПД (v7-pd-scan) снимают вид «phone» для пути целиком, значение они не проверяют.
+Здесь на этих же путях допускается только номер V7 из src/clubs_data.json; любой другой — отказ.
+Запуск: check_phones.py [--staged | --selftest]. Без флага читает рабочую копию.
+Вызывает .git-hooks/pre-commit (глобальный хук V7 запускает его сам).
+"""
+import fnmatch
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+# Те же три вида номеров, что в tools/pd_gate.py бэкенда.
+PHONES = [
+    re.compile(r"(?<![\w+])\+\d[\d ()-]{8,18}\d(?!\d)(?![.,]\d)"),
+    re.compile(r"(?<!\d)0\s?5\d{2}[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)"),
+    re.compile(r"(?<![\w+])(?:90\s?5\d{2}|380\s?\d{2}|7\s?9\d{2}|44\s?7\d{3}|49\s?1[5-7]\d)"
+               r"[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2,3}(?![\d\w])"),
+]
+
+
+def digits(s):
+    d = re.sub(r"\D", "", s)
+    return "9" + d if len(d) == 11 and d.startswith("05") else d
+
+
+def foreign(text, club):
+    """Номера в тексте, кроме номера клуба (только последние 2 цифры — полный номер не печатаем)."""
+    return ["…" + digits(m.group(0))[-2:] for p in PHONES for m in p.finditer(text)
+            if digits(m.group(0)) != club]
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout
+
+
+def main(staged):
+    read = (lambda p: git("show", f":{p}")) if staged else (lambda p: (ROOT / p).read_text(encoding="utf-8"))
+    club = digits(next(c["phone"] for c in json.loads(read("src/clubs_data.json"))["clubs"]
+                       if c.get("phone") and "V7" in json.dumps(c, ensure_ascii=False)))
+    globs = [g for r in json.loads(read(".pd-gate.json"))["allow"] if "phone" in r["kinds"] for g in r["paths"]]
+    files = [f for f in git("ls-files").splitlines() if any(fnmatch.fnmatch(f, g) for g in globs)]
+    bad = [(f, x) for f in files for x in foreign(read(f), club)]
+    for f, x in bad:
+        print(f"ОТКАЗ: {f}: номер {x} — не номер клуба", file=sys.stderr)
+    print(f"check_phones: файлов {len(files)}, чужих номеров {len(bad)}")
+    return 1 if bad or not files else 0
+
+
+def selftest():
+    club = "90" + "5" + "0" * 9
+    other = "90" + "5" + "0" * 8 + "1"
+    plus = lambda d: f"+{d[:2]} {d[2:5]} {d[5:8]} {d[8:]}"
+    assert foreign(f"{plus(club)} wa.me/{club}?text=a 0{club[2:]}", club) == []
+    assert len(foreign(plus(other), club)) == 1
+    assert len(foreign(f"wa.me/{other}?text=a", club)) == 1
+    assert len(foreign(f"0{other[2:]}", club)) == 1
+    assert foreign("3.100 TL, 2026-12-18", club) == []
+    print("selftest OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(selftest() if "--selftest" in sys.argv else main("--staged" in sys.argv))
