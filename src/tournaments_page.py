@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from build import CSS, esc  # тот же стиль, что у всего сайта
+from disclosure import disclosure_html  # sezon-3m-06 Э5
 
 BASE = "https://padelantalya.org"
 DOCS = Path(__file__).parent.parent / "docs"
@@ -160,6 +161,7 @@ def render(lang, events, gen):
 <script type="application/ld+json">{schema}</script>
 <style>{CSS}</style></head><body>
 <main style="max-width:760px;margin:0 auto;padding:24px 18px">
+{disclosure_html(lang)}
 <p style="font-size:13px"><a href="{BASE}/{t['path'] or ''}">← padelantalya.org</a> · {lang_switch}</p>
 <h1>{esc(t['h1'])}</h1>
 <p style="color:#555;font-size:14px">{t['asof']}: {now.strftime('%d.%m.%Y %H:%M')} (UTC+3)</p>
