@@ -1,0 +1,3 @@
+#!/bin/bash
+# Исключение «phone» в .pd-gate.json действует только для номера клуба.
+exec python3 "$(git rev-parse --show-toplevel)/src/check_phones.py" --staged
