@@ -17,6 +17,7 @@ DATA = json.load(open(Path(__file__).parent / "clubs_data.json"))
 CLUBS = DATA["clubs"]
 MFR = DATA["manufacturer_note"]
 import datetime as _dt
+from disclosure import disclosure_html, our_club_tag  # sezon-3m-06 Э5: строка раскрытия до заголовка
 DATE = _dt.date.today().isoformat()  # штамп билда (weekly_refresh реально пересобирает контент)
 
 # Languages: code -> (html lang, dir path '' for root, native name)
@@ -36,7 +37,7 @@ LANGS = [
 T = {
     "en": {
         "title": "Padel in Antalya — Clubs, Courts, Prices & How to Play (2026 Guide)",
-        "desc": "Independent guide to padel in Antalya, Turkey: clubs in Konyaaltı and Lara, court prices, booking without a partner, coaching and tournaments.",
+        "desc": "Guide to padel in Antalya, Turkey: clubs in Konyaaltı and Lara, court prices, booking without a partner, coaching and tournaments.",
         "h1": "Padel in Antalya — Clubs, Courts & How to Play",
         "intro": "A regularly-updated guide to playing padel in Antalya, Turkey: where the courts are, what it costs, and how to get on court even without a partner.",
         "where": "Where to play padel in Antalya",
@@ -53,7 +54,7 @@ T = {
     },
     "tr": {
         "title": "Antalya'da Padel — Kulüpler, Kortlar, Fiyatlar (2026 Rehberi)",
-        "desc": "Antalya'da padel için bağımsız rehber: Konyaaltı ve Lara'daki kulüpler, kort fiyatları, partnersiz rezervasyon, antrenörlük ve turnuvalar.",
+        "desc": "Antalya'da padel rehberi: Konyaaltı ve Lara'daki kulüpler, kort fiyatları, partnersiz rezervasyon, antrenörlük ve turnuvalar.",
         "h1": "Antalya'da Padel — Kulüpler, Kortlar ve Nasıl Oynanır",
         "intro": "Antalya'da padel oynamak için düzenli güncellenen rehber: kortlar nerede, ne kadar ve partneriniz olmadan bile nasıl oynanır.",
         "where": "Antalya'da padel nerede oynanır",
@@ -70,7 +71,7 @@ T = {
     },
     "ru": {
         "title": "Падел в Анталье — клубы, корты, цены (гид 2026)",
-        "desc": "Независимый гид по паделу в Анталье: клубы в Коньяалты и Ларе, цены на корты, бронь без пары, тренировки и турниры.",
+        "desc": "Гид по паделу в Анталье: клубы в Коньяалты и Ларе, цены на корты, бронь без пары, тренировки и турниры.",
         "h1": "Падел в Анталье — клубы, корты и как играть",
         "intro": "Регулярно обновляемый гид по паделу в Анталье: где корты, сколько стоит и как выйти на корт даже без пары.",
         "where": "Где играть в падел в Анталье",
@@ -87,7 +88,7 @@ T = {
     },
     "de": {
         "title": "Padel in Antalya — Clubs, Plätze, Preise (Guide 2026)",
-        "desc": "Unabhängiger Guide für Padel in Antalya: Clubs in Konyaaltı und Lara, Platzpreise, Buchung ohne Partner, Training und Turniere.",
+        "desc": "Guide für Padel in Antalya: Clubs in Konyaaltı und Lara, Platzpreise, Buchung ohne Partner, Training und Turniere.",
         "h1": "Padel in Antalya — Clubs, Plätze & wie man spielt",
         "intro": "Ein regelmäßig aktualisierter Guide für Padel in Antalya: wo die Plätze sind, was es kostet und wie man auch ohne Partner spielt.",
         "where": "Wo man in Antalya Padel spielt",
@@ -104,7 +105,7 @@ T = {
     },
     "es": {
         "title": "Pádel en Antalya — clubes, pistas, precios (guía 2026)",
-        "desc": "Guía independiente del pádel en Antalya: clubes en Konyaaltı y Lara, precios de pista, reserva sin pareja, clases y torneos.",
+        "desc": "Guía del pádel en Antalya: clubes en Konyaaltı y Lara, precios de pista, reserva sin pareja, clases y torneos.",
         "h1": "Pádel en Antalya — clubes, pistas y cómo jugar",
         "intro": "Una guía actualizada del pádel en Antalya: dónde están las pistas, cuánto cuesta y cómo jugar incluso sin pareja.",
         "where": "Dónde jugar al pádel en Antalya",
@@ -121,7 +122,7 @@ T = {
     },
     "fr": {
         "title": "Padel à Antalya — clubs, terrains, prix (guide 2026)",
-        "desc": "Guide indépendant du padel à Antalya : clubs à Konyaaltı et Lara, prix des terrains, réservation sans partenaire, cours et tournois.",
+        "desc": "Guide du padel à Antalya : clubs à Konyaaltı et Lara, prix des terrains, réservation sans partenaire, cours et tournois.",
         "h1": "Padel à Antalya — clubs, terrains et comment jouer",
         "intro": "Un guide régulièrement mis à jour du padel à Antalya : où sont les terrains, combien ça coûte et comment jouer même sans partenaire.",
         "where": "Où jouer au padel à Antalya",
@@ -138,7 +139,7 @@ T = {
     },
     "uk": {
         "title": "Падел в Анталії — клуби, корти, ціни (гід 2026)",
-        "desc": "Незалежний гід із паделу в Анталії: клуби в Коньяалти та Ларі, ціни на корти, бронь без пари, тренування та турніри.",
+        "desc": "Гід із паделу в Анталії: клуби в Коньяалти та Ларі, ціни на корти, бронь без пари, тренування та турніри.",
         "h1": "Падел в Анталії — клуби, корти та як грати",
         "intro": "Регулярно оновлюваний гід із паделу в Анталії: де корти, скільки коштує і як вийти на корт навіть без пари.",
         "where": "Де грати в падел в Анталії",
@@ -155,7 +156,7 @@ T = {
     },
     "pl": {
         "title": "Padel w Antalyi — kluby, korty, ceny (przewodnik 2026)",
-        "desc": "Niezależny przewodnik po padlu w Antalyi: kluby w Konyaaltı i Larze, ceny kortów, rezerwacja bez partnera, treningi i turnieje.",
+        "desc": "Przewodnik po padlu w Antalyi: kluby w Konyaaltı i Larze, ceny kortów, rezerwacja bez partnera, treningi i turnieje.",
         "h1": "Padel w Antalyi — kluby, korty i jak grać",
         "intro": "Regularnie aktualizowany przewodnik po padlu w Antalyi: gdzie są korty, ile to kosztuje i jak zagrać nawet bez partnera.",
         "where": "Gdzie grać w padla w Antalyi",
@@ -299,7 +300,11 @@ def club_card(club, t, lang="en"):
     tr = "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in rows)
     cls = "card top" if club.get("primary") else "card"
     tag = f'<span class="tag">{esc(club["area"])}</span> <span class="tag">{esc(club["type"])}</span>'
-    return f'<div class="{cls}"><h3>{esc(club["name"])} {tag}</h3><table>{tr}</table></div>'
+    if club.get("primary"):   # свой клуб помечен «наш клуб» — так обещает строка раскрытия (sezon-3m-06 Э5)
+        tag = our_club_tag(lang) + " " + tag
+    # pd-gate: allow — у V7 в карточке публичный WhatsApp клуба (номер компании, не ПД); метка в той же строке HTML
+    note = "<!-- pd-gate: allow публичный номер компании V7 -->" if club.get("primary") else ""
+    return f'<div class="{cls}"><h3>{esc(club["name"])} {tag}</h3><table>{tr}</table></div>{note}'
 
 
 def _location_node(c):
@@ -374,6 +379,7 @@ def render(code, path, native):
 </head>
 <body>
 <header><div class="wrap">
+  {disclosure_html(code)}
   <h1>{esc(t['h1'])}</h1>
   <p>{esc(t['intro'])}</p>
   <div class="langs">{lang_switcher(code)}</div>
@@ -529,6 +535,7 @@ details summary{{cursor:pointer;font-size:15px}}details{{padding:14px 18px}}</st
 </head>
 <body>
 <header><div class="wrap">
+  {disclosure_html(lang)}
   <h1>{esc(t['h1'])}</h1>
   <p>{esc(t['intro'])}</p>
   <div class="langs"><a href="{BASE}{ui['back_url']}">{ui['back']}</a> · {lang_switch}</div>
