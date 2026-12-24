@@ -1,0 +1,84 @@
+"""Синк цен из registry: полная дневная цена проходит, неполная или пустая останавливает до записи."""
+import copy
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+M = {"court_60min": (2500, 625, 2200, 550), "court_90min": (3760, 940, 3300, 825), "court_120min": (5000, 1250, 4400, 1100)}
+ONE = {"court_60min": {"per_court": 2000, "per_person": 500}, "court_90min": {"per_court": 3000, "per_person": 750},
+       "court_120min": {"per_court": 4000, "per_person": 1000}}
+TWO = {k: {"per_court": c, "per_person": pp, "daytime": {"per_court": dc, "per_person": dp, "_until_hour": 17}}
+       for k, (c, pp, dc, dp) in M.items()}
+
+
+def run(tmp_path, pricing):
+    for name in ("sync_registry.py", "clubs_data.json"):
+        shutil.copy(SRC / name, tmp_path / name)
+    data = tmp_path / "clubs_data.json"
+    v7 = next(c for c in json.loads(data.read_text())["clubs"] if "V7" in c["name"])
+    # остальные факты равны текущим: проверяем только цены
+    reg = {"clubs": [{"club_id": "v7-antalya-1", "contacts": {"phone": v7["phone"], "instagram_main": v7["instagram"]},
+                      "identity": {"address": v7["address"]},
+                      "facility": {"hours": "08:00-23:30", "courts_count": 4}, "pricing_TRY": pricing}]}
+    (tmp_path / "registry.json").write_text(json.dumps(reg))
+    before = data.read_bytes()
+    r = subprocess.run([sys.executable, "sync_registry.py"], cwd=tmp_path, capture_output=True, text=True,
+                       env={**os.environ, "V7_REGISTRY": str(tmp_path / "registry.json")})
+    after = next(c for c in json.loads(data.read_text())["clubs"] if "V7" in c["name"])["pricing"]
+    return r, data.read_bytes() == before, after
+
+
+def test_one_price_as_today(tmp_path):
+    r, _, pricing = run(tmp_path, ONE)
+    assert r.returncode == 0, r.stderr
+    assert pricing["court_60"] == 2000 and "court_60_day" not in pricing
+
+
+def test_two_prices(tmp_path):
+    r, _, pricing = run(tmp_path, TWO)
+    assert r.returncode == 0, r.stderr
+    assert (pricing["court_60"], pricing["court_60_day"], pricing["court_120_day_pp"]) == (2500, 2200, 1100)
+
+
+def _all_empty(p):
+    for k in p:
+        p[k]["daytime"] = {}
+
+
+def _one_empty_rest_absent(p):
+    for k in p:
+        del p[k]["daytime"]
+    p["court_60min"]["daytime"] = {}
+
+
+def _one_missing(p):
+    del p["court_90min"]["daytime"]
+
+
+def _partial(p):
+    del p["court_90min"]["daytime"]["per_person"]
+
+
+def _other_hour(p):
+    for k in p:
+        p[k]["daytime"]["_until_hour"] = 18
+
+
+def _new_single_price(p):
+    for k in p:
+        del p[k]["daytime"]
+
+
+@pytest.mark.parametrize("spoil", [_all_empty, _one_empty_rest_absent, _one_missing, _partial, _other_hour, _new_single_price])
+def test_bad_daytime_stops_before_write(tmp_path, spoil):
+    p = copy.deepcopy(TWO)
+    spoil(p)
+    r, untouched, _ = run(tmp_path, p)
+    assert r.returncode != 0
+    assert untouched

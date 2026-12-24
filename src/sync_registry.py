@@ -65,10 +65,13 @@ price = (f"{p['court_60min']['per_court']} TL / 60 min "
 KEYS = {"60": "court_60min", "90": "court_90min", "120": "court_120min"}
 day = {m: p[k].get("daytime") for m, k in KEYS.items()}
 two = all(isinstance(v, dict) and v.get("per_court") and v.get("per_person") for v in day.values())
-if any(day.values()) and not two:
+if any("daytime" in p[k] for k in KEYS.values()) and not two:
     sys.exit("daytime в registry заполнен не на все длительности — цены гида не трогаю")
 if two and {v.get("_until_hour") for v in day.values()} != {17}:
     sys.exit("дневная цена в registry не до 17:00, а тексты гида написаны под 17:00 — цены не трогаю")
+# тексты под одну цену написаны с числами 2000/3000/4000; другая одна цена разошлась бы с ними
+if not two and [p[k]["per_court"] for k in KEYS.values()] != [2000, 3000, 4000]:
+    sys.exit("цена корта в registry сменилась без дневной цены, тексты гида к этому не готовы — цены не трогаю")
 if two:
     price = (f"{day['60']['per_court']} TL / 60 min weekdays before 17:00, "
              f"{p['court_60min']['per_court']} TL evenings and weekends "
