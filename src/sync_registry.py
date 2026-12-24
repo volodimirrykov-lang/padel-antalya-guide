@@ -72,12 +72,23 @@ if two and {v.get("_until_hour") for v in day.values()} != {17}:
 # тексты под одну цену написаны с числами 2000/3000/4000; другая одна цена разошлась бы с ними
 if not two and [p[k]["per_court"] for k in KEYS.values()] != [2000, 3000, 4000]:
     sys.exit("цена корта в registry сменилась без дневной цены, тексты гида к этому не готовы — цены не трогаю")
+# день начала цены обязан стоять рядом с ней: следующий после последнего дня прежней
+start = None
+if two:
+    last = {(p[k].get("_previous") or {}).get("last_day") for k in KEYS.values()}
+    try:
+        (last_day,) = last
+        start = _dt.date.fromisoformat(last_day) + _dt.timedelta(days=1)
+    except (TypeError, ValueError):
+        sys.exit("в registry нет единого последнего дня прежней цены корта — дату начала взять неоткуда, цены не трогаю")
+    if _today < start:
+        sys.exit(f"новая цена корта действует с {start:%d.%m.%Y}, сегодня ещё прежняя — цены не трогаю")
 if two:
     price = (f"{day['60']['per_court']} TL / 60 min weekdays before 17:00, "
-             f"{p['court_60min']['per_court']} TL evenings and weekends "
+             f"{p['court_60min']['per_court']} TL evenings, weekends and public holidays "
              f"({day['60']['per_person']} / {p['court_60min']['per_person']} TL pp for four); "
              f"90 min {day['90']['per_court']} / {p['court_90min']['per_court']} TL, "
-             f"2h {day['120']['per_court']} / {p['court_120min']['per_court']} TL")
+             f"2h {day['120']['per_court']} / {p['court_120min']['per_court']} TL, VAT included, from {start:%d.%m.%Y}")
 set_field("price", price)
 
 # структурные цены для авто-таблицы на странице цен (build.py, price-топик).
@@ -92,6 +103,7 @@ if two:
     for m in KEYS:
         pricing[f"court_{m}_day"] = day[m]["per_court"]
         pricing[f"court_{m}_day_pp"] = day[m]["per_person"]
+    pricing["valid_from"] = f"{start:%d.%m.%Y}"
 set_field("pricing", pricing)
 
 # instagram

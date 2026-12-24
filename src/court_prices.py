@@ -14,8 +14,8 @@ _SEP = {"en": ",", "tr": ".", "de": ".", "ru": " ", "uk": " ", "pl": " "}
 
 
 def two_prices(pricing):
-    """True, если в данных есть дневная цена на все три длительности."""
-    return bool(pricing) and all(pricing.get(f"court_{m}_day{s}")
+    """True, если в данных есть дата начала и дневная цена на все три длительности."""
+    return bool(pricing) and bool(pricing.get("valid_from")) and all(pricing.get(f"court_{m}_day{s}")
                                  for m in (60, 90, 120) for s in ("", "_pp"))
 
 

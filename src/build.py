@@ -460,17 +460,23 @@ PRICE_UI = {
 
 # заголовки колонок, когда у корта две цены
 PRICE_PERIODS = {
-    "en": ("Weekdays before 17:00", "Evenings and weekends", "per person"),
-    "tr": ("Hafta içi 17:00'ye kadar", "Akşam ve hafta sonu", "kişi başı"),
-    "ru": ("Будни до 17:00", "Вечер и выходные", "с человека"),
-    "de": ("Mo–Fr vor 17:00 Uhr", "Abends und am Wochenende", "pro Person"),
-    "pl": ("Dni robocze do 17:00", "Wieczory i weekendy", "od osoby"),
-    "uk": ("Будні до 17:00", "Вечір і вихідні", "з людини"),
+    "en": ("Weekdays before 17:00", "Evenings, weekends and public holidays", "per person",
+           "Prices include VAT and are valid from {d}. If a booking runs past 17:00, the price is calculated by time."),
+    "tr": ("Hafta içi 17:00'ye kadar", "Akşam, hafta sonu ve resmî tatil", "kişi başı",
+           "Fiyatlara KDV dahildir ve {d} tarihinden itibaren geçerlidir. Rezervasyon 17:00'den sonraya uzanıyorsa ücret saate göre hesaplanır."),
+    "ru": ("Будни до 17:00", "Вечер, выходные и праздники", "с человека",
+           "Цены с KDV, действуют с {d}. Если бронь переходит через 17:00, цена считается по времени."),
+    "de": ("Mo–Fr vor 17:00 Uhr", "Abends, am Wochenende und an Feiertagen", "pro Person",
+           "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
+    "pl": ("Dni robocze do 17:00", "Wieczory, weekendy i święta", "od osoby",
+           "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja przekracza 17:00, cena jest liczona według godzin."),
+    "uk": ("Будні до 17:00", "Вечір, вихідні та свята", "з людини",
+           "Ціни з KDV, діють з {d}. Якщо бронювання переходить через 17:00, ціна рахується за часом."),
 }
 
 
 def _two_price_table(pr, ui, lang):
-    day, eve, pp = PRICE_PERIODS.get(lang, PRICE_PERIODS["en"])
+    day, eve, pp, terms = PRICE_PERIODS.get(lang, PRICE_PERIODS["en"])
     cell = lambda k: (f'<td style="padding:7px 6px"><strong>{pr[k]} TL</strong>'
                       f'<br>{pr[k + "_pp"]} TL {pp}</td>')
     rows = "".join(f'<tr><td style="padding:7px 6px">{label}</td>{cell(k + "_day")}{cell(k)}</tr>'
@@ -480,7 +486,7 @@ def _two_price_table(pr, ui, lang):
             f'<thead><tr style="text-align:left;border-bottom:2px solid #ddd">'
             f'<th style="padding:8px 6px">{ui["dur"]}</th><th style="padding:8px 6px;white-space:normal">{day}</th>'
             f'<th style="padding:8px 6px;white-space:normal">{eve}</th></tr></thead><tbody>' + rows +
-            f'</tbody></table><p style="color:#555;font-size:14px">{ui["note"]}</p>')
+            f'</tbody></table><p style="color:#555;font-size:14px">{terms.format(d=pr["valid_from"])} {ui["note"]}</p>')
 
 
 def price_table(lang):

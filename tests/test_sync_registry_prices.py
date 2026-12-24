@@ -1,5 +1,6 @@
 """Синк цен из registry: полная дневная цена проходит, неполная или пустая останавливает до записи."""
 import copy
+import datetime as dt
 import json
 import os
 import shutil
@@ -13,7 +14,8 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 M = {"court_60min": (2500, 625, 2200, 550), "court_90min": (3760, 940, 3300, 825), "court_120min": (5000, 1250, 4400, 1100)}
 ONE = {"court_60min": {"per_court": 2000, "per_person": 500}, "court_90min": {"per_court": 3000, "per_person": 750},
        "court_120min": {"per_court": 4000, "per_person": 1000}}
-TWO = {k: {"per_court": c, "per_person": pp, "daytime": {"per_court": dc, "per_person": dp, "_until_hour": 17}}
+TWO = {k: {"per_court": c, "per_person": pp, "daytime": {"per_court": dc, "per_person": dp, "_until_hour": 17},
+           "_previous": {"last_day": "2026-12-24"}}
        for k, (c, pp, dc, dp) in M.items()}
 
 
@@ -44,6 +46,7 @@ def test_two_prices(tmp_path):
     r, _, pricing = run(tmp_path, TWO)
     assert r.returncode == 0, r.stderr
     assert (pricing["court_60"], pricing["court_60_day"], pricing["court_120_day_pp"]) == (2500, 2200, 1100)
+    assert pricing["valid_from"] == "25.12.2026"
 
 
 def _all_empty(p):
@@ -75,7 +78,21 @@ def _new_single_price(p):
         del p[k]["daytime"]
 
 
-@pytest.mark.parametrize("spoil", [_all_empty, _one_empty_rest_absent, _one_missing, _partial, _other_hour, _new_single_price])
+def _no_start(p):
+    for k in p:
+        del p[k]["_previous"]
+
+
+def _different_start(p):
+    p["court_90min"]["_previous"]["last_day"] = "2026-12-20"
+
+
+def _not_yet(p):
+    for k in p:
+        p[k]["_previous"]["last_day"] = dt.date.today().isoformat()
+
+
+@pytest.mark.parametrize("spoil", [_no_start, _different_start, _not_yet, _all_empty, _one_empty_rest_absent, _one_missing, _partial, _other_hour, _new_single_price])
 def test_bad_daytime_stops_before_write(tmp_path, spoil):
     p = copy.deepcopy(TWO)
     spoil(p)

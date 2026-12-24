@@ -11,7 +11,7 @@ import court_prices as cp  # noqa: E402
 ONE = {"court_60": 2000, "court_60_pp": 500, "court_90": 3000, "court_90_pp": 750, "court_120": 4000, "court_120_pp": 1000}
 TWO = {"court_60": 2500, "court_60_pp": 625, "court_90": 3760, "court_90_pp": 940, "court_120": 5000, "court_120_pp": 1250,
        "court_60_day": 2200, "court_60_day_pp": 550, "court_90_day": 3300, "court_90_day_pp": 825,
-       "court_120_day": 4400, "court_120_day_pp": 1100}
+       "court_120_day": 4400, "court_120_day_pp": 1100, "valid_from": "01.01.2027"}
 OLD_PRICE = re.compile(r"(?<![\d.,])(?<!\d )(?:[234][., ]?000|500)(?= ?(?:TL|₺))")
 
 
@@ -36,6 +36,16 @@ def test_one_price_leaves_text_untouched():
 def test_partial_daytime_leaves_text_untouched():
     part = {k: v for k, v in TWO.items() if k != "court_90_day_pp"}
     assert all(cp.apply(s, part) == s for s in TOPICS)
+
+
+def test_no_start_date_leaves_text_untouched():
+    undated = {k: v for k, v in TWO.items() if k != "valid_from"}
+    assert all(cp.apply(s, undated) == s for s in TOPICS)
+
+
+def test_every_evening_price_names_holidays():
+    word = {"en": "public holidays", "tr": "resmî tatil", "ru": "праздники", "uk": "свята", "de": "Feiertag", "pl": "święta"}
+    assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and word[p["lang"]] not in p["new"]] == []
 
 
 def test_every_phrase_is_still_in_topics():
