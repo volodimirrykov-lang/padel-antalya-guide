@@ -17,6 +17,7 @@ DATA = json.load(open(Path(__file__).parent / "clubs_data.json"))
 CLUBS = DATA["clubs"]
 MFR = DATA["manufacturer_note"]
 import datetime as _dt
+import court_prices  # фразы под две цены корта, включаются дневной ценой из registry
 from disclosure import disclosure_html, our_club_tag  # sezon-3m-06 Э5: строка раскрытия до заголовка
 DATE = _dt.date.today().isoformat()  # штамп билда (weekly_refresh реально пересобирает контент)
 
@@ -431,7 +432,8 @@ def _fill_facts(text):
     который синкается из registry — литералы в topics.json запрещены pre-commit hook'ом)."""
     v7 = next(c for c in CLUBS if "V7" in c["name"])
     hours_range = v7.get("hours", "").replace(" daily", "")
-    return text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
+    text = text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
+    return court_prices.apply(text, v7.get("pricing"))
 
 
 PRICE_UI = {
@@ -456,6 +458,31 @@ PRICE_UI = {
 }
 
 
+# заголовки колонок, когда у корта две цены
+PRICE_PERIODS = {
+    "en": ("Weekdays before 17:00", "Evenings and weekends", "per person"),
+    "tr": ("Hafta içi 17:00'ye kadar", "Akşam ve hafta sonu", "kişi başı"),
+    "ru": ("Будни до 17:00", "Вечер и выходные", "с человека"),
+    "de": ("Mo–Fr vor 17:00 Uhr", "Abends und am Wochenende", "pro Person"),
+    "pl": ("Dni robocze do 17:00", "Wieczory i weekendy", "od osoby"),
+    "uk": ("Будні до 17:00", "Вечір і вихідні", "з людини"),
+}
+
+
+def _two_price_table(pr, ui, lang):
+    day, eve, pp = PRICE_PERIODS.get(lang, PRICE_PERIODS["en"])
+    cell = lambda k: (f'<td style="padding:7px 6px"><strong>{pr[k]} TL</strong>'
+                      f'<br>{pr[k + "_pp"]} TL {pp}</td>')
+    rows = "".join(f'<tr><td style="padding:7px 6px">{label}</td>{cell(k + "_day")}{cell(k)}</tr>'
+                   for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")))
+    return (f'<h2 style="margin-top:6px">{ui["cap"]}</h2>'
+            f'<table style="width:100%;border-collapse:collapse;margin:10px 0 6px">'
+            f'<thead><tr style="text-align:left;border-bottom:2px solid #ddd">'
+            f'<th style="padding:8px 6px">{ui["dur"]}</th><th style="padding:8px 6px;white-space:normal">{day}</th>'
+            f'<th style="padding:8px 6px;white-space:normal">{eve}</th></tr></thead><tbody>' + rows +
+            f'</tbody></table><p style="color:#555;font-size:14px">{ui["note"]}</p>')
+
+
 def price_table(lang):
     """Авто-таблица цен из clubs_data.pricing (синк из registry). Нет pricing — нет таблицы."""
     v7 = next((c for c in CLUBS if c.get("primary")), None)
@@ -463,6 +490,8 @@ def price_table(lang):
     if not pr:
         return ""
     ui = PRICE_UI.get(lang, PRICE_UI["en"])
+    if court_prices.two_prices(pr):
+        return _two_price_table(pr, ui, lang)
     rows = ""
     for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")):
         rows += (f'<tr><td style="padding:7px 6px">{label}</td>'

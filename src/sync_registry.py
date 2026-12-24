@@ -8,10 +8,10 @@
 
 Запуск: перед build.py в weekly_refresh.sh
 """
-import json, sys
+import json, os, sys
 from pathlib import Path
 
-REG = Path("/home/user/projects/v7padel-site/data/clubs/registry.json")
+REG = Path(os.environ.get("V7_REGISTRY") or "/home/user/projects/v7padel-site/data/clubs/registry.json")
 CD = Path(__file__).parent / "clubs_data.json"
 
 reg = json.load(open(REG))
@@ -61,16 +61,35 @@ price = (f"{p['court_60min']['per_court']} TL / 60 min "
          f"(≈{p['court_60min']['per_person']} TL pp for four), "
          f"{p['court_90min']['per_court']} TL / 90 min, "
          f"{p['court_120min']['per_court']} TL / 2h")
+# с 2027 года у корта две цены: дневная лежит в daytime (будни до _until_hour), основная — вечер и выходные
+KEYS = {"60": "court_60min", "90": "court_90min", "120": "court_120min"}
+day = {m: p[k].get("daytime") for m, k in KEYS.items()}
+two = all(isinstance(v, dict) and v.get("per_court") and v.get("per_person") for v in day.values())
+if any(day.values()) and not two:
+    sys.exit("daytime в registry заполнен не на все длительности — цены гида не трогаю")
+if two and {v.get("_until_hour") for v in day.values()} != {17}:
+    sys.exit("дневная цена в registry не до 17:00, а тексты гида написаны под 17:00 — цены не трогаю")
+if two:
+    price = (f"{day['60']['per_court']} TL / 60 min weekdays before 17:00, "
+             f"{p['court_60min']['per_court']} TL evenings and weekends "
+             f"({day['60']['per_person']} / {p['court_60min']['per_person']} TL pp for four); "
+             f"90 min {day['90']['per_court']} / {p['court_90min']['per_court']} TL, "
+             f"2h {day['120']['per_court']} / {p['court_120min']['per_court']} TL")
 set_field("price", price)
 
 # структурные цены для авто-таблицы на странице цен (build.py, price-топик).
 # Отдельными полями, а не строкой: таблица рендерится из чисел, при смене прайса
 # в registry обновится сама следующим build'ом.
-set_field("pricing", {
+pricing = {
     "court_60": p["court_60min"]["per_court"], "court_60_pp": p["court_60min"]["per_person"],
     "court_90": p["court_90min"]["per_court"], "court_90_pp": p["court_90min"]["per_person"],
     "court_120": p["court_120min"]["per_court"], "court_120_pp": p["court_120min"]["per_person"],
-})
+}
+if two:
+    for m in KEYS:
+        pricing[f"court_{m}_day"] = day[m]["per_court"]
+        pricing[f"court_{m}_day_pp"] = day[m]["per_person"]
+set_field("pricing", pricing)
 
 # instagram
 ig = club["contacts"].get("instagram_main", "").lstrip("@")

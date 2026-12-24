@@ -1,0 +1,49 @@
+"""Две цены корта: до смены прайса тексты прежние, после смены старых чисел нет."""
+import json
+import re
+import sys
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(SRC))
+import court_prices as cp  # noqa: E402
+
+ONE = {"court_60": 2000, "court_60_pp": 500, "court_90": 3000, "court_90_pp": 750, "court_120": 4000, "court_120_pp": 1000}
+TWO = {"court_60": 2500, "court_60_pp": 625, "court_90": 3760, "court_90_pp": 940, "court_120": 5000, "court_120_pp": 1250,
+       "court_60_day": 2200, "court_60_day_pp": 550, "court_90_day": 3300, "court_90_day_pp": 825,
+       "court_120_day": 4400, "court_120_day_pp": 1100}
+OLD_PRICE = re.compile(r"(?<![\d.,])(?<!\d )(?:[234][., ]?000|500)(?= ?(?:TL|₺))")
+
+
+def strings(x):
+    if isinstance(x, dict):
+        for v in x.values():
+            yield from strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from strings(v)
+    elif isinstance(x, str):
+        yield x
+
+
+TOPICS = list(strings(json.loads((SRC / "topics.json").read_text(encoding="utf-8"))))
+
+
+def test_one_price_leaves_text_untouched():
+    assert all(cp.apply(s, ONE) == s and cp.apply(s, None) == s for s in TOPICS)
+
+
+def test_partial_daytime_leaves_text_untouched():
+    part = {k: v for k, v in TWO.items() if k != "court_90_day_pp"}
+    assert all(cp.apply(s, part) == s for s in TOPICS)
+
+
+def test_every_phrase_is_still_in_topics():
+    assert [p["old"] for p in cp.PHRASES if not any(p["old"] in s for s in TOPICS)] == []
+
+
+def test_no_old_price_left_after_switch():
+    assert any(OLD_PRICE.search(s) for s in TOPICS)
+    out = [cp.apply(s, TWO) for s in TOPICS]
+    assert [s for s in out if OLD_PRICE.search(s)] == []
+    assert not any(re.search(r"\{[de]\d+p?\}", s) for s in out)
