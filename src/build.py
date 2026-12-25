@@ -432,8 +432,26 @@ def _fill_facts(text):
     v7 = next(c for c in CLUBS if "V7" in c["name"])
     hours_range = v7.get("hours", "").replace(" daily", "")
     hours_open, _, hours_close = hours_range.partition("–")
-    return (text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
+    text = (text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
             .replace("{hours_open}", hours_open).replace("{hours_close}", hours_close))
+    return _fill_prices(text, v7.get("pricing") or {})
+
+
+# Цена корта в текстах тем — подстановка из clubs_data.pricing (← registry), как телефон и часы
+# (владелец 25.12: «меняется в одном месте — меняется везде»). {court_60} — число без разделителя,
+# {court_60|,} — с разделителем тысяч «,» (так же «.», пробел, неразрывный пробел): разделитель
+# записан в самом токене, чтобы сборка была байт в байт как прежний текст на каждом языке.
+_PRICE_TOKEN = __import__("re").compile(r"\{(court_(?:60|90|120)(?:_pp)?)(?:\|([,. \u00a0\u202f]))?\}")
+
+
+def _fill_prices(text, pricing):
+    def num(m):
+        key, sep = m.group(1), m.group(2)
+        if key not in pricing:
+            raise SystemExit(f"в clubs_data.pricing нет {key} — цену в тексте не выдумываю")
+        n = int(pricing[key])
+        return f"{n:,}".replace(",", sep) if sep else str(n)
+    return _PRICE_TOKEN.sub(num, text)
 
 
 PRICE_UI = {
