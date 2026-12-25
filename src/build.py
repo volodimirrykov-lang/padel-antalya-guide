@@ -18,6 +18,7 @@ CLUBS = DATA["clubs"]
 MFR = DATA["manufacturer_note"]
 import datetime as _dt
 import court_prices  # фразы под две цены корта, включаются дневной ценой из registry
+from club_i18n import field as club_field  # поля карточки клуба на языке страницы
 import per_person  # цена «с человека» первой, корт ниже (владелец 25.12 20:57)
 from disclosure import disclosure_html, our_club_tag  # sezon-3m-06 Э5: строка раскрытия до заголовка
 DATE = _dt.date.today().isoformat()  # штамп билда (weekly_refresh реально пересобирает контент)
@@ -278,9 +279,9 @@ def wa_link(lang, code="HUB-GUIDE"):
 
 def club_card(club, t, lang="en"):
     L = t["lbl"]
-    rows = [(L["area"], club["area"]), (L["courts"], club["courts"])]
+    rows = [(L["area"], club["area"]), (L["courts"], club_field(club, "courts", lang))]
     if club.get("hours"):
-        rows.append((L["hours"], club["hours"]))
+        rows.append((L["hours"], club_field(club, "hours", lang)))
     # чужой клуб — ссылка на ЕГО номер; WhatsApp V7 с intake-кодом только у primary
     # (до 10.10 карточка Lara подписывала их номер, а вела в WhatsApp V7)
     if not club.get("phone"):
@@ -289,7 +290,7 @@ def club_card(club, t, lang="en"):
         phone_html = f' · <a href="{wa_link(lang)}" rel="nofollow">WhatsApp {club["phone"]}</a>'
     else:
         phone_html = f' · <a href="tel:{club["phone"].replace(" ", "")}" rel="nofollow">{club["phone"]}</a>'
-    rows.append((L["booking"], esc(club["booking"]) + phone_html))
+    rows.append((L["booking"], esc(club_field(club, "booking", lang)) + phone_html))
     price = per_person.line(lang, club.get("pricing")) if club.get("primary") else ""
     if price or club.get("price"):
         rows.append((L["price"], esc(price or club["price"])))
@@ -302,7 +303,7 @@ def club_card(club, t, lang="en"):
         rows.append((L["links"], " · ".join(links)))
     tr = "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in rows)
     cls = "card top" if club.get("primary") else "card"
-    tag = f'<span class="tag">{esc(club["area"])}</span> <span class="tag">{esc(club["type"])}</span>'
+    tag = f'<span class="tag">{esc(club["area"])}</span> <span class="tag">{esc(club_field(club, "type", lang))}</span>'
     if club.get("primary"):   # свой клуб помечен «наш клуб» — так обещает строка раскрытия (sezon-3m-06 Э5)
         tag = our_club_tag(lang) + " " + tag
     # pd-gate: allow — у V7 в карточке публичный WhatsApp клуба (номер компании, не ПД); метка в той же строке HTML
