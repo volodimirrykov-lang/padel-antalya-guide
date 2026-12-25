@@ -283,5 +283,60 @@
   "lang": "pl",
   "old": "Ceny w dużych tureckich miastach są zbliżone, a padel w Turcji jest tani jak na standardy europejskie.",
   "new": "Ceny w dużych tureckich miastach są zbliżone."
+ },
+ {
+  "lang": "es",
+  "old": "En V7 Padel Antalya una pista cuesta {court_60|.} TL por 60 minutos (unos {court_60_pp} TL por persona si jugáis cuatro), {court_90|.} TL por 90 minutos y {court_120|.} TL por 2 horas.",
+  "new": "En V7 Padel Antalya una pista cuesta {d60} TL por 60 minutos entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos ({d60p} y {e60p} TL por persona si jugáis cuatro). 90 minutos cuestan {d90} y {e90} TL, y 2 horas, {d120} y {e120} TL, IVA incluido."
+ },
+ {
+  "lang": "es",
+  "old": "En V7 Padel Antalya (Konyaaltı) una pista cuesta {court_60|.} TL por 60 minutos, {court_90|.} TL por 90 minutos y {court_120|.} TL por 2 horas.",
+  "new": "En V7 Padel Antalya (Konyaaltı) una pista cuesta {d60} TL por 60 minutos entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos; 90 minutos cuestan {d90} y {e90} TL, y 2 horas, {d120} y {e120} TL, IVA incluido."
+ },
+ {
+  "lang": "es",
+  "old": "Entre cuatro jugadores salen unos {court_60_pp} TL por persona y hora.",
+  "new": "Entre cuatro jugadores salen {d60p} o {e60p} TL por persona y hora."
+ },
+ {
+  "lang": "es",
+  "old": "En Antalya, la referencia verificada es V7 Padel: {court_60|.} TL la hora de pista, unos {court_60_pp} TL por persona jugando cuatro, bastante menos que en un club típico de Europa occidental.",
+  "new": "Un ejemplo de precio actual en Antalya, V7 Padel: la hora de pista cuesta {d60} TL entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos, es decir, {d60p} y {e60p} TL por persona jugando cuatro. IVA incluido."
+ },
+ {
+  "lang": "es",
+  "old": "Los precios son parecidos en las grandes ciudades turcas, y el pádel en Turquía es barato para los estándares europeos.",
+  "new": "Los precios son parecidos en las grandes ciudades turcas."
+ },
+ {
+  "lang": "es",
+  "old": "El club te confirmará la hora, el nivel y el precio de la pista (el mismo que un alquiler normal: {court_60|.} TL por 60 minutos, a repartir entre cuatro).",
+  "new": "El club te confirmará la hora, el nivel y el precio de la pista (el mismo que un alquiler normal: 60 minutos cuestan {d60} TL entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos, IVA incluido, a repartir entre cuatro)."
+ },
+ {
+  "lang": "es",
+  "old": "Los precios de las pistas en Turquía son bajos para los estándares europeos: en V7 una pista cuesta {court_60} TL la hora (unos {court_60_pp} TL por persona si jugáis cuatro).",
+  "new": "En V7 una pista cuesta {d60} TL la hora entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos ({d60p} y {e60p} TL por persona si jugáis cuatro), IVA incluido."
+ },
+ {
+  "lang": "es",
+  "old": "Como referencia verificada: V7 Padel Antalya cobra {court_60} TL por 60 minutos de pista (≈{court_60_pp} TL por persona jugando cuatro), {court_90} TL por 90 minutos y {court_120} TL por 2 horas, con palas y pelotas disponibles en el club.",
+  "new": "Un ejemplo de precio actual: en V7 Padel Antalya una pista cuesta {d60} TL por 60 minutos entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos ({d60p} y {e60p} TL por persona si jugáis cuatro). 90 minutos cuestan {d90} y {e90} TL, y 2 horas, {d120} y {e120} TL, IVA incluido. En el club hay palas y pelotas."
+ },
+ {
+  "lang": "es",
+  "old": "En V7 Padel Antalya una pista cuesta {court_60|.} TL por 60 minutos, {court_90|.} TL por 90 minutos y {court_120|.} TL por dos horas; es el precio por pista, a repartir entre hasta cuatro jugadores, así que salen unos {court_60_pp} TL por persona y hora.",
+  "new": "En V7 Padel Antalya una pista cuesta {d60} TL por 60 minutos entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos; 90 minutos cuestan {d90} y {e90} TL, y dos horas, {d120} y {e120} TL, IVA incluido. Es el precio por pista, a repartir entre hasta cuatro jugadores, así que salen {d60p} o {e60p} TL por persona y hora."
+ },
+ {
+  "lang": "es",
+  "old": "{court_60|.} TL por 60 minutos, {court_90|.} TL por 90 minutos y {court_120|.} TL por dos horas; es el precio por pista para hasta cuatro jugadores, unos {court_60_pp} TL por persona y hora.",
+  "new": "60 minutos cuestan {d60} TL entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos; 90 minutos, {d90} y {e90} TL, y dos horas, {d120} y {e120} TL, IVA incluido. Es el precio por pista para hasta cuatro jugadores: {d60p} o {e60p} TL por persona y hora."
+ },
+ {
+  "lang": "es",
+  "old": "El alquiler de pista va aparte: {court_60|.} TL la hora por pista, a repartir entre los jugadores.",
+  "new": "El alquiler de pista va aparte: la hora de pista cuesta {d60} TL entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos, IVA incluido, a repartir entre los jugadores."
  }
 ]

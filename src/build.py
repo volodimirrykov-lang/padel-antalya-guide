@@ -411,7 +411,7 @@ def render(code, path, native):
     return canonical
 
 
-TOPIC_LANGS = ["tr", "ru", "uk", "de", "pl"]  # de/pl добавлены 17.08: топ-2 и топ-4 туристов Антальи  # варианты помимо en; контент — ключи topic["tr"], topic["ru"], topic["uk"]
+TOPIC_LANGS = ["tr", "ru", "uk", "de", "pl", "es"]  # de/pl добавлены 17.08: топ-2 и топ-4 туристов Антальи  # варианты помимо en; контент — ключи topic["tr"], topic["ru"], topic["uk"]
 TOPIC_UI = {
     "en": {"back": "← Antalya padel guide", "back_url": "/", "see": 'See the full <a href="{home}">Antalya padel guide</a> for all clubs, prices and how to book.',
            "footer": "Padel Antalya Guide — maintained by the V7 Padel Antalya team · Facts last checked: {d}", "wa": "WhatsApp — book a court / ask a question"},
@@ -425,6 +425,8 @@ TOPIC_UI = {
            "footer": "Padel Antalya Guide — prowadzony przez zespół V7 Padel Antalya · Fakty sprawdzone: {d}", "wa": "WhatsApp — zarezerwuj kort / zadaj pytanie"},
     "uk": {"back": "← Гід із падела в Анталії", "back_url": "/uk/", "see": 'Усі клуби, ціни та бронювання — у <a href="{home}">гіді з падела в Анталії</a>.',
            "footer": "Padel Antalya Guide — веде команда V7 Padel Antalya · Факти перевірено: {d}", "wa": "WhatsApp — забронювати корт / поставити запитання"},
+    "es": {"back": "← Guía de pádel en Antalya", "back_url": "/es/", "see": 'Todos los clubes, precios y cómo reservar, en la <a href="{home}">guía de pádel en Antalya</a>.',
+           "footer": "Padel Antalya Guide — mantenida por el equipo de V7 Padel Antalya · Datos verificados: {d}", "wa": "WhatsApp — reservar pista / hacer una pregunta"},
 }
 
 def _fill_facts(text):
@@ -477,6 +479,9 @@ PRICE_UI = {
     "uk": {"cap": "V7 Padel Анталія — ціни на корти (TL)", "dur": "Тривалість", "court": "За корт", "pp": "З людини (4 гравці)",
            "rows": ["60 хвилин", "90 хвилин", "2 години"],
            "note": "Ціни за корт, а не з гравця. Ракетки та м'ячі є в клубі. Відсоткових знижок немає."},
+    "es": {"cap": "V7 Padel Antalya — precios de pista (TL)", "dur": "Duración", "court": "Por pista", "pp": "Por persona (4 jugadores)",
+           "rows": ["60 minutos", "90 minutos", "2 horas"],
+           "note": "Los precios son por pista, no por jugador. En el club hay palas y pelotas. Sin descuentos porcentuales."},
 }
 
 
@@ -494,6 +499,8 @@ PRICE_PERIODS = {
            "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja w dzień roboczy przekracza 17:00, cena jest liczona według godzin."),
     "uk": ("Будні до 17:00", "Будні з 17:00, вихідні та свята", "з людини",
            "Ціни з KDV, діють з {d}. Якщо в будні бронювання переходить через 17:00, ціна рахується за часом."),
+    "es": ("Entre semana antes de las 17:00", "Entre semana desde las 17:00, fines de semana y festivos", "por persona",
+           "Precios con IVA incluido, válidos desde el {d}. Si una reserva entre semana pasa de las 17:00, el precio se calcula según la franja horaria."),
 }
 
 

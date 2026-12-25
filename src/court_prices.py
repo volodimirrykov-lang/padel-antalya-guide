@@ -10,7 +10,7 @@ from pathlib import Path
 PHRASES = json.loads((Path(__file__).parent / "court_prices_2027.json").read_text(encoding="utf-8"))
 # длинные раньше: короткая турецкая фраза входит в длинную
 PHRASES.sort(key=lambda p: -len(p["old"]))
-_SEP = {"en": ",", "tr": ".", "de": ".", "ru": " ", "uk": " ", "pl": " "}
+_SEP = {"en": ",", "tr": ".", "de": ".", "ru": " ", "uk": " ", "pl": " ", "es": ".", "fr": "\u202f"}
 
 
 def two_prices(pricing):
