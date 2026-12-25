@@ -146,7 +146,31 @@ def test_verified_neighbor_on_kids_fails(nrepo):
 def test_neighbor_without_mark_fails(nrepo):
     clubs(nrepo, None)
     r = strict(nrepo)
-    assert r.returncode == 1 and "docs/index.html" in r.stderr
+    assert r.returncode == 1 and "docs/index.html" in r.stderr and "без отметки" in r.stderr
+
+
+def test_neighbor_without_mark_fails_even_if_not_on_pages(nrepo):
+    # номер соседа только в данных, на страницах его нет — всё равно явный отказ (Codex 25.12)
+    clubs(nrepo, None)
+    write(nrepo, "docs/index.html", f"<p>{CLUB}</p>")
+    r = strict(nrepo)
+    assert r.returncode == 1 and "без отметки" in r.stderr
+
+
+def test_own_club_by_exact_name_not_substring(nrepo):
+    # запись соседа, где встречается «V7», стоит первой — своим клубом она не становится
+    write(nrepo, "src/clubs_data.json", json.dumps({"clubs": [
+        {"name": "Сосед рядом с V7", "phone": NB_NEAR},
+        {"name": "V7 Padel Antalya", "phone": CLUB}]}))
+    write(nrepo, "docs/index.html", f"<p>{CLUB} сосед {NB_NEAR}</p>")
+    r = strict(nrepo)
+    assert r.returncode == 1 and "без отметки" in r.stderr
+
+
+def test_own_club_missing_fails(nrepo):
+    write(nrepo, "src/clubs_data.json", json.dumps({"clubs": [{"name": "V7 Padel", "phone": CLUB}]}))
+    r = strict(nrepo)
+    assert r.returncode == 1 and "ровно одна запись" in r.stderr
 
 
 def test_incomplete_mark_fails(nrepo):

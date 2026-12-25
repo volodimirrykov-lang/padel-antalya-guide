@@ -48,6 +48,7 @@ def digits(s):
 NEIGHBOR_PATHS = ["src/clubs_data.json", "docs/index.html"] + [
     f"docs/{lang}/index.html" for lang in ("de", "es", "fr", "pl", "ru", "tr", "uk")]
 VERIFIED_KEYS = ("date", "source", "by", "number")
+OWN_NAME = "V7 Padel Antalya"
 
 
 def foreign(text, club):
@@ -59,14 +60,21 @@ def foreign(text, club):
 
 
 def numbers(clubs):
-    """(номер V7, проверенные номера соседей, ошибки отметок)."""
-    v7 = next(c for c in clubs if c.get("phone") and "V7" in json.dumps(c, ensure_ascii=False))
+    """(номер V7, проверенные номера соседей, ошибки). Свой клуб — ровно одна запись с именем OWN_NAME
+    (Codex 25.12: не по подстроке «V7» во всей записи). Сосед с телефоном без отметки — явная ошибка,
+    а не надежда на то, что регулярка узнает номер на странице."""
+    own = [c for c in clubs if c.get("name") == OWN_NAME]
+    if len(own) != 1 or not own[0].get("phone"):
+        raise SystemExit(f"ОТКАЗ: src/clubs_data.json: нужна ровно одна запись «{OWN_NAME}» с phone, найдено {len(own)}")
+    v7 = own[0]
     ok, errors = set(), []
     for c in clubs:
-        pv = c.get("phone_verified")
-        if c is v7 or not c.get("phone") or pv is None:
+        if c is v7 or not c.get("phone"):
             continue
-        if not isinstance(pv, dict) or not all(str(pv.get(k) or "").strip() for k in VERIFIED_KEYS):
+        pv = c.get("phone_verified")
+        if pv is None:
+            errors.append(f"{c.get('name')}: phone без отметки phone_verified — убери номер или добавь отметку")
+        elif not isinstance(pv, dict) or not all(str(pv.get(k) or "").strip() for k in VERIFIED_KEYS):
             errors.append(f"{c.get('name')}: phone_verified неполная — нужны {', '.join(VERIFIED_KEYS)}")
         elif digits(str(pv["number"])) != digits(c["phone"]):
             errors.append(f"{c.get('name')}: phone_verified.number не совпадает с phone — обнови отметку")
