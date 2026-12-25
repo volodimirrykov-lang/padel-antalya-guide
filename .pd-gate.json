@@ -95,6 +95,35 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp и JSON-LD, clubs_data ← registry) на испанских страницах тем — тот же номер, что на en/tr/ru/uk/de/pl (сверено CMO 16.12), не персональные данные. Любой другой номер отклоняет src/check_phones.py. Growth 25.12, перевод тем на es"
+  },
+  {
+   "paths": [
+    "docs/fr/best-padel-antalya/index.html",
+    "docs/fr/padel-antalya-tourists/index.html",
+    "docs/fr/padel-court-prices-antalya/index.html",
+    "docs/fr/padel-lessons-antalya/index.html",
+    "docs/fr/padel-antalya-open-play/index.html",
+    "docs/fr/padel-tournaments-antalya/index.html",
+    "docs/fr/padel-in-turkey/index.html",
+    "docs/fr/padel-rules-how-to-play/index.html",
+    "docs/fr/padel-vs-tennis/index.html",
+    "docs/fr/padel-court-booking-antalya/index.html",
+    "docs/fr/indoor-padel-antalya/index.html",
+    "docs/fr/kids-padel-antalya/index.html",
+    "docs/fr/what-is-padel/index.html",
+    "docs/fr/padel-racket-ball-guide/index.html",
+    "docs/fr/padel-lara-antalya/index.html",
+    "docs/fr/padel-belek/index.html",
+    "docs/fr/padel-kemer/index.html",
+    "docs/fr/padel-side/index.html",
+    "docs/fr/padel-sarisu-antalya/index.html",
+    "docs/fr/konyaalti-padel-kortlari/index.html",
+    "docs/fr/english-speaking-padel-coach-antalya/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp и JSON-LD, clubs_data ← registry) на французских страницах тем — тот же номер, что на остальных языках (сверено CMO 16.12), не персональные данные. Любой другой номер отклоняет src/check_phones.py. Growth 25.12, перевод тем на fr"
   }
  ]
 }
