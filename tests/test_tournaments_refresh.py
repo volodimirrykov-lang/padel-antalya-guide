@@ -31,3 +31,17 @@ def test_new_event_changes_schedule():
 def test_stamp_is_snapshot_time_not_build_time():
     src = Path(tp.__file__).read_text()
     assert "now = gen.astimezone(ANTALYA)" in src
+
+
+def _e(slots, free):
+    return {"slots": slots, "free": free, "full": slots > 0 and free == 0}
+
+
+def test_places_shown_only_when_half_taken():
+    t = tp.L10N["ru"]
+    assert tp.status_text(_e(16, 15), t) == "запись открыта"
+    assert tp.status_text(_e(8, 5), t) == "запись открыта"
+    assert tp.status_text(_e(8, 4), t) == "Свободно мест: 4 из 8"
+    assert tp.status_text(_e(16, 2), t) == "Свободно мест: 2 из 16"
+    assert tp.status_text(_e(8, 0), t) == "мест нет"
+    assert tp.status_text(_e(0, 0), t) == "запись открыта"

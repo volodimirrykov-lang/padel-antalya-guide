@@ -166,8 +166,7 @@ def render(lang, events, gen):
         if dlabel != day:
             rows += f'<h2 style="margin:26px 0 6px">{esc(dlabel)}</h2>'
             day = dlabel
-        status = t["full"] if e["full"] else (
-            t["left"].format(n=e["free"], s=e["slots"]) if e["slots"] else t["open"])
+        status = status_text(e, t)
         badge = ("background:#fde8e8;color:#8a1f1f" if e["full"]
                  else "background:#e7f6ef;color:#116149")
         rows += (f'<div class="card" style="display:flex;justify-content:space-between;'
@@ -217,6 +216,16 @@ def schedule_changed(old, new):
     """Изменились события или их время (JSON-LD) — только тогда IndexNow, не на каждое место (CMO 25.12)."""
     a, b = SCHEMA.search(old), SCHEMA.search(new)
     return (a.group(0) if a else "") != (b.group(0) if b else "")
+
+
+def status_text(e, t):
+    """Число мест — только когда занята хотя бы половина; иначе «запись открыта» (Hub 25.12 21:32,
+    предложение CMO): «8 из 8 свободно» выглядит пустым турниром и не помогает записаться."""
+    if e["full"]:
+        return t["full"]
+    if e["slots"] and e["free"] * 2 <= e["slots"]:
+        return t["left"].format(n=e["free"], s=e["slots"])
+    return t["open"]
 
 
 def main():
