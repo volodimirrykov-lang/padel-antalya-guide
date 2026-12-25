@@ -84,6 +84,46 @@ L10N = {
            "asof": "Дані станом на", "none": "На найближчі 7 днів подій не заплановано — нові турніри анонсуються щотижня.",
            "how": "Як взяти участь", "how_text": "Місць небагато (8-12 гравців). Напишіть клубу у WhatsApp — персонал говорить українською, англійською та турецькою — або зареєструйтесь у застосунку racket.id.",
            "days": ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота", "Неділя"]},
+    "de": {"path": "de/", "title": "Padel-Turniere in Antalya diese Woche — Live-Spielplan",
+           "desc": "Live-Spielplan der Padel-Turniere, Americanos und Ranglistenspiele in Antalya diese Woche bei V7 Padel (Konyaaltı): Tage, Uhrzeiten und Anmeldestatus.",
+           "h1": "Padel-Turniere in Antalya — diese Woche",
+           "intro": "Aktuelle Liste der Padel-Turniere, Americanos und Ranglistenspiele in Antalya für die nächsten 7 Tage bei V7 Padel in Konyaaltı. Mehrmals täglich direkt aus dem Anmeldesystem aktualisiert.",
+           "open": "Anmeldung offen", "full": "ausgebucht — Warteliste über WhatsApp",
+           "cta": "Per WhatsApp nach einem Turnier fragen",
+           "wa_text": "Hallo! Ich interessiere mich für ein Padel-Turnier in Antalya diese Woche",
+           "asof": "Stand", "none": "In den nächsten 7 Tagen sind keine Events geplant — neue Turniere werden jede Woche angekündigt.",
+           "how": "So machst du mit", "how_text": "Die Plätze sind begrenzt (8–12 Spieler). Schreib dem Club per WhatsApp — das Team spricht Englisch, Türkisch und Russisch — oder melde dich in der App racket.id an.",
+           "days": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]},
+    "pl": {"path": "pl/", "title": "Turnieje padla w Antalyi w tym tygodniu — aktualny harmonogram",
+           "desc": "Aktualny harmonogram turniejów padla, americano i gier rankingowych w Antalyi w tym tygodniu w V7 Padel (Konyaaltı): dni, godziny i status zapisów.",
+           "h1": "Turnieje padla w Antalyi — ten tydzień",
+           "intro": "Aktualna lista turniejów padla, americano i gier rankingowych w Antalyi na najbliższe 7 dni w V7 Padel w Konyaaltı. Aktualizowana kilka razy dziennie prosto z systemu zapisów.",
+           "open": "zapisy otwarte", "full": "brak miejsc — lista rezerwowa przez WhatsApp",
+           "cta": "Zapytaj o turniej na WhatsAppie",
+           "wa_text": "Dzień dobry! Interesuje mnie turniej padla w Antalyi w tym tygodniu",
+           "asof": "Aktualizacja", "none": "Na najbliższe 7 dni nie zaplanowano wydarzeń — nowe turnieje ogłaszamy co tydzień.",
+           "how": "Jak wziąć udział", "how_text": "Liczba miejsc jest ograniczona (8–12 graczy). Napisz do klubu na WhatsAppie — obsługa mówi po angielsku, turecku i rosyjsku — albo zapisz się w aplikacji racket.id.",
+           "days": ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"]},
+    "es": {"path": "es/", "title": "Torneos de pádel en Antalya esta semana: calendario en directo",
+           "desc": "Calendario en directo de torneos de pádel, americanos y partidos de ranking en Antalya esta semana en V7 Padel (Konyaaltı): días, horas y estado de la inscripción.",
+           "h1": "Torneos de pádel en Antalya: esta semana",
+           "intro": "Lista en directo de torneos de pádel, americanos y partidos de ranking en Antalya para los próximos 7 días, en V7 Padel (Konyaaltı). Se actualiza varias veces al día directamente desde el sistema de inscripción.",
+           "open": "inscripción abierta", "full": "completo: lista de espera por WhatsApp",
+           "cta": "Preguntar por un torneo en WhatsApp",
+           "wa_text": "¡Hola! Me interesa un torneo de pádel en Antalya esta semana",
+           "asof": "Actualizado", "none": "No hay eventos previstos en los próximos 7 días; cada semana se anuncian torneos nuevos.",
+           "how": "Cómo apuntarse", "how_text": "Las plazas son limitadas (8–12 jugadores). Escribe al club por WhatsApp (el personal habla inglés, turco y ruso) o inscríbete en la app racket.id.",
+           "days": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]},
+    "fr": {"path": "fr/", "title": "Tournois de padel à Antalya cette semaine\u00a0: programme en direct",
+           "desc": "Programme en direct des tournois de padel, americanos et matchs classés à Antalya cette semaine chez V7 Padel (Konyaaltı)\u00a0: jours, horaires et état des inscriptions.",
+           "h1": "Tournois de padel à Antalya\u00a0: cette semaine",
+           "intro": "Liste en direct des tournois de padel, americanos et matchs classés à Antalya pour les 7 prochains jours, chez V7 Padel à Konyaaltı. Mise à jour plusieurs fois par jour directement depuis le système d'inscription.",
+           "open": "inscriptions ouvertes", "full": "complet\u00a0: liste d'attente sur WhatsApp",
+           "cta": "Se renseigner sur un tournoi sur WhatsApp",
+           "wa_text": "Bonjour\u00a0! Je voudrais des informations sur un tournoi de padel à Antalya cette semaine",
+           "asof": "Mise à jour", "colon": "\u00a0: ", "none": "Aucun événement prévu dans les 7 prochains jours\u00a0: de nouveaux tournois sont annoncés chaque semaine.",
+           "how": "Comment participer", "how_text": "Les places sont limitées (8 à 12 joueurs). Écrivez au club sur WhatsApp (l'équipe parle anglais, turc et russe) ou inscrivez-vous dans l'application racket.id.",
+           "days": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]},
 }
 
 
@@ -164,7 +204,7 @@ def render(lang, events, gen):
 {disclosure_html(lang)}
 <p style="font-size:13px"><a href="{BASE}/{t['path'] or ''}">← padelantalya.org</a> · {lang_switch}</p>
 <h1>{esc(t['h1'])}</h1>
-<p style="color:#555;font-size:14px">{t['asof']}: {now.strftime('%d.%m.%Y %H:%M')} (UTC+3)</p>
+<p style="color:#555;font-size:14px">{t['asof']}{t.get('colon', ': ')}{now.strftime('%d.%m.%Y %H:%M')} (UTC+3)</p>
 <p>{esc(t['intro'])}</p>
 {rows}
 <h2 style="margin-top:30px">{esc(t['how'])}</h2>

@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 python3 tournaments_page.py
 cd ..
 if ! git diff --quiet docs/; then
-    git add docs/tournaments-antalya-this-week docs/tr/tournaments-antalya-this-week \
-            docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week
+    # все языки страницы (en + tr ru uk de pl es fr) — список языков живёт в L10N tournaments_page.py
+    git add docs/tournaments-antalya-this-week docs/*/tournaments-antalya-this-week
     # --no-verify обходит хук SSoT из ~/bin (пока он считает цену реестра хардкодом); проверки гида
     # гоняем явно — номера и суммы, при ошибке set -e останавливает выкладку (Codex 25.12, #12)
     python3 src/check_phones.py --staged
