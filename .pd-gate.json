@@ -66,6 +66,56 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 и проверенный номер соседнего клуба Lara Padel Club (отметка phone_verified в clubs_data: Google Places 25.12, оставлен решением Hub 25.12 20:13; условия Security 20:19). Любой другой номер, номер без отметки или с несовпавшей отметкой отклоняет src/check_phones.py"
+  },
+  {
+   "paths": [
+    "docs/de/padel-antalya-open-play/index.html",
+    "docs/de/padel-antalya-tourists/index.html",
+    "docs/padel-antalya-open-play/index.html",
+    "docs/padel-antalya-tourists/index.html",
+    "docs/padel-belek/index.html",
+    "docs/padel-kemer/index.html",
+    "docs/padel-side/index.html",
+    "docs/pl/padel-antalya-open-play/index.html",
+    "docs/pl/padel-antalya-tourists/index.html",
+    "docs/ru/padel-antalya-open-play/index.html",
+    "docs/ru/padel-antalya-tourists/index.html",
+    "docs/ru/padel-belek/index.html",
+    "docs/ru/padel-kemer/index.html",
+    "docs/ru/padel-side/index.html",
+    "docs/tr/padel-antalya-open-play/index.html",
+    "docs/tr/padel-antalya-tourists/index.html",
+    "docs/tr/padel-belek/index.html",
+    "docs/tr/padel-kemer/index.html",
+    "docs/tr/padel-side/index.html",
+    "docs/uk/padel-antalya-open-play/index.html",
+    "docs/uk/padel-antalya-tourists/index.html",
+    "docs/uk/padel-belek/index.html",
+    "docs/uk/padel-kemer/index.html",
+    "docs/uk/padel-side/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya из clubs_data.json (primary, ← registry) в ссылке WhatsApp тем гида, не персональные данные. Раньше эти страницы коммитила только еженедельная пересборка. Любой другой номер отклоняет src/check_phones.py"
+  },
+  {
+   "paths": [
+    "docs/padel-lara-antalya/index.html",
+    "docs/ru/padel-lara-antalya/index.html",
+    "docs/tr/padel-lara-antalya/index.html",
+    "docs/uk/padel-lara-antalya/index.html",
+    "docs/best-padel-antalya/index.html",
+    "docs/de/best-padel-antalya/index.html",
+    "docs/pl/best-padel-antalya/index.html",
+    "docs/ru/best-padel-antalya/index.html",
+    "docs/tr/best-padel-antalya/index.html",
+    "docs/uk/best-padel-antalya/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Security 25.12: проверенный публичный номер Lara Padel Club (phone_verified в clubs_data.json) на страницах про этот клуб и в обзоре клубов, плюс телефон клуба V7. Пути точно, без звёздочки. Любой другой номер отклоняет src/check_phones.py (NEIGHBOR_PATHS)"
   }
  ]
 }

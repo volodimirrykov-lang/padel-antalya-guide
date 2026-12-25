@@ -202,3 +202,32 @@ def test_staged_uses_same_rules(nrepo):
     write(nrepo, "docs/kids/index.html", f"<p>{CLUB} {NB}</p>")
     git(nrepo, "add", "docs/kids/index.html")
     assert run(nrepo).returncode == 1
+
+
+# Security 25.12: номер соседа — на 4 страницах Lara и 6 страницах обзора клубов, пути точно
+LARA = "docs/ru/padel-lara-antalya/index.html"
+
+
+def test_neighbor_on_lara_page_passes(nrepo):
+    write(nrepo, ".pd-gate.json", gate(["docs/kids/index.html", "docs/index.html", "src/clubs_data.json", LARA]))
+    write(nrepo, LARA, f"<p>{CLUB} {NB}</p>")
+    git(nrepo, "add", "-A")
+    r = strict(nrepo)
+    assert r.returncode == 0, r.stderr
+    assert "файлов 4" in r.stdout  # страница Lara действительно проверена
+
+
+def test_third_number_on_lara_page_fails(nrepo):
+    write(nrepo, ".pd-gate.json", gate(["docs/kids/index.html", "docs/index.html", "src/clubs_data.json", LARA]))
+    write(nrepo, LARA, f"<p>{CLUB} {NB} {NB_NEAR}</p>")
+    git(nrepo, "add", "-A")
+    r = strict(nrepo)
+    assert r.returncode == 1 and LARA in r.stderr
+
+
+def test_neighbor_paths_exact_no_glob():
+    sys.path.insert(0, str(SRC.parent))
+    import check_phones
+    extra = [p for p in check_phones.NEIGHBOR_PATHS if "lara" in p or "best-padel" in p]
+    assert len(extra) == 10 and all("*" not in p and "?" not in p for p in extra)
+    assert "docs/kids-padel-antalya/index.html" not in check_phones.NEIGHBOR_PATHS

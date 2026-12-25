@@ -1,258 +1,193 @@
 [
  {
   "lang": "en",
-  "old": "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes (about {court_60_pp} TL per person for four players), {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours.",
-  "new": "At V7 Padel Antalya a court is {d60} TL for 60 minutes on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays ({d60p} and {e60p} TL per person for four players). 90 minutes cost {d90} and {e90} TL, 2 hours {d120} and {e120} TL, VAT included."
+  "old": "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court).",
+  "new": "At V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays (the whole court is {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person ({d90} and {e90} TL per court), 2 hours {d120p} and {e120p} TL per person ({d120} and {e120} TL per court), VAT included."
  },
  {
   "lang": "tr",
-  "old": "V7 Padel Antalya'da kort ücreti 60 dakika için {court_60|.} TL (dört oyuncu arasında bölüşüldüğünde kişi başı {court_60_pp} TL), 90 dakika için {court_90|.} TL, 2 saat için {court_120|.} TL.",
-  "new": "V7 Padel Antalya'da 60 dakikalık kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. Dört kişi oynadığınızda kişi başı ücret sırasıyla {d60p} TL ve {e60p} TL'dir. 90 dakikalık ücretler sırasıyla {d90} TL ve {e90} TL, 2 saatlik ücretler ise {d120} TL ve {e120} TL'dir. KDV dahildir."
+  "old": "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL).",
+  "new": "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir."
  },
  {
   "lang": "ru",
-  "old": "В V7 Padel Antalya корт стоит {court_60| } TL за 60 минут (около {court_60_pp} TL с человека при четырёх игроках), {court_90| } TL за 90 минут и {court_120| } TL за 2 часа.",
-  "new": "В V7 Padel Antalya корт стоит {d60} TL за 60 минут в будни до 17:00 и {e60} TL с 17:00, в выходные и праздники (вчетвером {d60p} и {e60p} TL с человека). 90 минут стоят {d90} и {e90} TL, 2 часа {d120} и {e120} TL, с KDV."
+  "old": "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL).",
+  "new": "В V7 Padel Antalya игра вчетвером стоит {d60p} TL с человека за 60 минут в будни до 17:00 и {e60p} TL с 17:00, в выходные и праздники (весь корт {d60} и {e60} TL). 90 минут стоят {d90p} и {e90p} TL с человека (корт {d90} и {e90} TL), 2 часа {d120p} и {e120p} TL с человека (корт {d120} и {e120} TL), с KDV."
  },
  {
   "lang": "uk",
-  "old": "У V7 Padel Antalya корт коштує {court_60| } TL за 60 хвилин (близько {court_60_pp} TL з особи за чотирьох гравців), {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години.",
-  "new": "У V7 Padel Antalya корт коштує {d60} TL за 60 хвилин у будні до 17:00 і {e60} TL з 17:00, у вихідні та свята (учотирьох {d60p} і {e60p} TL з людини). 90 хвилин коштують {d90} і {e90} TL, 2 години {d120} і {e120} TL, з KDV."
+  "old": "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL).",
+  "new": "У V7 Padel Antalya гра вчотирьох коштує {d60p} TL з людини за 60 хвилин у будні до 17:00 і {e60p} TL з 17:00, у вихідні та свята (весь корт {d60} і {e60} TL). 90 хвилин коштують {d90p} і {e90p} TL з людини (корт {d90} і {e90} TL), 2 години {d120p} і {e120p} TL з людини (корт {d120} і {e120} TL), з KDV."
  },
  {
   "lang": "de",
-  "old": "Bei V7 Padel Antalya kostet ein Platz {court_60|.} TL für 60 Minuten (etwa {court_60_pp} TL pro Person bei vier Spielern), {court_90|.} TL für 90 Minuten und {court_120|.} TL für 2 Stunden.",
-  "new": "Bei V7 Padel Antalya kostet ein Platz {d60} TL für 60 Minuten montags bis freitags vor 17:00 Uhr und {e60} TL ab 17:00 Uhr, am Wochenende und an Feiertagen ({d60p} und {e60p} TL pro Person bei vier Spielern). 90 Minuten kosten {d90} und {e90} TL, 2 Stunden {d120} und {e120} TL, inkl. MwSt."
+  "old": "Bei V7 Padel Antalya kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL).",
+  "new": "Bei V7 Padel Antalya kostet ein Spiel zu viert {d60p} TL pro Person für 60 Minuten montags bis freitags vor 17:00 Uhr und {e60p} TL ab 17:00 Uhr, am Wochenende und an Feiertagen (der ganze Platz {d60} und {e60} TL). 90 Minuten kosten {d90p} und {e90p} TL pro Person (Platz {d90} und {e90} TL), 2 Stunden {d120p} und {e120p} TL pro Person (Platz {d120} und {e120} TL), inkl. MwSt."
  },
  {
   "lang": "pl",
-  "old": "W V7 Padel Antalya kort kosztuje {court_60} TL za 60 minut (ok. {court_60_pp} TL od osoby przy czterech graczach), {court_90} TL za 90 minut i {court_120} TL za 2 godziny.",
-  "new": "W V7 Padel Antalya kort kosztuje {d60} TL za 60 minut w dni robocze do 17:00 i {e60} TL od 17:00, w weekendy i święta ({d60p} i {e60p} TL od osoby przy czterech graczach). 90 minut kosztuje {d90} i {e90} TL, 2 godziny {d120} i {e120} TL, z VAT."
+  "old": "W V7 Padel Antalya gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut (cały kort {court_60} TL), {court_90_pp} TL od osoby za 90 minut (kort {court_90} TL) i {court_120_pp} TL od osoby za 2 godziny (kort {court_120} TL).",
+  "new": "W V7 Padel Antalya gra w czwórkę kosztuje {d60p} TL od osoby za 60 minut w dni robocze do 17:00 i {e60p} TL od 17:00, w weekendy i święta (cały kort {d60} i {e60} TL). 90 minut kosztuje {d90p} i {e90p} TL od osoby (kort {d90} i {e90} TL), 2 godziny {d120p} i {e120p} TL od osoby (kort {d120} i {e120} TL), z VAT."
  },
  {
   "lang": "en",
-  "old": "At V7 Padel Antalya (Konyaaltı) a court costs {court_60|,} TL for 60 minutes, {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours.",
-  "new": "At V7 Padel Antalya (Konyaaltı) a court costs {d60} TL for 60 minutes on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays; 90 minutes cost {d90} and {e90} TL, 2 hours {d120} and {e120} TL, VAT included."
+  "old": "At V7 Padel Antalya (Konyaaltı) a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court).",
+  "new": "At V7 Padel Antalya (Konyaaltı) a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays (the whole court is {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person ({d90} and {e90} TL per court), 2 hours {d120p} and {e120p} TL per person ({d120} and {e120} TL per court), VAT included."
  },
  {
   "lang": "en",
-  "old": "With four players that works out to roughly {court_60_pp} TL per person per hour.",
-  "new": "With four players that is {d60p} or {e60p} TL per person per hour."
- },
- {
-  "lang": "en",
-  "old": "In Antalya the verified reference is V7 Padel: {court_60|,} TL per court-hour works out to about {court_60_pp} TL per person in a four — significantly below typical Western European club rates.",
-  "new": "A current price example from Antalya, V7 Padel: {d60} TL per court-hour on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays, which is {d60p} and {e60p} TL per person in a four. VAT included."
+  "old": "In Antalya the verified reference is V7 Padel: {court_60_pp} TL per person per hour in a four, {court_60|,} TL for the whole court — significantly below typical Western European club rates.",
+  "new": "A current price example from Antalya, V7 Padel: {d60p} TL per person per hour in a four on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays ({d60} and {e60} TL for the whole court). VAT included."
  },
  {
   "lang": "tr",
-  "old": "V7 Padel Antalya'da (Konyaaltı) kort 60 dakika {court_60|.} TL, 90 dakika {court_90|.} TL, 2 saat {court_120|.} TL.",
-  "new": "V7 Padel Antalya'da (Konyaaltı) 60 dakikalık kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. 90 dakikalık ücretler sırasıyla {d90} TL ve {e90} TL, 2 saatlik ücretler ise {d120} TL ve {e120} TL'dir. KDV dahildir."
+  "old": "V7 Padel Antalya'da (Konyaaltı) dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL).",
+  "new": "V7 Padel Antalya'da (Konyaaltı) dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir."
  },
  {
   "lang": "tr",
-  "old": "Dört oyuncuyla kişi başı yaklaşık {court_60_pp} TL/saat.",
-  "new": "Dört kişi oynadığınızda saatlik ücret hafta içi 17:00'ye kadar kişi başı {d60p} TL, diğer zamanlarda {e60p} TL olur."
- },
- {
-  "lang": "tr",
-  "old": "Antalya'daki doğrulanmış referans V7 Padel: kort saati {court_60|.} TL — dörtte kişi başı ≈{court_60_pp} TL, Batı Avrupa kulüp fiyatlarının belirgin altında.",
-  "new": "Antalya'dan güncel bir fiyat örneği: V7 Padel'de saatlik kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. Dört kişi oynadığınızda kişi başı ücret sırasıyla {d60p} TL ve {e60p} TL'dir. KDV dahildir."
+  "old": "Antalya'daki doğrulanmış referans V7 Padel: dört kişide saatlik kişi başı {court_60_pp} TL, kortun tamamı {court_60|.} TL — Batı Avrupa kulüp fiyatlarının belirgin altında.",
+  "new": "Antalya'dan güncel bir fiyat örneği: V7 Padel'de dört kişilik oyunda saatlik ücret kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). KDV dahildir."
  },
  {
   "lang": "ru",
-  "old": "В V7 Padel Antalya (Коньяалты) корт стоит {court_60} TL за 60 минут, {court_90} TL за 90 минут и {court_120} TL за 2 часа.",
-  "new": "В V7 Padel Antalya (Коньяалты) корт стоит {d60} TL за 60 минут в будни до 17:00 и {e60} TL с 17:00, в выходные и праздники; 90 минут стоят {d90} и {e90} TL, 2 часа {d120} и {e120} TL, с KDV."
+  "old": "В V7 Padel Antalya (Коньяалты) игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL).",
+  "new": "В V7 Padel Antalya (Коньяалты) игра вчетвером стоит {d60p} TL с человека за 60 минут в будни до 17:00 и {e60p} TL с 17:00, в выходные и праздники (весь корт {d60} и {e60} TL). 90 минут стоят {d90p} и {e90p} TL с человека (корт {d90} и {e90} TL), 2 часа {d120p} и {e120p} TL с человека (корт {d120} и {e120} TL), с KDV."
  },
  {
   "lang": "ru",
-  "old": "Вчетвером выходит около {court_60_pp} TL с человека в час.",
-  "new": "Вчетвером выходит {d60p} или {e60p} TL с человека в час."
- },
- {
-  "lang": "ru",
-  "old": "Проверенный ориентир Антальи — V7 Padel: {court_60} TL за корт-час ≈ {court_60_pp} TL с человека вчетвером — заметно ниже типичных ставок клубов Западной Европы.",
-  "new": "Актуальный пример цены в Анталье, V7 Padel: корт-час в будни до 17:00 стоит {d60} TL, с 17:00, в выходные и праздники {e60} TL, то есть {d60p} и {e60p} TL с человека вчетвером. Цены с KDV."
+  "old": "Проверенный ориентир Антальи — V7 Padel: {court_60_pp} TL с человека за час вчетвером, весь корт {court_60} TL — заметно ниже типичных ставок клубов Западной Европы.",
+  "new": "Актуальный пример цены в Анталье, V7 Padel: час вчетвером в будни до 17:00 стоит {d60p} TL с человека, с 17:00, в выходные и праздники {e60p} TL (весь корт {d60} и {e60} TL). Цены с KDV."
  },
  {
   "lang": "uk",
-  "old": "У V7 Padel Antalya (Коньяалти) корт коштує {court_60| } TL за 60 хвилин, {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години.",
-  "new": "У V7 Padel Antalya (Коньяалти) корт коштує {d60} TL за 60 хвилин у будні до 17:00 і {e60} TL з 17:00, у вихідні та свята; 90 хвилин коштують {d90} і {e90} TL, 2 години {d120} і {e120} TL, з KDV."
+  "old": "У V7 Padel Antalya (Коньяалти) гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL).",
+  "new": "У V7 Padel Antalya (Коньяалти) гра вчотирьох коштує {d60p} TL з людини за 60 хвилин у будні до 17:00 і {e60p} TL з 17:00, у вихідні та свята (весь корт {d60} і {e60} TL). 90 хвилин коштують {d90p} і {e90p} TL з людини (корт {d90} і {e90} TL), 2 години {d120p} і {e120p} TL з людини (корт {d120} і {e120} TL), з KDV."
  },
  {
   "lang": "uk",
-  "old": "За чотирьох гравців це приблизно {court_60_pp} TL з особи за годину.",
-  "new": "За чотирьох гравців це {d60p} або {e60p} TL з особи за годину."
- },
- {
-  "lang": "uk",
-  "old": "В Анталії перевірений орієнтир — V7 Padel: {court_60| } TL за корт-годину — це близько {court_60_pp} TL з особи в четвірці, помітно нижче типових ставок клубів Західної Європи.",
-  "new": "Актуальний приклад ціни в Анталії, V7 Padel: корт-година в будні до 17:00 коштує {d60} TL, з 17:00, у вихідні та свята {e60} TL, тобто {d60p} і {e60p} TL з особи в четвірці. Ціни з KDV."
+  "old": "В Анталії перевірений орієнтир — V7 Padel: {court_60_pp} TL з людини за годину вчотирьох, весь корт {court_60| } TL — помітно нижче типових ставок клубів Західної Європи.",
+  "new": "Актуальний приклад ціни в Анталії, V7 Padel: година вчотирьох у будні до 17:00 коштує {d60p} TL з людини, з 17:00, у вихідні та свята {e60p} TL (весь корт {d60} і {e60} TL). Ціни з KDV."
  },
  {
   "lang": "de",
-  "old": "Bei V7 Padel Antalya (Konyaaltı) kostet ein Platz {court_60|.} TL für 60 Minuten, {court_90|.} TL für 90 Minuten und {court_120|.} TL für 2 Stunden.",
-  "new": "Bei V7 Padel Antalya (Konyaaltı) kostet ein Platz {d60} TL für 60 Minuten montags bis freitags vor 17:00 Uhr und {e60} TL ab 17:00 Uhr, am Wochenende und an Feiertagen; 90 Minuten kosten {d90} und {e90} TL, 2 Stunden {d120} und {e120} TL, inkl. MwSt."
+  "old": "Bei V7 Padel Antalya (Konyaaltı) kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL).",
+  "new": "Bei V7 Padel Antalya (Konyaaltı) kostet ein Spiel zu viert {d60p} TL pro Person für 60 Minuten montags bis freitags vor 17:00 Uhr und {e60p} TL ab 17:00 Uhr, am Wochenende und an Feiertagen (der ganze Platz {d60} und {e60} TL). 90 Minuten kosten {d90p} und {e90p} TL pro Person (Platz {d90} und {e90} TL), 2 Stunden {d120p} und {e120p} TL pro Person (Platz {d120} und {e120} TL), inkl. MwSt."
  },
  {
   "lang": "de",
-  "old": "Bei vier Spielern sind das rund {court_60_pp} TL pro Person und Stunde.",
-  "new": "Bei vier Spielern sind das {d60p} oder {e60p} TL pro Person und Stunde."
+  "old": "In Antalya ist die geprüfte Referenz V7 Padel: {court_60_pp} TL pro Person und Stunde im Viererspiel, der ganze Platz {court_60|.} TL — deutlich unter westeuropäischen Clubpreisen.",
+  "new": "Ein aktuelles Preisbeispiel aus Antalya, V7 Padel: Eine Stunde im Viererspiel kostet montags bis freitags vor 17:00 Uhr {d60p} TL pro Person, ab 17:00 Uhr, am Wochenende und an Feiertagen {e60p} TL (der ganze Platz {d60} und {e60} TL), inkl. MwSt."
+ },
+ {
+  "lang": "pl",
+  "old": "W V7 Padel Antalya (Konyaaltı) gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut (cały kort {court_60} TL), {court_90_pp} TL od osoby za 90 minut (kort {court_90} TL) i {court_120_pp} TL od osoby za 2 godziny (kort {court_120} TL).",
+  "new": "W V7 Padel Antalya (Konyaaltı) gra w czwórkę kosztuje {d60p} TL od osoby za 60 minut w dni robocze do 17:00 i {e60p} TL od 17:00, w weekendy i święta (cały kort {d60} i {e60} TL). 90 minut kosztuje {d90p} i {e90p} TL od osoby (kort {d90} i {e90} TL), 2 godziny {d120p} i {e120p} TL od osoby (kort {d120} i {e120} TL), z VAT."
+ },
+ {
+  "lang": "pl",
+  "old": "W Antalyi sprawdzonym punktem odniesienia jest V7 Padel: {court_60_pp} TL od osoby za godzinę w czwórce, cały kort {court_60} TL — wyraźnie poniżej stawek klubów Europy Zachodniej.",
+  "new": "Aktualny przykład ceny z Antalyi, V7 Padel: godzina w czwórkę kosztuje w dni robocze do 17:00 {d60p} TL od osoby, od 17:00, w weekendy i święta {e60p} TL (cały kort {d60} i {e60} TL), z VAT."
+ },
+ {
+  "lang": "en",
+  "old": "The club will confirm timing, level and the court fee (same as regular court hire: {court_60_pp} TL per person for 60 minutes when four play, {court_60|,} TL for the court).",
+  "new": "The club will confirm timing, level and the court fee (same as regular court hire: for 60 minutes {d60p} TL per person when four play on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays; the court is {d60} and {e60} TL, VAT included)."
+ },
+ {
+  "lang": "tr",
+  "old": "Kulüp saati, seviyeyi ve kort ücretini onaylar (normal kort kirasıyla aynıdır: dört kişide 60 dakika kişi başı {court_60_pp} TL, kort {court_60|.} TL).",
+  "new": "Kulüp, oyun saatini, oyun seviyesini ve kort ücretini onaylar. Ücret, standart kort kiralama ücretiyle aynıdır: dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kort {d60} TL ve {e60} TL). KDV dahildir."
+ },
+ {
+  "lang": "ru",
+  "old": "Клуб подтвердит время, уровень и стоимость корта (та же, что обычная аренда: {court_60_pp} TL с человека за 60 минут вчетвером, корт {court_60| } TL).",
+  "new": "Клуб подтвердит время, уровень и стоимость корта (та же, что обычная аренда: 60 минут вчетвером в будни до 17:00 стоят {d60p} TL с человека, с 17:00, в выходные и праздники {e60p} TL; корт {d60} и {e60} TL, с KDV)."
+ },
+ {
+  "lang": "uk",
+  "old": "Клуб підтвердить час, рівень і вартість корту (та сама, що звичайна оренда: {court_60_pp} TL з людини за 60 хвилин учотирьох, корт {court_60| } TL).",
+  "new": "Клуб підтвердить час, рівень і вартість корту (та сама, що звичайна оренда: 60 хвилин учотирьох у будні до 17:00 коштують {d60p} TL з людини, з 17:00, у вихідні та свята {e60p} TL; корт {d60} і {e60} TL, з KDV)."
  },
  {
   "lang": "de",
-  "old": "In Antalya ist die geprüfte Referenz V7 Padel: {court_60|.} TL pro Platzstunde ergibt etwa {court_60_pp} TL pro Person im Viererspiel — deutlich unter westeuropäischen Clubpreisen.",
-  "new": "Ein aktuelles Preisbeispiel aus Antalya, V7 Padel: Eine Platzstunde kostet montags bis freitags vor 17:00 Uhr {d60} TL, ab 17:00 Uhr, am Wochenende und an Feiertagen {e60} TL, also {d60p} und {e60p} TL pro Person im Viererspiel, inkl. MwSt."
+  "old": "Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: {court_60_pp} TL pro Person für 60 Minuten zu viert, Platz {court_60|.} TL).",
+  "new": "Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: 60 Minuten zu viert kosten montags bis freitags vor 17:00 Uhr {d60p} TL pro Person, ab 17:00 Uhr, am Wochenende und an Feiertagen {e60p} TL; Platz {d60} und {e60} TL, inkl. MwSt.)."
  },
  {
   "lang": "pl",
-  "old": "W V7 Padel Antalya (Konyaaltı) kort kosztuje {court_60} TL za 60 minut, {court_90} TL za 90 minut i {court_120} TL za 2 godziny.",
-  "new": "W V7 Padel Antalya (Konyaaltı) kort kosztuje {d60} TL za 60 minut w dni robocze do 17:00 i {e60} TL od 17:00, w weekendy i święta; 90 minut kosztuje {d90} i {e90} TL, 2 godziny {d120} i {e120} TL, z VAT."
- },
- {
-  "lang": "pl",
-  "old": "Przy czterech graczach to ok. {court_60_pp} TL od osoby za godzinę.",
-  "new": "Przy czterech graczach to {d60p} lub {e60p} TL od osoby za godzinę."
- },
- {
-  "lang": "pl",
-  "old": "W Antalyi sprawdzonym punktem odniesienia jest V7 Padel: {court_60} TL za kortogodzinę to ok. {court_60_pp} TL od osoby w czwórce — wyraźnie poniżej stawek klubów Europy Zachodniej.",
-  "new": "Aktualny przykład ceny z Antalyi, V7 Padel: godzina na korcie kosztuje w dni robocze do 17:00 {d60} TL, od 17:00, w weekendy i święta {e60} TL, czyli {d60p} i {e60p} TL od osoby w czwórce, z VAT."
+  "old": "Klub potwierdzi godzinę, poziom i opłatę za kort (jak zwykły wynajem: {court_60_pp} TL od osoby za 60 minut w czwórkę, kort {court_60} TL).",
+  "new": "Klub potwierdzi godzinę, poziom i opłatę za kort (jak zwykły wynajem: 60 minut w czwórkę kosztuje w dni robocze do 17:00 {d60p} TL od osoby, od 17:00, w weekendy i święta {e60p} TL; kort {d60} i {e60} TL, z VAT)."
  },
  {
   "lang": "en",
-  "old": "The club will confirm timing, level and the court fee (same as regular court hire: {court_60|,} TL / 60 min split between four players).",
-  "new": "The club will confirm timing, level and the court fee (same as regular court hire: 60 minutes cost {d60} TL on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays, VAT included, split between four players)."
+  "old": "Court prices in Türkiye are low by European standards — at V7 an hour costs {court_60_pp} TL per person when four play ({court_60} TL for the court).",
+  "new": "At V7 an hour costs {d60p} TL per person when four play on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays ({d60} and {e60} TL for the court), VAT included."
+ },
+ {
+  "lang": "en",
+  "old": "As a verified reference point: at V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes ({court_60} TL per court), {court_90_pp} TL for 90 minutes ({court_90} TL) and {court_120_pp} TL for 2 hours ({court_120} TL), with rackets and balls available at the club.",
+  "new": "A current price example: at V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays (the whole court is {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person ({d90} and {e90} TL per court), 2 hours {d120p} and {e120p} TL per person ({d120} and {e120} TL per court), VAT included. Rackets and balls are available at the club."
  },
  {
   "lang": "tr",
-  "old": "Kulüp saati, seviyeyi ve kort ücretini onaylar (normal kort kirasıyla aynıdır: 60 dakika {court_60|.} TL, dört oyuncu arasında bölüşülür).",
-  "new": "Kulüp, oyun saatini, oyun seviyesini ve kort ücretini onaylar. Ücret, standart kort kiralama ücretiyle aynıdır: 60 dakika hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. KDV dahildir. Bu tutar dört oyuncu arasında eşit olarak bölüşülür."
+  "old": "Türkiye'de kort fiyatları Avrupa'ya göre düşük — V7'de dört kişide saatlik kişi başı {court_60_pp} TL (kort {court_60} TL).",
+  "new": "V7'de dört kişilik oyunda saatlik ücret kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kort {d60} TL ve {e60} TL). KDV dahildir."
+ },
+ {
+  "lang": "tr",
+  "old": "Doğrulanmış referans: V7 Padel Antalya'da dört kişide kişi başı 60 dk {court_60_pp} TL (kort {court_60} TL), 90 dk {court_90_pp} TL (kort {court_90} TL), 2 saat {court_120_pp} TL (kort {court_120} TL); raket ve top kulüpte mevcut.",
+  "new": "Güncel bir fiyat örneği: V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir. Kulüpte raket ve top mevcuttur."
  },
  {
   "lang": "ru",
-  "old": "Клуб подтвердит время, уровень и стоимость корта (та же, что обычная аренда: {court_60| } TL / 60 мин на четверых).",
-  "new": "Клуб подтвердит время, уровень и стоимость корта (та же, что обычная аренда: 60 минут в будни до 17:00 стоят {d60} TL, с 17:00, в выходные и праздники {e60} TL на четверых, с KDV)."
+  "old": "Цены на корты в Турции низкие по европейским меркам — в V7 час вчетвером стоит {court_60_pp} TL с человека (корт {court_60} TL).",
+  "new": "В V7 час вчетвером стоит {d60p} TL с человека в будни до 17:00 и {e60p} TL с 17:00, в выходные и праздники (корт {d60} и {e60} TL), с KDV."
+ },
+ {
+  "lang": "ru",
+  "old": "Проверенный ориентир: в V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (корт {court_60} TL), {court_90_pp} TL за 90 минут (корт {court_90} TL), {court_120_pp} TL за 2 часа (корт {court_120} TL); ракетки и мячи есть на месте.",
+  "new": "Актуальный пример цены: в V7 Padel Antalya игра вчетвером стоит {d60p} TL с человека за 60 минут в будни до 17:00 и {e60p} TL с 17:00, в выходные и праздники (весь корт {d60} и {e60} TL). 90 минут стоят {d90p} и {e90p} TL с человека (корт {d90} и {e90} TL), 2 часа {d120p} и {e120p} TL с человека (корт {d120} и {e120} TL), с KDV. Ракетки и мячи есть на месте."
  },
  {
   "lang": "uk",
-  "old": "Клуб підтвердить час, рівень і вартість корту (та сама, що звичайна оренда: {court_60| } TL / 60 хв на чотирьох).",
-  "new": "Клуб підтвердить час, рівень і вартість корту (та сама, що звичайна оренда: 60 хвилин у будні до 17:00 коштують {d60} TL, з 17:00, у вихідні та свята {e60} TL на чотирьох, з KDV)."
- },
- {
-  "lang": "de",
-  "old": "Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: {court_60|.} TL / 60 Min geteilt durch vier).",
-  "new": "Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: 60 Minuten kosten montags bis freitags vor 17:00 Uhr {d60} TL, ab 17:00 Uhr, am Wochenende und an Feiertagen {e60} TL inkl. MwSt., geteilt durch vier)."
- },
- {
-  "lang": "pl",
-  "old": "Klub potwierdzi godzinę, poziom i opłatę za kort (jak zwykły wynajem: {court_60} TL / 60 min dzielone na czterech).",
-  "new": "Klub potwierdzi godzinę, poziom i opłatę za kort (jak zwykły wynajem: 60 minut kosztuje w dni robocze do 17:00 {d60} TL, od 17:00, w weekendy i święta {e60} TL z VAT, dzielone na czterech)."
- },
- {
-  "lang": "en",
-  "old": "Court prices in Türkiye are low by European standards — at V7 a court is {court_60} TL per hour (about {court_60_pp} TL per person for four).",
-  "new": "At V7 a court is {d60} TL per hour on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays ({d60p} and {e60p} TL per person for four), VAT included."
- },
- {
-  "lang": "en",
-  "old": "As a verified reference point: V7 Padel Antalya charges {court_60} TL / 60 min per court (≈{court_60_pp} TL per person in a four), {court_90} TL / 90 min, {court_120} TL / 2 hours, with rackets and balls available at the club.",
-  "new": "A current price example: at V7 Padel Antalya a court is {d60} TL for 60 minutes on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays ({d60p} and {e60p} TL per person for four players). 90 minutes cost {d90} and {e90} TL, 2 hours {d120} and {e120} TL, VAT included. Rackets and balls are available at the club."
- },
- {
-  "lang": "tr",
-  "old": "Türkiye'de kort fiyatları Avrupa'ya göre düşük — V7'de kort saati {court_60} TL (dört kişide kişi başı ≈{court_60_pp} TL).",
-  "new": "V7'de saatlik kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. Dört kişi oynadığınızda kişi başı ücret sırasıyla {d60p} TL ve {e60p} TL'dir. KDV dahildir."
- },
- {
-  "lang": "tr",
-  "old": "Doğrulanmış referans: V7 Padel Antalya'da kort 60 dk {court_60} TL (dörtte kişi başı ≈{court_60_pp} TL), 90 dk {court_90} TL, 2 saat {court_120} TL; raket ve top kulüpte mevcut.",
-  "new": "Güncel bir fiyat örneği: V7 Padel Antalya'da 60 dakikalık kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. Dört kişi oynadığınızda kişi başı ücret sırasıyla {d60p} TL ve {e60p} TL'dir. 90 dakikalık ücretler sırasıyla {d90} TL ve {e90} TL, 2 saatlik ücretler ise {d120} TL ve {e120} TL'dir. KDV dahildir. Kulüpte raket ve top mevcuttur."
- },
- {
-  "lang": "ru",
-  "old": "Цены на корты в Турции низкие по европейским меркам — в V7 корт стоит {court_60} TL в час (около {court_60_pp} TL с человека вчетвером).",
-  "new": "В V7 час корта стоит {d60} TL в будни до 17:00 и {e60} TL с 17:00, в выходные и праздники (вчетвером {d60p} и {e60p} TL с человека), с KDV."
- },
- {
-  "lang": "ru",
-  "old": "Проверенный ориентир: в V7 Padel Antalya корт 60 минут — {court_60} TL (вчетвером ≈{court_60_pp} TL с человека), 90 минут — {court_90} TL, 2 часа — {court_120} TL; ракетки и мячи есть на месте.",
-  "new": "Актуальный пример цены: в V7 Padel Antalya корт стоит {d60} TL за 60 минут в будни до 17:00 и {e60} TL с 17:00, в выходные и праздники (вчетвером {d60p} и {e60p} TL с человека). 90 минут стоят {d90} и {e90} TL, 2 часа {d120} и {e120} TL, с KDV. Ракетки и мячи есть на месте."
+  "old": "Ціни на корти в Туреччині низькі за європейськими мірками — у V7 година вчотирьох коштує {court_60_pp} TL з людини (корт {court_60} TL).",
+  "new": "У V7 година вчотирьох коштує {d60p} TL з людини у будні до 17:00 і {e60p} TL з 17:00, у вихідні та свята (корт {d60} і {e60} TL), з KDV."
  },
  {
   "lang": "uk",
-  "old": "Ціни на корти в Туреччині низькі за європейськими мірками — у V7 корт коштує {court_60} TL за годину (близько {court_60_pp} TL з особи за чотирьох).",
-  "new": "У V7 година корту коштує {d60} TL у будні до 17:00 і {e60} TL з 17:00, у вихідні та свята (учотирьох {d60p} і {e60p} TL з особи), з KDV."
- },
- {
-  "lang": "uk",
-  "old": "Перевірений орієнтир: V7 Padel Antalya — {court_60} TL / 60 хв за корт (≈{court_60_pp} TL з особи в четвірці), {court_90} TL / 90 хв, {court_120} TL / 2 години; ракетки й м'ячі є в клубі.",
-  "new": "Актуальний приклад ціни: у V7 Padel Antalya корт коштує {d60} TL за 60 хвилин у будні до 17:00 і {e60} TL з 17:00, у вихідні та свята (учотирьох {d60p} і {e60p} TL з людини). 90 хвилин коштують {d90} і {e90} TL, 2 години {d120} і {e120} TL, з KDV. Ракетки й м'ячі є в клубі."
- },
- {
-  "lang": "tr",
-  "old": "V7 Padel Antalya'da kort ücreti 60 dakika için {court_60|.} TL (dört oyuncuda kişi başı yaklaşık {court_60_pp} TL), 90 dakika için {court_90|.} TL, 2 saat için {court_120|.} TL.",
-  "new": "V7 Padel Antalya'da 60 dakikalık kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. Dört kişi oynadığınızda kişi başı ücret sırasıyla {d60p} TL ve {e60p} TL'dir. 90 dakikalık ücretler sırasıyla {d90} TL ve {e90} TL, 2 saatlik ücretler ise {d120} TL ve {e120} TL'dir. KDV dahildir."
- },
- {
-  "lang": "ru",
-  "old": "В V7 Padel Antalya корт стоит {court_60| } TL за 60 минут (около {court_60_pp} TL с человека при игре вчетвером), {court_90| } TL за 90 минут и {court_120| } TL за 2 часа.",
-  "new": "В V7 Padel Antalya корт стоит {d60} TL за 60 минут в будни до 17:00 и {e60} TL с 17:00, в выходные и праздники (вчетвером {d60p} и {e60p} TL с человека). 90 минут стоят {d90} и {e90} TL, 2 часа {d120} и {e120} TL, с KDV."
- },
- {
-  "lang": "uk",
-  "old": "У V7 Padel Antalya корт коштує {court_60| } TL за 60 хвилин (близько {court_60_pp} TL з людини при грі вчотирьох), {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години.",
-  "new": "У V7 Padel Antalya корт коштує {d60} TL за 60 хвилин у будні до 17:00 і {e60} TL з 17:00, у вихідні та свята (учотирьох {d60p} і {e60p} TL з людини). 90 хвилин коштують {d90} і {e90} TL, 2 години {d120} і {e120} TL, з KDV."
+  "old": "Перевірений орієнтир: у V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (корт {court_60} TL), {court_90_pp} TL за 90 хвилин (корт {court_90} TL), {court_120_pp} TL за 2 години (корт {court_120} TL); ракетки й м'ячі є в клубі.",
+  "new": "Актуальний приклад ціни: у V7 Padel Antalya гра вчотирьох коштує {d60p} TL з людини за 60 хвилин у будні до 17:00 і {e60p} TL з 17:00, у вихідні та свята (весь корт {d60} і {e60} TL). 90 хвилин коштують {d90p} і {e90p} TL з людини (корт {d90} і {e90} TL), 2 години {d120p} і {e120p} TL з людини (корт {d120} і {e120} TL), з KDV. Ракетки й м'ячі є в клубі."
  },
  {
   "lang": "en",
-  "old": "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes, {court_90|,} TL for 90 minutes and {court_120|,} TL for two hours — per court, split between up to four players, so roughly {court_60_pp} TL per person an hour.",
-  "new": "At V7 Padel Antalya a court is {d60} TL for 60 minutes on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays; 90 minutes cost {d90} and {e90} TL, two hours {d120} and {e120} TL, VAT included. The price is per court, split between up to four players, so {d60p} or {e60p} TL per person an hour."
+  "old": "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes, {court_90_pp} TL for 90 minutes and {court_120_pp|,} TL for two hours — the price is per court ({court_60|,}, {court_90|,} and {court_120|,} TL), split between up to four players.",
+  "new": "At V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays; 90 minutes cost {d90p} and {e90p} TL per person, two hours {d120p} and {e120p} TL, VAT included. The price is per court ({d60} and {e60} TL for 60 minutes), split between up to four players."
  },
  {
   "lang": "tr",
-  "old": "60 dakika {court_60|.} TL, 90 dakika {court_90|.} TL, 2 saat {court_120|.} TL.",
-  "new": "60 dakikalık kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. 90 dakikalık ücretler sırasıyla {d90} TL ve {e90} TL, 2 saatlik ücretler ise {d120} TL ve {e120} TL'dir. KDV dahildir."
- },
- {
-  "lang": "tr",
-  "old": "Ücret kort başına; dört kişide kişi başı saatlik yaklaşık {court_60_pp} TL.",
-  "new": "Ücret kort başınadır. Dört kişi oynadığınızda saatlik ücret hafta içi 17:00'ye kadar kişi başı {d60p} TL, diğer zamanlarda {e60p} TL olur."
+  "old": "Dört kişide kişi başı 60 dakika {court_60_pp} TL, 90 dakika {court_90_pp} TL, 2 saat {court_120_pp|.} TL; kortun tamamı {court_60|.} TL, {court_90|.} TL ve {court_120|.} TL.",
+  "new": "Dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir; 90 dakika {d90p} TL ve {e90p} TL, 2 saat {d120p} TL ve {e120p} TL. 60 dakikada kortun tamamı {d60} TL ve {e60} TL. KDV dahildir."
  },
  {
   "lang": "ru",
-  "old": "60 минут — {court_60| } ₺, 90 минут — {court_90| } ₺, 2 часа — {court_120| } ₺.",
-  "new": "60 минут стоят {d60} ₺ в будни до 17:00 и {e60} ₺ с 17:00, в выходные и праздники, 90 минут {d90} и {e90} ₺, 2 часа {d120} и {e120} ₺, с KDV."
- },
- {
-  "lang": "ru",
-  "old": "Цена за корт целиком, при четверых это примерно {court_60_pp} ₺ с человека за час.",
-  "new": "Цена за корт целиком, при четверых это {d60p} или {e60p} ₺ с человека за час."
+  "old": "Вчетвером 60 минут — {court_60_pp} ₺ с человека, 90 минут — {court_90_pp} ₺, 2 часа — {court_120_pp| } ₺; весь корт — {court_60| } ₺, {court_90| } ₺ и {court_120| } ₺.",
+  "new": "Вчетвером 60 минут стоят {d60p} ₺ с человека в будни до 17:00 и {e60p} ₺ с 17:00, в выходные и праздники, 90 минут {d90p} и {e90p} ₺, 2 часа {d120p} и {e120p} ₺, с KDV; весь корт на 60 минут — {d60} и {e60} ₺."
  },
  {
   "lang": "en",
-  "old": "{court_60|,} TL for 60 minutes, {court_90|,} TL for 90 minutes, {court_120|,} TL for two hours — per court for up to four players, about {court_60_pp} TL per person an hour.",
-  "new": "60 minutes cost {d60} TL on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays, 90 minutes {d90} and {e90} TL, two hours {d120} and {e120} TL, VAT included. The price is per court for up to four players: {d60p} or {e60p} TL per person an hour."
- },
- {
-  "lang": "tr",
-  "old": "Ücret kort başına, dörde bölündüğünde kişi başı saatlik yaklaşık {court_60_pp} TL.",
-  "new": "Ücret kort başınadır. Dört kişiye bölündüğünde saatlik ücret hafta içi 17:00'ye kadar kişi başı {d60p} TL, diğer zamanlarda {e60p} TL olur."
- },
- {
-  "lang": "ru",
-  "old": "Цена за корт целиком; при четверых это около {court_60_pp} ₺ с человека за час.",
-  "new": "Цена за корт целиком; при четверых это {d60p} или {e60p} ₺ с человека за час."
+  "old": "When four play, it is {court_60_pp} TL per person for 60 minutes, {court_90_pp} TL for 90 minutes and {court_120_pp|,} TL for two hours — the price is per court: {court_60|,}, {court_90|,} and {court_120|,} TL.",
+  "new": "When four play, 60 minutes cost {d60p} TL per person on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays, 90 minutes {d90p} and {e90p} TL, two hours {d120p} and {e120p} TL, VAT included. The price is per court: {d60} and {e60} TL for 60 minutes."
  },
  {
   "lang": "en",
-  "old": "Court hire is separate: {court_60|,} TL per hour for the court, split between players.",
-  "new": "Court hire is separate: per hour the court costs {d60} TL on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays, VAT included, split between players."
+  "old": "Court hire is separate: {court_60_pp} TL per person per hour when four play ({court_60|,} TL for the court).",
+  "new": "Court hire is separate: per hour {d60p} TL per person when four play on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays ({d60} and {e60} TL for the court), VAT included."
  },
  {
   "lang": "ru",
-  "old": "Аренда корта считается отдельно: {court_60| } ₺ за час на корт, делится между игроками.",
-  "new": "Аренда корта считается отдельно: час стоит {d60} ₺ в будни до 17:00 и {e60} ₺ с 17:00, в выходные и праздники, с KDV, делится между игроками."
+  "old": "Аренда корта считается отдельно: {court_60_pp} ₺ с человека за час вчетвером (корт {court_60| } ₺).",
+  "new": "Аренда корта считается отдельно: час вчетвером стоит {d60p} ₺ с человека в будни до 17:00 и {e60p} ₺ с 17:00, в выходные и праздники (корт {d60} и {e60} ₺), с KDV."
  },
  {
   "lang": "en",

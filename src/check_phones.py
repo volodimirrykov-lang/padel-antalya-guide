@@ -44,9 +44,15 @@ def digits(s):
     return "9" + d if len(d) == 11 and d.startswith("05") else d
 
 
-# Где допустим проверенный номер соседа. Детские, турнирные, ценовые, padel-in-turkey — только номер V7.
+# Где допустим проверенный номер соседа (только эти пути). Детские, турнирные, ценовые, padel-in-turkey — только номер V7.
 NEIGHBOR_PATHS = ["src/clubs_data.json", "docs/index.html"] + [
-    f"docs/{lang}/index.html" for lang in ("de", "es", "fr", "pl", "ru", "tr", "uk")]
+    f"docs/{lang}/index.html" for lang in ("de", "es", "fr", "pl", "ru", "tr", "uk")] + [
+    # Security 25.12: страницы про сам клуб-сосед и обзор клубов — пути перечислены точно, без звёздочки
+    "docs/padel-lara-antalya/index.html", "docs/ru/padel-lara-antalya/index.html",
+    "docs/tr/padel-lara-antalya/index.html", "docs/uk/padel-lara-antalya/index.html",
+    "docs/best-padel-antalya/index.html", "docs/de/best-padel-antalya/index.html",
+    "docs/pl/best-padel-antalya/index.html", "docs/ru/best-padel-antalya/index.html",
+    "docs/tr/best-padel-antalya/index.html", "docs/uk/best-padel-antalya/index.html"]
 VERIFIED_KEYS = ("date", "source", "by", "number")
 OWN_NAME = "V7 Padel Antalya"
 

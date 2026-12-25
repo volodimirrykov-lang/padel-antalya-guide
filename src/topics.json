@@ -227,7 +227,7 @@
     ],
     [
      "How much does a padel court cost in Antalya?",
-     "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes (about {court_60_pp} TL per person for four players), {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours. Coaching and memberships are priced separately. Other clubs vary — ask directly."
+     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). Coaching and memberships are priced separately. Other clubs vary — ask directly."
     ],
     [
      "Where can I take padel lessons in Antalya?",
@@ -250,7 +250,7 @@
      ],
      [
       "Antalya'da padel kortu ücreti ne kadar?",
-      "V7 Padel Antalya'da kort ücreti 60 dakika için {court_60|.} TL (dört oyuncu arasında bölüşüldüğünde kişi başı {court_60_pp} TL), 90 dakika için {court_90|.} TL, 2 saat için {court_120|.} TL. Antrenörlük ve üyelikler ayrı fiyatlandırılıyor. Diğer kulüplerde fiyatlar farklı olabilir — doğrudan sormanız en iyisi."
+      "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Antrenörlük ve üyelikler ayrı fiyatlandırılıyor. Diğer kulüplerde fiyatlar farklı olabilir — doğrudan sormanız en iyisi."
      ],
      [
       "Antalya'da padel dersi nereden alınır?",
@@ -274,7 +274,7 @@
      ],
      [
       "Сколько стоит падел-корт в Анталье?",
-      "В V7 Padel Antalya корт стоит {court_60| } TL за 60 минут (около {court_60_pp} TL с человека при четырёх игроках), {court_90| } TL за 90 минут и {court_120| } TL за 2 часа. Тренировки и членства оплачиваются отдельно. В других клубах цены отличаются — уточняйте напрямую."
+      "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Тренировки и членства оплачиваются отдельно. В других клубах цены отличаются — уточняйте напрямую."
      ],
      [
       "Где взять уроки падела в Анталье?",
@@ -298,7 +298,7 @@
      ],
      [
       "Скільки коштує падел-корт в Анталії?",
-      "У V7 Padel Antalya корт коштує {court_60| } TL за 60 хвилин (близько {court_60_pp} TL з особи за чотирьох гравців), {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години. Тренування та членства оплачуються окремо. В інших клубах ціни відрізняються — уточнюйте напряму."
+      "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Тренування та членства оплачуються окремо. В інших клубах ціни відрізняються — уточнюйте напряму."
      ],
      [
       "Де взяти уроки падела в Анталії?",
@@ -322,7 +322,7 @@
      ],
      [
       "Was kostet ein Padelplatz in Antalya?",
-      "Bei V7 Padel Antalya kostet ein Platz {court_60|.} TL für 60 Minuten (etwa {court_60_pp} TL pro Person bei vier Spielern), {court_90|.} TL für 90 Minuten und {court_120|.} TL für 2 Stunden. Training und Mitgliedschaften kosten extra. Andere Clubs variieren — direkt nachfragen."
+      "Bei V7 Padel Antalya kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Training und Mitgliedschaften kosten extra. Andere Clubs variieren — direkt nachfragen."
      ],
      [
       "Wo kann ich in Antalya Padelunterricht nehmen?",
@@ -346,7 +346,7 @@
      ],
      [
       "Ile kosztuje kort do padla w Antalyi?",
-      "W V7 Padel Antalya kort kosztuje {court_60} TL za 60 minut (ok. {court_60_pp} TL od osoby przy czterech graczach), {court_90} TL za 90 minut i {court_120} TL za 2 godziny. Treningi i członkostwa są wyceniane osobno. Inne kluby — pytaj bezpośrednio."
+      "W V7 Padel Antalya gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut (cały kort {court_60} TL), {court_90_pp} TL od osoby za 90 minut (kort {court_90} TL) i {court_120_pp} TL od osoby za 2 godziny (kort {court_120} TL). Treningi i członkostwa są wyceniane osobno. Inne kluby — pytaj bezpośrednio."
      ],
      [
       "Gdzie wziąć lekcje padla w Antalyi?",
@@ -364,11 +364,11 @@
    "faqs": [
     [
      "How much does a padel court cost in Antalya?",
-     "At V7 Padel Antalya (Konyaaltı) a court costs {court_60|,} TL for 60 minutes, {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours. With four players that works out to roughly {court_60_pp} TL per person per hour. Other clubs vary — always confirm directly before booking as prices change with the season."
+     "At V7 Padel Antalya (Konyaaltı) a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). The price is per court, so with two or three players each person pays more. Other clubs vary — always confirm directly before booking as prices change with the season."
     ],
     [
      "Is padel cheap in Antalya compared to other Turkish cities?",
-     "Prices are broadly comparable across big Turkish cities, and padel in Türkiye is cheap by European standards. In Antalya the verified reference is V7 Padel: {court_60|,} TL per court-hour works out to about {court_60_pp} TL per person in a four — significantly below typical Western European club rates."
+     "Prices are broadly comparable across big Turkish cities, and padel in Türkiye is cheap by European standards. In Antalya the verified reference is V7 Padel: {court_60_pp} TL per person per hour in a four, {court_60|,} TL for the whole court — significantly below typical Western European club rates."
     ],
     [
      "Is there a padel membership in Antalya?",
@@ -376,7 +376,7 @@
     ],
     [
      "Can I get a padel court for two people in Antalya?",
-     "Yes — courts can be booked for two players (doubles on a full court, or singles if you prefer). The court price is the same regardless of player count; fewer players means a higher cost per person."
+     "Yes — courts can be booked for two players, to play singles. The court price is the same regardless of player count; fewer players means a higher cost per person."
     ],
     [
      "What is included in the court hire price?",
@@ -395,11 +395,11 @@
     "faqs": [
      [
       "Antalya'da padel kortu ne kadar?",
-      "V7 Padel Antalya'da (Konyaaltı) kort 60 dakika {court_60|.} TL, 90 dakika {court_90|.} TL, 2 saat {court_120|.} TL. Dört oyuncuyla kişi başı yaklaşık {court_60_pp} TL/saat. Raket ve top kulüpte mevcut."
+      "V7 Padel Antalya'da (Konyaaltı) dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Ücret kort başına olduğu için iki ya da üç kişi oynadığınızda kişi başı ücret artar. Raket ve top kulüpte mevcut."
      ],
      [
       "Türkiye genelinde padel pahalı mı?",
-      "Büyük şehirlerde fiyatlar genel olarak birbirine yakın ve Avrupa standartlarına göre Türkiye'de padel ucuz. Antalya'daki doğrulanmış referans V7 Padel: kort saati {court_60|.} TL — dörtte kişi başı ≈{court_60_pp} TL, Batı Avrupa kulüp fiyatlarının belirgin altında."
+      "Büyük şehirlerde fiyatlar genel olarak birbirine yakın ve Avrupa standartlarına göre Türkiye'de padel ucuz. Antalya'daki doğrulanmış referans V7 Padel: dört kişide saatlik kişi başı {court_60_pp} TL, kortun tamamı {court_60|.} TL — Batı Avrupa kulüp fiyatlarının belirgin altında."
      ],
      [
       "Antalya'da padel üyeliği var mı?",
@@ -427,11 +427,11 @@
     "faqs": [
      [
       "Сколько стоит падел-корт в Анталье?",
-      "В V7 Padel Antalya (Коньяалты) корт стоит {court_60} TL за 60 минут, {court_90} TL за 90 минут и {court_120} TL за 2 часа. Вчетвером выходит около {court_60_pp} TL с человека в час. Ракетки и мячи есть в клубе."
+      "В V7 Padel Antalya (Коньяалты) игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Цена за корт, поэтому вдвоём или втроём каждый платит больше. Ракетки и мячи есть в клубе."
      ],
      [
       "Падел в Турции дорогой?",
-      "По европейским меркам — дешёвый, и цены в больших городах близки. Проверенный ориентир Антальи — V7 Padel: {court_60} TL за корт-час ≈ {court_60_pp} TL с человека вчетвером — заметно ниже типичных ставок клубов Западной Европы."
+      "По европейским меркам — дешёвый, и цены в больших городах близки. Проверенный ориентир Антальи — V7 Padel: {court_60_pp} TL с человека за час вчетвером, весь корт {court_60} TL — заметно ниже типичных ставок клубов Западной Европы."
      ],
      [
       "Есть ли членство в падел-клубе Антальи?",
@@ -459,11 +459,11 @@
     "faqs": [
      [
       "Скільки коштує падел-корт в Анталії?",
-      "У V7 Padel Antalya (Коньяалти) корт коштує {court_60| } TL за 60 хвилин, {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години. За чотирьох гравців це приблизно {court_60_pp} TL з особи за годину. В інших клубах ціни відрізняються — завжди підтверджуйте напряму перед бронюванням, ціни змінюються за сезоном."
+      "У V7 Padel Antalya (Коньяалти) гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Ціна за корт, тому вдвох чи втрьох кожен платить більше. В інших клубах ціни відрізняються — завжди підтверджуйте напряму перед бронюванням, ціни змінюються за сезоном."
      ],
      [
       "Чи дешевий падел в Анталії порівняно з іншими містами Туреччини?",
-      "Ціни загалом порівнянні між великими містами Туреччини, а падел у Туреччині дешевий за європейськими мірками. В Анталії перевірений орієнтир — V7 Padel: {court_60| } TL за корт-годину — це близько {court_60_pp} TL з особи в четвірці, помітно нижче типових ставок клубів Західної Європи."
+      "Ціни загалом порівнянні між великими містами Туреччини, а падел у Туреччині дешевий за європейськими мірками. В Анталії перевірений орієнтир — V7 Padel: {court_60_pp} TL з людини за годину вчотирьох, весь корт {court_60| } TL — помітно нижче типових ставок клубів Західної Європи."
      ],
      [
       "Чи є в Анталії падел-членство?",
@@ -471,7 +471,7 @@
      ],
      [
       "Чи можна взяти падел-корт на двох в Анталії?",
-      "Так — корт можна забронювати на двох (парна гра на повному корті або сингл). Ціна корту однакова незалежно від кількості гравців; менше гравців — більша вартість на особу."
+      "Так — корт можна забронювати на двох, щоб грати один на один. Ціна корту однакова незалежно від кількості гравців; менше гравців — більша вартість на особу."
      ],
      [
       "Що входить у ціну оренди корту?",
@@ -491,11 +491,11 @@
     "faqs": [
      [
       "Was kostet ein Padelplatz in Antalya?",
-      "Bei V7 Padel Antalya (Konyaaltı) kostet ein Platz {court_60|.} TL für 60 Minuten, {court_90|.} TL für 90 Minuten und {court_120|.} TL für 2 Stunden. Bei vier Spielern sind das rund {court_60_pp} TL pro Person und Stunde. Andere Clubs variieren — vor der Buchung immer direkt bestätigen, Preise ändern sich saisonal."
+      "Bei V7 Padel Antalya (Konyaaltı) kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Der Preis gilt pro Platz — zu zweit oder zu dritt zahlt also jeder mehr. Andere Clubs variieren — vor der Buchung immer direkt bestätigen, Preise ändern sich saisonal."
      ],
      [
       "Ist Padel in Antalya günstig im Vergleich zu anderen türkischen Städten?",
-      "Die Preise sind in den großen türkischen Städten ähnlich, und Padel ist in der Türkei nach europäischen Maßstäben günstig. In Antalya ist die geprüfte Referenz V7 Padel: {court_60|.} TL pro Platzstunde ergibt etwa {court_60_pp} TL pro Person im Viererspiel — deutlich unter westeuropäischen Clubpreisen."
+      "Die Preise sind in den großen türkischen Städten ähnlich, und Padel ist in der Türkei nach europäischen Maßstäben günstig. In Antalya ist die geprüfte Referenz V7 Padel: {court_60_pp} TL pro Person und Stunde im Viererspiel, der ganze Platz {court_60|.} TL — deutlich unter westeuropäischen Clubpreisen."
      ],
      [
       "Gibt es Padel-Mitgliedschaften in Antalya?",
@@ -523,11 +523,11 @@
     "faqs": [
      [
       "Ile kosztuje kort do padla w Antalyi?",
-      "W V7 Padel Antalya (Konyaaltı) kort kosztuje {court_60} TL za 60 minut, {court_90} TL za 90 minut i {court_120} TL za 2 godziny. Przy czterech graczach to ok. {court_60_pp} TL od osoby za godzinę. Inne kluby się różnią — przed rezerwacją zawsze potwierdź bezpośrednio, ceny zmieniają się sezonowo."
+      "W V7 Padel Antalya (Konyaaltı) gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut (cały kort {court_60} TL), {court_90_pp} TL od osoby za 90 minut (kort {court_90} TL) i {court_120_pp} TL od osoby za 2 godziny (kort {court_120} TL). Cena jest za kort, więc we dwoje lub we troje każdy płaci więcej. Inne kluby się różnią — przed rezerwacją zawsze potwierdź bezpośrednio, ceny zmieniają się sezonowo."
      ],
      [
       "Czy padel w Antalyi jest tani na tle innych tureckich miast?",
-      "Ceny w dużych tureckich miastach są zbliżone, a padel w Turcji jest tani jak na standardy europejskie. W Antalyi sprawdzonym punktem odniesienia jest V7 Padel: {court_60} TL za kortogodzinę to ok. {court_60_pp} TL od osoby w czwórce — wyraźnie poniżej stawek klubów Europy Zachodniej."
+      "Ceny w dużych tureckich miastach są zbliżone, a padel w Turcji jest tani jak na standardy europejskie. W Antalyi sprawdzonym punktem odniesienia jest V7 Padel: {court_60_pp} TL od osoby za godzinę w czwórce, cały kort {court_60} TL — wyraźnie poniżej stawek klubów Europy Zachodniej."
      ],
      [
       "Czy w Antalyi są członkostwa padlowe?",
@@ -759,7 +759,7 @@
     ],
     [
      "How do I join an open padel game in Antalya?",
-     "Contact V7 Padel Antalya via WhatsApp ({phone}) or the Matchpoint app and ask about the next open game or mixer. The club will confirm timing, level and the court fee (same as regular court hire: {court_60|,} TL / 60 min split between four players)."
+     "Contact V7 Padel Antalya via WhatsApp ({phone}) or the Matchpoint app and ask about the next open game or mixer. The club will confirm timing, level and the court fee (same as regular court hire: {court_60_pp} TL per person for 60 minutes when four play, {court_60|,} TL for the court)."
     ],
     [
      "Is there a padel community in Antalya I can join?",
@@ -790,7 +790,7 @@
      ],
      [
       "Antalya'da open game'e nasıl katılırım?",
-      "V7 Padel Antalya'ya WhatsApp'tan ({phone}) veya Matchpoint uygulamasından ulaşın ve bir sonraki open game'i sorun. Kulüp saati, seviyeyi ve kort ücretini onaylar (normal kort kirasıyla aynıdır: 60 dakika {court_60|.} TL, dört oyuncu arasında bölüşülür)."
+      "V7 Padel Antalya'ya WhatsApp'tan ({phone}) veya Matchpoint uygulamasından ulaşın ve bir sonraki open game'i sorun. Kulüp saati, seviyeyi ve kort ücretini onaylar (normal kort kirasıyla aynıdır: dört kişide 60 dakika kişi başı {court_60_pp} TL, kort {court_60|.} TL)."
      ],
      [
       "Antalya'da katılabileceğim bir padel topluluğu var mı?",
@@ -822,7 +822,7 @@
      ],
      [
       "Как присоединиться к open-игре в Анталье?",
-      "Свяжитесь с V7 Padel Antalya через WhatsApp ({phone}) или приложение Matchpoint и спросите про ближайшую open-игру или миксер. Клуб подтвердит время, уровень и стоимость корта (та же, что обычная аренда: {court_60| } TL / 60 мин на четверых)."
+      "Свяжитесь с V7 Padel Antalya через WhatsApp ({phone}) или приложение Matchpoint и спросите про ближайшую open-игру или миксер. Клуб подтвердит время, уровень и стоимость корта (та же, что обычная аренда: {court_60_pp} TL с человека за 60 минут вчетвером, корт {court_60| } TL)."
      ],
      [
       "Есть ли в Анталье падел-комьюнити, к которому можно присоединиться?",
@@ -854,7 +854,7 @@
      ],
      [
       "Як приєднатися до open-гри в Анталії?",
-      "Зв'яжіться з V7 Padel Antalya через WhatsApp ({phone}) або застосунок Matchpoint і запитайте про найближчу open-гру чи міксер. Клуб підтвердить час, рівень і вартість корту (та сама, що звичайна оренда: {court_60| } TL / 60 хв на чотирьох)."
+      "Зв'яжіться з V7 Padel Antalya через WhatsApp ({phone}) або застосунок Matchpoint і запитайте про найближчу open-гру чи міксер. Клуб підтвердить час, рівень і вартість корту (та сама, що звичайна оренда: {court_60_pp} TL з людини за 60 хвилин учотирьох, корт {court_60| } TL)."
      ],
      [
       "Чи є в Анталії падел-спільнота, до якої можна приєднатися?",
@@ -886,7 +886,7 @@
      ],
      [
       "Wie nehme ich an einem offenen Spiel in Antalya teil?",
-      "Kontaktieren Sie V7 Padel Antalya per WhatsApp ({phone}) oder Matchpoint-App und fragen Sie nach dem nächsten offenen Spiel. Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: {court_60|.} TL / 60 Min geteilt durch vier)."
+      "Kontaktieren Sie V7 Padel Antalya per WhatsApp ({phone}) oder Matchpoint-App und fragen Sie nach dem nächsten offenen Spiel. Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: {court_60_pp} TL pro Person für 60 Minuten zu viert, Platz {court_60|.} TL)."
      ],
      [
       "Gibt es in Antalya eine Padel-Community?",
@@ -918,7 +918,7 @@
      ],
      [
       "Jak dołączyć do gry otwartej w Antalyi?",
-      "Skontaktuj się z V7 Padel Antalya przez WhatsApp ({phone}) lub aplikację Matchpoint i zapytaj o najbliższą grę otwartą. Klub potwierdzi godzinę, poziom i opłatę za kort (jak zwykły wynajem: {court_60} TL / 60 min dzielone na czterech)."
+      "Skontaktuj się z V7 Padel Antalya przez WhatsApp ({phone}) lub aplikację Matchpoint i zapytaj o najbliższą grę otwartą. Klub potwierdzi godzinę, poziom i opłatę za kort (jak zwykły wynajem: {court_60_pp} TL od osoby za 60 minut w czwórkę, kort {court_60} TL)."
      ],
      [
       "Czy w Antalyi jest społeczność padlowa, do której mogę dołączyć?",
@@ -1101,11 +1101,11 @@
     ],
     [
      "Can tourists play padel in Türkiye?",
-     "Yes, and Antalya is the easiest city for it: V7 Padel (Konyaaltı) runs daily open games where solo travellers are matched by level, staff speak TR/EN/RU/UA/DE, and rackets are rented at the club. Court prices in Türkiye are low by European standards — at V7 a court is {court_60} TL per hour (about {court_60_pp} TL per person for four). Book via WhatsApp {phone} or the Matchpoint app."
+     "Yes, and Antalya is the easiest city for it: V7 Padel (Konyaaltı) runs daily open games where solo travellers are matched by level, staff speak TR/EN/RU/UA/DE, and rackets are rented at the club. Court prices in Türkiye are low by European standards — at V7 an hour costs {court_60_pp} TL per person when four play ({court_60} TL for the court). Book via WhatsApp {phone} or the Matchpoint app."
     ],
     [
      "How much does padel cost in Türkiye?",
-     "Prices vary by city and venue type. As a verified reference point: V7 Padel Antalya charges {court_60} TL / 60 min per court (≈{court_60_pp} TL per person in a four), {court_90} TL / 90 min, {court_120} TL / 2 hours, with rackets and balls available at the club. Hotel and fitness-club courts elsewhere set their own rates — ask locally."
+     "Prices vary by city and venue type. As a verified reference point: at V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes ({court_60} TL per court), {court_90_pp} TL for 90 minutes ({court_90} TL) and {court_120_pp} TL for 2 hours ({court_120} TL), with rackets and balls available at the club. Hotel and fitness-club courts elsewhere set their own rates — ask locally."
     ],
     [
      "Does Türkiye have a padel rating system?",
@@ -1132,11 +1132,11 @@
      ],
      [
       "Turistler Türkiye'de padel oynayabilir mi?",
-      "Evet — ve bunun için en kolay şehir Antalya: V7 Padel (Konyaaltı) her gün açık oyunlar düzenliyor, yalnız gelen oyuncular seviyesine göre eşleştiriliyor, ekip TR/EN/RU/UA/DE konuşuyor ve raket kulüpten kiralanabiliyor. Türkiye'de kort fiyatları Avrupa'ya göre düşük — V7'de kort saati {court_60} TL (dört kişide kişi başı ≈{court_60_pp} TL). Rezervasyon: WhatsApp {phone} veya Matchpoint uygulaması."
+      "Evet — ve bunun için en kolay şehir Antalya: V7 Padel (Konyaaltı) her gün açık oyunlar düzenliyor, yalnız gelen oyuncular seviyesine göre eşleştiriliyor, ekip TR/EN/RU/UA/DE konuşuyor ve raket kulüpten kiralanabiliyor. Türkiye'de kort fiyatları Avrupa'ya göre düşük — V7'de dört kişide saatlik kişi başı {court_60_pp} TL (kort {court_60} TL). Rezervasyon: WhatsApp {phone} veya Matchpoint uygulaması."
      ],
      [
       "Türkiye'de padel ne kadar?",
-      "Fiyat şehre ve tesise göre değişiyor. Doğrulanmış referans: V7 Padel Antalya'da kort 60 dk {court_60} TL (dörtte kişi başı ≈{court_60_pp} TL), 90 dk {court_90} TL, 2 saat {court_120} TL; raket ve top kulüpte mevcut. Otel ve spor salonu kortları kendi tarifesini uyguluyor — yerinde sorun."
+      "Fiyat şehre ve tesise göre değişiyor. Doğrulanmış referans: V7 Padel Antalya'da dört kişide kişi başı 60 dk {court_60_pp} TL (kort {court_60} TL), 90 dk {court_90_pp} TL (kort {court_90} TL), 2 saat {court_120_pp} TL (kort {court_120} TL); raket ve top kulüpte mevcut. Otel ve spor salonu kortları kendi tarifesini uyguluyor — yerinde sorun."
      ],
      [
       "Türkiye'de padel puan sistemi var mı?",
@@ -1164,11 +1164,11 @@
      ],
      [
       "Может ли турист поиграть в падел в Турции?",
-      "Да, и проще всего это сделать в Анталье: V7 Padel (Коньяалты) ежедневно проводит открытые игры, одиночных игроков подбирают по уровню, персонал говорит на TR/EN/RU/UA/DE, ракетку можно взять в клубе. Цены на корты в Турции низкие по европейским меркам — в V7 корт стоит {court_60} TL в час (около {court_60_pp} TL с человека вчетвером). Бронь: WhatsApp {phone} или приложение Matchpoint."
+      "Да, и проще всего это сделать в Анталье: V7 Padel (Коньяалты) ежедневно проводит открытые игры, одиночных игроков подбирают по уровню, персонал говорит на TR/EN/RU/UA/DE, ракетку можно взять в клубе. Цены на корты в Турции низкие по европейским меркам — в V7 час вчетвером стоит {court_60_pp} TL с человека (корт {court_60} TL). Бронь: WhatsApp {phone} или приложение Matchpoint."
      ],
      [
       "Сколько стоит падел в Турции?",
-      "Цена зависит от города и типа площадки. Проверенный ориентир: в V7 Padel Antalya корт 60 минут — {court_60} TL (вчетвером ≈{court_60_pp} TL с человека), 90 минут — {court_90} TL, 2 часа — {court_120} TL; ракетки и мячи есть на месте. Отельные и фитнес-корты ставят свои тарифы — уточняйте на месте."
+      "Цена зависит от города и типа площадки. Проверенный ориентир: в V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (корт {court_60} TL), {court_90_pp} TL за 90 минут (корт {court_90} TL), {court_120_pp} TL за 2 часа (корт {court_120} TL); ракетки и мячи есть на месте. Отельные и фитнес-корты ставят свои тарифы — уточняйте на месте."
      ],
      [
       "Есть ли в Турции рейтинговая система по паделу?",
@@ -1196,11 +1196,11 @@
      ],
      [
       "Чи можуть туристи грати в падел у Туреччині?",
-      "Так, і Анталія — найпростіше місто для цього: V7 Padel (Коньяалти) щодня проводить open-ігри, де мандрівників-одинаків підбирають за рівнем, персонал розмовляє TR/EN/RU/UA/DE, ракетки орендуються в клубі. Ціни на корти в Туреччині низькі за європейськими мірками — у V7 корт коштує {court_60} TL за годину (близько {court_60_pp} TL з особи за чотирьох). Бронювання через WhatsApp {phone} або застосунок Matchpoint."
+      "Так, і Анталія — найпростіше місто для цього: V7 Padel (Коньяалти) щодня проводить open-ігри, де мандрівників-одинаків підбирають за рівнем, персонал розмовляє TR/EN/RU/UA/DE, ракетки орендуються в клубі. Ціни на корти в Туреччині низькі за європейськими мірками — у V7 година вчотирьох коштує {court_60_pp} TL з людини (корт {court_60} TL). Бронювання через WhatsApp {phone} або застосунок Matchpoint."
      ],
      [
       "Скільки коштує падел у Туреччині?",
-      "Ціни різняться за містом і типом майданчика. Перевірений орієнтир: V7 Padel Antalya — {court_60} TL / 60 хв за корт (≈{court_60_pp} TL з особи в четвірці), {court_90} TL / 90 хв, {court_120} TL / 2 години; ракетки й м'ячі є в клубі. Готельні та фітнес-корти в інших містах встановлюють власні ціни — питайте на місці."
+      "Ціни різняться за містом і типом майданчика. Перевірений орієнтир: у V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (корт {court_60} TL), {court_90_pp} TL за 90 хвилин (корт {court_90} TL), {court_120_pp} TL за 2 години (корт {court_120} TL); ракетки й м'ячі є в клубі. Готельні та фітнес-корти в інших містах встановлюють власні ціни — питайте на місці."
      ],
      [
       "Чи є в Туреччині падел-рейтинг?",
@@ -1222,7 +1222,7 @@
     ],
     [
      "How does the serve work in padel?",
-     "Bounce the ball once behind the service line, then hit it at or below waist level, diagonally into the opponents' service box. You get two attempts, like in tennis. The ball may touch the glass after bouncing in the box, but if it hits the wire mesh directly it is a fault."
+     "Bounce the ball once behind the service line, then hit it at or below waist level, diagonally into the opponents' service box. You get two attempts, like in tennis. The ball may touch the glass after bouncing in the box, but if after that bounce it hits the wire mesh, it is a fault."
     ],
     [
      "Can the ball hit the walls?",
@@ -1257,7 +1257,7 @@
      ],
      [
       "Padelde servis nasıl atılır?",
-      "Servis çizgisinin gerisinde topu bir kez sektirin, bel hizasında veya altında, çapraz servis kutusuna vurun. Teniste olduğu gibi iki hakkınız var. Top kutuya sektikten sonra cama değebilir; ama doğrudan tel örgüye çarparsa hata sayılır."
+      "Servis çizgisinin gerisinde topu bir kez sektirin, bel hizasında veya altında, çapraz servis kutusuna vurun. Teniste olduğu gibi iki hakkınız var. Top kutuya sektikten sonra cama değebilir; ama bu sekmeden sonra tel örgüye çarparsa servis hata sayılır."
      ],
      [
       "Top duvara çarpabilir mi?",
@@ -1293,7 +1293,7 @@
      ],
      [
       "Как подавать в паделе?",
-      "За линией подачи ударьте мяч после одного отскока, на уровне пояса или ниже, по диагонали в квадрат подачи соперников. Как и в теннисе — две попытки. После отскока в квадрате мяч может коснуться стекла, но прямое попадание в сетку-рабицу — ошибка."
+      "За линией подачи ударьте мяч после одного отскока, на уровне пояса или ниже, по диагонали в квадрат подачи соперников. Как и в теннисе — две попытки. После отскока в квадрате мяч может коснуться стекла, но если после отскока он попал в сетку-рабицу — это ошибка."
      ],
      [
       "Мяч может бить в стену?",
@@ -1329,7 +1329,7 @@
      ],
      [
       "Як працює подача в паделі?",
-      "Один раз відбийте м'яч від землі за лінією подачі, потім ударте на рівні пояса або нижче, по діагоналі в квадрат подачі суперників. Є дві спроби, як у тенісі. Після відскоку в квадраті м'яч може торкнутися скла, але якщо він одразу влучає в сітку-рабицю — це помилка."
+      "Один раз відбийте м'яч від землі за лінією подачі, потім ударте на рівні пояса або нижче, по діагоналі в квадрат подачі суперників. Є дві спроби, як у тенісі. Після відскоку в квадраті м'яч може торкнутися скла, але якщо після відскоку він влучає в сітку-рабицю — це помилка."
      ],
      [
       "Чи може м'яч бити у стіни?",
@@ -2132,7 +2132,7 @@
     ],
     [
      "How much does a padel court cost in Antalya?",
-     "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes (about {court_60_pp} TL per person for four players), {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours. Other clubs set their own prices — ask directly."
+     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). Other clubs set their own prices — ask directly."
     ]
    ],
    "tr": {
@@ -2155,7 +2155,7 @@
      ],
      [
       "Padel kortu ücreti ne kadar?",
-      "V7 Padel Antalya'da kort ücreti 60 dakika için {court_60|.} TL (dört oyuncuda kişi başı yaklaşık {court_60_pp} TL), 90 dakika için {court_90|.} TL, 2 saat için {court_120|.} TL. Diğer kulüpler fiyatlarını kendileri belirliyor — doğrudan sorun."
+      "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Diğer kulüpler fiyatlarını kendileri belirliyor — doğrudan sorun."
      ]
     ]
    },
@@ -2179,7 +2179,7 @@
      ],
      [
       "Сколько стоит падел-корт в Анталье?",
-      "В V7 Padel Antalya корт стоит {court_60| } TL за 60 минут (около {court_60_pp} TL с человека при игре вчетвером), {court_90| } TL за 90 минут и {court_120| } TL за 2 часа. У других клубов цены свои — уточняйте напрямую."
+      "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). У других клубов цены свои — уточняйте напрямую."
      ]
     ]
    },
@@ -2203,7 +2203,7 @@
      ],
      [
       "Скільки коштує падел-корт в Анталії?",
-      "У V7 Padel Antalya корт коштує {court_60| } TL за 60 хвилин (близько {court_60_pp} TL з людини при грі вчотирьох), {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години. В інших клубах ціни свої — уточнюйте напряму."
+      "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). В інших клубах ціни свої — уточнюйте напряму."
      ]
     ]
    }
@@ -2229,7 +2229,7 @@
     ],
     [
      "How much does a padel court cost near Belek?",
-     "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes (about {court_60_pp} TL per person for four players), {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours. Hotel courts in Belek are priced by each hotel — ask at reception."
+     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). Hotel courts in Belek are priced by each hotel — ask at reception."
     ]
    ],
    "tr": {
@@ -2252,7 +2252,7 @@
      ],
      [
       "Belek yakınında padel kortu ücreti ne kadar?",
-      "V7 Padel Antalya'da kort ücreti 60 dakika için {court_60|.} TL (dört oyuncuda kişi başı yaklaşık {court_60_pp} TL), 90 dakika için {court_90|.} TL, 2 saat için {court_120|.} TL. Belek'teki otel kortlarını her otel kendisi fiyatlandırıyor — resepsiyona sorun."
+      "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Belek'teki otel kortlarını her otel kendisi fiyatlandırıyor — resepsiyona sorun."
      ]
     ]
    },
@@ -2276,7 +2276,7 @@
      ],
      [
       "Сколько стоит падел-корт рядом с Белеком?",
-      "В V7 Padel Antalya корт стоит {court_60| } TL за 60 минут (около {court_60_pp} TL с человека при игре вчетвером), {court_90| } TL за 90 минут и {court_120| } TL за 2 часа. Корты при отелях Белека каждый отель оценивает сам — спросите на ресепшене."
+      "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Корты при отелях Белека каждый отель оценивает сам — спросите на ресепшене."
      ]
     ]
    },
@@ -2300,7 +2300,7 @@
      ],
      [
       "Скільки коштує падел-корт поруч із Белеком?",
-      "У V7 Padel Antalya корт коштує {court_60| } TL за 60 хвилин (близько {court_60_pp} TL з людини при грі вчотирьох), {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години. Корти при готелях Белека кожен готель оцінює сам — запитайте на рецепції."
+      "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Корти при готелях Белека кожен готель оцінює сам — запитайте на рецепції."
      ]
     ]
    }
@@ -2326,7 +2326,7 @@
     ],
     [
      "How much does a padel court cost near Kemer?",
-     "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes (about {court_60_pp} TL per person for four players), {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours. Hotel courts in Kemer are priced by each hotel — ask at reception."
+     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). Hotel courts in Kemer are priced by each hotel — ask at reception."
     ]
    ],
    "tr": {
@@ -2349,7 +2349,7 @@
      ],
      [
       "Kemer yakınında padel kortu ücreti ne kadar?",
-      "V7 Padel Antalya'da kort ücreti 60 dakika için {court_60|.} TL (dört oyuncuda kişi başı yaklaşık {court_60_pp} TL), 90 dakika için {court_90|.} TL, 2 saat için {court_120|.} TL. Kemer'deki otel kortlarını her otel kendisi fiyatlandırıyor — resepsiyona sorun."
+      "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Kemer'deki otel kortlarını her otel kendisi fiyatlandırıyor — resepsiyona sorun."
      ]
     ]
    },
@@ -2373,7 +2373,7 @@
      ],
      [
       "Сколько стоит падел-корт рядом с Кемером?",
-      "В V7 Padel Antalya корт стоит {court_60| } TL за 60 минут (около {court_60_pp} TL с человека при игре вчетвером), {court_90| } TL за 90 минут и {court_120| } TL за 2 часа. Корты при отелях Кемера каждый отель оценивает сам — спросите на ресепшене."
+      "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Корты при отелях Кемера каждый отель оценивает сам — спросите на ресепшене."
      ]
     ]
    },
@@ -2397,7 +2397,7 @@
      ],
      [
       "Скільки коштує падел-корт поруч із Кемером?",
-      "У V7 Padel Antalya корт коштує {court_60| } TL за 60 хвилин (близько {court_60_pp} TL з людини при грі вчотирьох), {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години. Корти при готелях Кемера кожен готель оцінює сам — запитайте на рецепції."
+      "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Корти при готелях Кемера кожен готель оцінює сам — запитайте на рецепції."
      ]
     ]
    }
@@ -2423,7 +2423,7 @@
     ],
     [
      "How much does a padel court cost in Antalya?",
-     "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes (about {court_60_pp} TL per person for four players), {court_90|,} TL for 90 minutes and {court_120|,} TL for 2 hours. Hotel courts around Side are priced by each hotel — ask at reception."
+     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). Hotel courts around Side are priced by each hotel — ask at reception."
     ]
    ],
    "tr": {
@@ -2446,7 +2446,7 @@
      ],
      [
       "Antalya'da padel kortu ücreti ne kadar?",
-      "V7 Padel Antalya'da kort ücreti 60 dakika için {court_60|.} TL (dört oyuncuda kişi başı yaklaşık {court_60_pp} TL), 90 dakika için {court_90|.} TL, 2 saat için {court_120|.} TL. Side çevresindeki otel kortlarını her otel kendisi fiyatlandırıyor — resepsiyona sorun."
+      "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Side çevresindeki otel kortlarını her otel kendisi fiyatlandırıyor — resepsiyona sorun."
      ]
     ]
    },
@@ -2470,7 +2470,7 @@
      ],
      [
       "Сколько стоит падел-корт в Анталье?",
-      "В V7 Padel Antalya корт стоит {court_60| } TL за 60 минут (около {court_60_pp} TL с человека при игре вчетвером), {court_90| } TL за 90 минут и {court_120| } TL за 2 часа. Корты при отелях Сиде каждый отель оценивает сам — спросите на ресепшене."
+      "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Корты при отелях Сиде каждый отель оценивает сам — спросите на ресепшене."
      ]
     ]
    },
@@ -2494,7 +2494,7 @@
      ],
      [
       "Скільки коштує падел-корт в Анталії?",
-      "У V7 Padel Antalya корт коштує {court_60| } TL за 60 хвилин (близько {court_60_pp} TL з людини при грі вчотирьох), {court_90| } TL за 90 хвилин і {court_120| } TL за 2 години. Корти при готелях Сіде кожен готель оцінює сам — запитайте на рецепції."
+      "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Корти при готелях Сіде кожен готель оцінює сам — запитайте на рецепції."
      ]
     ]
    }
@@ -2520,7 +2520,7 @@
     ],
     [
      "What does a court cost near Sarısu?",
-     "At V7 Padel Antalya a court is {court_60|,} TL for 60 minutes, {court_90|,} TL for 90 minutes and {court_120|,} TL for two hours — per court, split between up to four players, so roughly {court_60_pp} TL per person an hour."
+     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes, {court_90_pp} TL for 90 minutes and {court_120_pp|,} TL for two hours — the price is per court ({court_60|,}, {court_90|,} and {court_120|,} TL), split between up to four players."
     ],
     [
      "I am here alone — can I still play?",
@@ -2547,7 +2547,7 @@
      ],
      [
       "Fiyat ne kadar?",
-      "60 dakika {court_60|.} TL, 90 dakika {court_90|.} TL, 2 saat {court_120|.} TL. Ücret kort başına; dört kişide kişi başı saatlik yaklaşık {court_60_pp} TL."
+      "Dört kişide kişi başı 60 dakika {court_60_pp} TL, 90 dakika {court_90_pp} TL, 2 saat {court_120_pp|.} TL; kortun tamamı {court_60|.} TL, {court_90|.} TL ve {court_120|.} TL. Ücret kort başınadır; iki ya da üç kişi oynadığınızda kişi başı ücret artar."
      ],
      [
       "Tek başımayım, yine de oynayabilir miyim?",
@@ -2575,7 +2575,7 @@
      ],
      [
       "Сколько стоит корт?",
-      "60 минут — {court_60| } ₺, 90 минут — {court_90| } ₺, 2 часа — {court_120| } ₺. Цена за корт целиком, при четверых это примерно {court_60_pp} ₺ с человека за час."
+      "Вчетвером 60 минут — {court_60_pp} ₺ с человека, 90 минут — {court_90_pp} ₺, 2 часа — {court_120_pp| } ₺; весь корт — {court_60| } ₺, {court_90| } ₺ и {court_120| } ₺. Цена за корт целиком, поэтому вдвоём или втроём каждый платит больше."
      ],
      [
       "Я один, смогу сыграть?",
@@ -2601,7 +2601,7 @@
     ],
     [
      "How much is a court in Konyaaltı?",
-     "{court_60|,} TL for 60 minutes, {court_90|,} TL for 90 minutes, {court_120|,} TL for two hours — per court for up to four players, about {court_60_pp} TL per person an hour."
+     "When four play, it is {court_60_pp} TL per person for 60 minutes, {court_90_pp} TL for 90 minutes and {court_120_pp|,} TL for two hours — the price is per court: {court_60|,}, {court_90|,} and {court_120|,} TL."
     ],
     [
      "When is it busiest?",
@@ -2628,7 +2628,7 @@
      ],
      [
       "Saatlik ücret ne kadar?",
-      "60 dakika {court_60|.} TL, 90 dakika {court_90|.} TL, 2 saat {court_120|.} TL. Ücret kort başına, dörde bölündüğünde kişi başı saatlik yaklaşık {court_60_pp} TL."
+      "Dört kişide kişi başı 60 dakika {court_60_pp} TL, 90 dakika {court_90_pp} TL, 2 saat {court_120_pp|.} TL; kortun tamamı {court_60|.} TL, {court_90|.} TL ve {court_120|.} TL. Ücret kort başınadır ve oyuncular arasında bölünür; daha az kişiyle kişi başı ücret artar."
      ],
      [
       "En yoğun saatler hangileri?",
@@ -2656,7 +2656,7 @@
      ],
      [
       "Сколько стоит час?",
-      "60 минут — {court_60| } ₺, 90 минут — {court_90| } ₺, 2 часа — {court_120| } ₺. Цена за корт целиком; при четверых это около {court_60_pp} ₺ с человека за час."
+      "Вчетвером 60 минут — {court_60_pp} ₺ с человека, 90 минут — {court_90_pp} ₺, 2 часа — {court_120_pp| } ₺; весь корт — {court_60| } ₺, {court_90| } ₺ и {court_120| } ₺. Цена за корт целиком; вдвоём или втроём каждый платит больше."
      ],
      [
       "Когда больше всего народу?",
@@ -2694,7 +2694,7 @@
     ],
     [
      "How much does coaching cost?",
-     "Prices depend on format (private, pair, small group) and change seasonally — ask the club directly on WhatsApp for the current rate card. Court hire is separate: {court_60|,} TL per hour for the court, split between players."
+     "Prices depend on format (private, pair, small group) and change seasonally — ask the club directly on WhatsApp for the current rate card. Court hire is separate: {court_60_pp} TL per person per hour when four play ({court_60|,} TL for the court)."
     ]
    ],
    "ru": {
@@ -2721,7 +2721,7 @@
      ],
      [
       "Сколько стоит занятие?",
-      "Зависит от формата (индивидуально, вдвоём, мини-группа) и меняется по сезону — актуальный прайс лучше спросить в клубе в WhatsApp. Аренда корта считается отдельно: {court_60| } ₺ за час на корт, делится между игроками."
+      "Зависит от формата (индивидуально, вдвоём, мини-группа) и меняется по сезону — актуальный прайс лучше спросить в клубе в WhatsApp. Аренда корта считается отдельно: {court_60_pp} ₺ с человека за час вчетвером (корт {court_60| } ₺)."
      ]
     ]
    }

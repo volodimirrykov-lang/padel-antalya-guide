@@ -57,6 +57,12 @@ else:
 
 # цена из pricing_TRY
 p = club["pricing_TRY"]
+# сумма с человека — ровно цена корта на четверых, иначе на сайте разойдутся две цифры
+# (обещание Acceptance 25.12; владелец 25.12 20:57: «500 с человека, ниже 2000»)
+for _k in ("court_60min", "court_90min", "court_120min"):
+    for _v in (p.get(_k) or {}, (p.get(_k) or {}).get("daytime") or {}):
+        if _v.get("per_court") is not None and (_v.get("per_person") is None or int(_v["per_person"]) * 4 != int(_v["per_court"])):
+            sys.exit(f"{_k}: per_person {_v.get('per_person')} × 4 ≠ per_court {_v['per_court']} в registry — цены гида не трогаю")
 price = (f"{p['court_60min']['per_court']} TL / 60 min "
          f"(≈{p['court_60min']['per_person']} TL pp for four), "
          f"{p['court_90min']['per_court']} TL / 90 min, "
