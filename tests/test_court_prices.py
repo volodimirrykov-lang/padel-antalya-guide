@@ -44,20 +44,21 @@ def test_no_start_date_leaves_text_untouched():
 
 
 def test_every_evening_price_names_holidays():
-    word = {"en": "public holidays", "tr": "resmî tatil", "ru": "праздники", "uk": "свята", "de": "Feiertag", "pl": "święta"}
+    word = {"en": "public holidays", "tr": "resmî tatil", "ru": "праздники", "uk": "свята", "de": "Feiertag", "pl": "święta", "es": "festivos", "fr": "jours fériés"}
     assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and word[p["lang"]] not in p["new"]] == []
 
 
 def test_evening_price_names_the_border_not_the_evening():
-    border = {"en": "from 17:00", "tr": "17:00'den itibaren", "ru": "с 17:00", "uk": "з 17:00", "de": "ab 17:00", "pl": "od 17:00"}
+    border = {"en": "from 17:00", "tr": "17:00'den itibaren", "ru": "с 17:00", "uk": "з 17:00", "de": "ab 17:00", "pl": "od 17:00", "es": "a partir de las 17:00", "fr": "à partir de 17 h"}
     assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and border[p["lang"]] not in p["new"]] == []
 
 
 def test_no_price_comparison_with_europe_and_tax_named():
     text = " ".join(cp.apply(s, TWO) for s in TOPICS)
     assert not re.search(r"European standards|European club|Avrupa standart|Avrupa'daki kulüp|Avrupa'ya|европейским меркам|Западной Европы"
-                         r"|європейськими|Західної Європи|europäischen Maßst|westeuropäisch|standardy europ|Europy Zachodniej", text)
-    assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and not re.search("VAT|KDV|MwSt", p["new"])] == []
+                         r"|європейськими|Західної Європи|europäischen Maßst|westeuropäisch|standardy europ|Europy Zachodniej"
+                         r"|estándares europeos|Europa occidental|standards européens|Europe de l'Ouest", text)
+    assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and not re.search("VAT|KDV|MwSt|IVA|TVA", p["new"])] == []
 
 
 def test_every_phrase_is_still_in_topics():
