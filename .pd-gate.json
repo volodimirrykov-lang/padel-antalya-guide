@@ -124,6 +124,22 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp и JSON-LD, clubs_data ← registry) на французских страницах тем — тот же номер, что на остальных языках (сверено CMO 16.12), не персональные данные. Любой другой номер отклоняет src/check_phones.py. Growth 25.12, перевод тем на fr"
+  },
+  {
+   "paths": [
+    "docs/tournaments-antalya-this-week/index.html",
+    "docs/tr/tournaments-antalya-this-week/index.html",
+    "docs/ru/tournaments-antalya-this-week/index.html",
+    "docs/uk/tournaments-antalya-this-week/index.html",
+    "docs/de/tournaments-antalya-this-week/index.html",
+    "docs/pl/tournaments-antalya-this-week/index.html",
+    "docs/es/tournaments-antalya-this-week/index.html",
+    "docs/fr/tournaments-antalya-this-week/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya из clubs_data.json (primary) в ссылке WhatsApp автостраницы турниров (src/tournaments_page.py), не персональные данные. Любой другой номер отклоняет src/check_phones.py"
   }
  ]
 }
