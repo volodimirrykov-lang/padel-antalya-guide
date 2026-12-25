@@ -25,7 +25,7 @@ TEXT = {
         "pl": "2 odkryte korty do padla + 1 do pickleballa", "es": "2 pistas de pádel al aire libre + 1 de pickleball",
         "fr": "2 terrains de padel en plein air + 1 de pickleball"},
     "covered and outdoor courts across 3 locations": {
-        "tr": "3 tesiste kapalı ve açık kortlar", "ru": "крытые и открытые корты на 3 площадках",
+        "tr": "3 tesiste üstü kapalı ve açık kortlar", "ru": "крытые и открытые корты на 3 площадках",
         "uk": "криті та відкриті корти на 3 майданчиках", "de": "überdachte Plätze und Außenplätze an 3 Standorten",
         "pl": "korty zadaszone i odkryte w 3 lokalizacjach", "es": "pistas cubiertas y al aire libre en 3 sedes",
         "fr": "terrains couverts et en plein air sur 3 sites"},
@@ -37,7 +37,7 @@ TEXT = {
         "tr": "Açık", "ru": "Открытые", "uk": "Відкриті", "de": "Im Freien", "pl": "Odkryte",
         "es": "Al aire libre", "fr": "Plein air"},
     "Covered + Outdoor": {
-        "tr": "Kapalı + açık", "ru": "Крытые + открытые", "uk": "Криті + відкриті", "de": "Überdacht + im Freien",
+        "tr": "Üstü kapalı + açık", "ru": "Крытые + открытые", "uk": "Криті + відкриті", "de": "Überdacht + im Freien",
         "pl": "Zadaszone + odkryte", "es": "Cubiertas + al aire libre", "fr": "Couverts + plein air"},
     "Matchpoint app / WhatsApp": {
         "tr": "Matchpoint uygulaması / WhatsApp", "ru": "приложение Matchpoint / WhatsApp",
