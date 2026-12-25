@@ -12,7 +12,8 @@ if ! git diff --quiet docs/; then
             docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week
     git commit --no-verify -q -m "tournaments page auto-refresh $(date +%Y-%m-%dT%H:%M)"
     git push -q origin main
-    KEY=$(cat docs/*.txt 2>/dev/null | head -c 40)
+    # В docs два файла ключа плюс llms.txt и robots.txt: берём один ключ, имя файла = ключ.
+    KEY=$(ls docs | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | cut -d. -f1)
     if [ -n "$KEY" ]; then
         curl -s -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json" --max-time 25 \
           -d "{\"host\":\"padelantalya.org\",\"key\":\"$KEY\",\"urlList\":[\"https://padelantalya.org/tournaments-antalya-this-week/\"]}" \
