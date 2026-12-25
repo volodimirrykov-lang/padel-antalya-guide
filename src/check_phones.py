@@ -11,6 +11,7 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,6 +24,17 @@ PHONES = [
 ]
 
 
+# Как tools/pd_gate._normalize бэкенда: NFKC (полноширинные цифры и неразрывный пробел → обычные),
+# без невидимых знаков. Общие ворота нормализуют текст перед поиском, и без этого чужой номер
+# с U+00A0 или полноширинными цифрами они видели бы и пропускали по разрешению, а здесь он не находился
+# (Security 25.12).
+_INVISIBLE = re.compile("[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\x00]")
+
+
+def normalize(text):
+    return _INVISIBLE.sub("", unicodedata.normalize("NFKC", text))
+
+
 def digits(s):
     d = re.sub(r"\D", "", s)
     return "9" + d if len(d) == 11 and d.startswith("05") else d
@@ -30,7 +42,7 @@ def digits(s):
 
 def foreign(text, club):
     """Номера в тексте, кроме номера клуба (только последние 2 цифры — полный номер не печатаем)."""
-    return ["…" + digits(m.group(0))[-2:] for p in PHONES for m in p.finditer(text)
+    return ["…" + digits(m.group(0))[-2:] for p in PHONES for m in p.finditer(normalize(text))
             if digits(m.group(0)) != club]
 
 
@@ -60,6 +72,13 @@ def selftest():
     assert len(foreign(f"wa.me/{other}?text=a", club)) == 1
     assert len(foreign(f"0{other[2:]}", club)) == 1
     assert foreign("3.100 TL, 2026-12-18", club) == []
+    # обход Security 25.12: неразрывные пробелы, полноширинные цифры, невидимые знаки
+    nbsp = plus(other).replace(" ", "\u00a0")
+    assert len(foreign(nbsp, club)) == 1
+    wide = "".join(chr(ord(c) + 0xFEE0) if c.isdigit() else c for c in plus(other))
+    assert len(foreign(wide, club)) == 1
+    assert len(foreign(plus(other)[:6] + "\u200b" + plus(other)[6:], club)) == 1
+    assert foreign(plus(club).replace(" ", "\u00a0"), club) == []
     print("selftest OK")
     return 0
 
