@@ -49,6 +49,26 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp, clubs_data ← registry) — тот же, что на детских и турнирных страницах (сверено CMO 16.12), не персональные данные. Любой другой номер отклоняет src/check_phones.py (.git-hooks/pre-commit)"
+  },
+  {
+   "paths": [
+    "docs/index.html",
+    "docs/de/index.html",
+    "docs/es/index.html",
+    "docs/fr/index.html",
+    "docs/pl/index.html",
+    "docs/ru/index.html",
+    "docs/tr/index.html",
+    "docs/uk/index.html",
+    "docs/padel-lara-antalya/index.html",
+    "docs/ru/padel-lara-antalya/index.html",
+    "docs/tr/padel-lara-antalya/index.html",
+    "docs/uk/padel-lara-antalya/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp, clubs_data ← registry) — тот же, что на детских, турнирных и страницах цен; номера соседних клубов с этих страниц убраны (решение Hub 25.12). Любой другой номер отклоняет src/check_phones.py (.git-hooks/pre-commit)"
   }
  ]
 }
