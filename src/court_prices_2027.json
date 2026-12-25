@@ -162,22 +162,22 @@
  {
   "lang": "en",
   "old": "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes, {court_90_pp} TL for 90 minutes and {court_120_pp|,} TL for two hours — the price is per court ({court_60|,}, {court_90|,} and {court_120|,} TL), split between up to four players.",
-  "new": "At V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays; 90 minutes cost {d90p} and {e90p} TL per person, two hours {d120p} and {e120p} TL, VAT included. The price is per court ({d60} and {e60} TL for 60 minutes), split between up to four players."
+  "new": "At V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays (whole court {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person (court {d90} and {e90} TL), two hours {d120p} and {e120p} TL (court {d120} and {e120} TL). VAT included. The court is booked as a whole and the price is split between up to four players."
  },
  {
   "lang": "tr",
   "old": "Dört kişide kişi başı 60 dakika {court_60_pp} TL, 90 dakika {court_90_pp} TL, 2 saat {court_120_pp|.} TL; kortun tamamı {court_60|.} TL, {court_90|.} TL ve {court_120|.} TL.",
-  "new": "Dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir; 90 dakika {d90p} TL ve {e90p} TL, 2 saat {d120p} TL ve {e120p} TL. 60 dakikada kortun tamamı {d60} TL ve {e60} TL. KDV dahildir."
+  "new": "Dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir."
  },
  {
   "lang": "ru",
   "old": "Вчетвером 60 минут — {court_60_pp} ₺ с человека, 90 минут — {court_90_pp} ₺, 2 часа — {court_120_pp| } ₺; весь корт — {court_60| } ₺, {court_90| } ₺ и {court_120| } ₺.",
-  "new": "Вчетвером 60 минут стоят {d60p} ₺ с человека в будни до 17:00 и {e60p} ₺ с 17:00, в выходные и праздники, 90 минут {d90p} и {e90p} ₺, 2 часа {d120p} и {e120p} ₺, с KDV; весь корт на 60 минут — {d60} и {e60} ₺."
+  "new": "Вчетвером 60 минут стоят {d60p} ₺ с человека в будни до 17:00 и {e60p} ₺ с 17:00, в выходные и праздники (весь корт {d60} и {e60} ₺). 90 минут — {d90p} и {e90p} ₺ с человека (корт {d90} и {e90} ₺), 2 часа — {d120p} и {e120p} ₺ (корт {d120} и {e120} ₺). Цены с KDV."
  },
  {
   "lang": "en",
   "old": "When four play, it is {court_60_pp} TL per person for 60 minutes, {court_90_pp} TL for 90 minutes and {court_120_pp|,} TL for two hours — the price is per court: {court_60|,}, {court_90|,} and {court_120|,} TL.",
-  "new": "When four play, 60 minutes cost {d60p} TL per person on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays, 90 minutes {d90p} and {e90p} TL, two hours {d120p} and {e120p} TL, VAT included. The price is per court: {d60} and {e60} TL for 60 minutes."
+  "new": "When four play, 60 minutes cost {d60p} TL per person on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays (whole court {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person (court {d90} and {e90} TL), two hours {d120p} and {e120p} TL (court {d120} and {e120} TL). VAT included."
  },
  {
   "lang": "en",

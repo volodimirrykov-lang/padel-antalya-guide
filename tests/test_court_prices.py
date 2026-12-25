@@ -71,3 +71,13 @@ def test_no_single_price_phrase_left_after_switch():
     out = [cp.apply(s, TWO) for s in TOPICS]
     assert [p["old"] for p in cp.PHRASES if any(p["old"] in s for s in out)] == []
     assert not any(re.search(r"\{[de]\d+p?\}", s) for s in out)
+
+
+def test_per_person_never_without_court_price():
+    """Legal 26.12: у каждой суммы с человека в той же фразе цена корта той же длительности и времени."""
+    bad = []
+    for i, p in enumerate(cp.PHRASES):
+        for tok in set(re.findall(r"\{([de](?:60|90|120))p\}", p["new"])):
+            if "{" + tok + "}" not in p["new"]:
+                bad.append((p["lang"], tok, p["new"][:60]))
+    assert not bad, bad
