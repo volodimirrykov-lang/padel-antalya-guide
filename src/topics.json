@@ -357,9 +357,9 @@
   },
   {
    "slug": "padel-court-prices-antalya",
-   "title": "Padel Court Prices in Antalya (2026) — What Does It Cost?",
+   "title": "Padel Court Prices in Antalya ({price_year}) — What Does It Cost?",
    "desc": "How much does it cost to rent a padel court in Antalya? Current prices, how to split costs, memberships and what to expect when you book.",
-   "h1": "Padel court prices in Antalya — what to expect in 2026",
+   "h1": "Padel court prices in Antalya — what to expect in {price_year}",
    "intro": "Court prices in Antalya are charged per court per hour, split between up to four players — so padel is often cheaper per person than tennis. Here is what verified clubs currently charge.",
    "faqs": [
     [
@@ -388,9 +388,9 @@
     ]
    ],
    "tr": {
-    "title": "Antalya Padel Kort Fiyatları (2026) — Ne Kadar?",
+    "title": "Antalya Padel Kort Fiyatları ({price_year}) — Ne Kadar?",
     "desc": "Antalya'da padel kort fiyatları: saatlik kort ücreti, kişi başı maliyet, üyelik ve ödeme yolları. Doğrulanmış kulüp fiyatlarıyla.",
-    "h1": "Antalya'da padel kort fiyatları — 2026'da ne beklemeli",
+    "h1": "Antalya'da padel kort fiyatları — {price_year} yılında ne beklemeli",
     "intro": "Antalya'da kortlar saatlik ve kort başına ücretlendirilir; ücret dört oyuncuya bölünür — bu yüzden padel kişi başı çoğu zaman tenisten ucuzdur. Doğrulanmış kulüplerin güncel fiyatları aşağıda.",
     "faqs": [
      [
@@ -420,9 +420,9 @@
     ]
    },
    "ru": {
-    "title": "Цены на падел-корты в Анталье (2026) — сколько стоит игра",
+    "title": "Цены на падел-корты в Анталье ({price_year}) — сколько стоит игра",
     "desc": "Цены на падел в Анталье: аренда корта в час, стоимость на человека, членство и способы оплаты. Проверенные цены клубов.",
-    "h1": "Цены на падел-корты в Анталье — что ждать в 2026",
+    "h1": "Цены на падел-корты в Анталье — что ждать в {price_year}",
     "intro": "Корты в Анталье оплачиваются за корт в час, стоимость делится на четверых — поэтому падел на человека часто дешевле тенниса. Ниже актуальные цены проверенных клубов.",
     "faqs": [
      [
@@ -452,9 +452,9 @@
     ]
    },
    "uk": {
-    "title": "Ціни на падел-корти в Анталії (2026) — скільки це коштує?",
-    "desc": "Скільки коштує падел-корт в Анталії у 2026: ціни за годину, вартість на особу, членства та як платити.",
-    "h1": "Ціни на падел-корти в Анталії — чого очікувати у 2026",
+    "title": "Ціни на падел-корти в Анталії ({price_year}) — скільки це коштує?",
+    "desc": "Скільки коштує падел-корт в Анталії у {price_year}: ціни за годину, вартість на особу, членства та як платити.",
+    "h1": "Ціни на падел-корти в Анталії — чого очікувати у {price_year}",
     "intro": "Корти в Анталії оплачуються за корт за годину і діляться максимум на чотирьох гравців — тож падел на особу часто дешевший за теніс. Ось що зараз коштують перевірені клуби.",
     "faqs": [
      [
@@ -484,9 +484,9 @@
     ]
    },
    "de": {
-    "title": "Padelplatz-Preise in Antalya (2026) — was kostet es?",
+    "title": "Padelplatz-Preise in Antalya ({price_year}) — was kostet es?",
     "desc": "Was kostet ein Padelplatz in Antalya? Aktuelle Preise, Kostenteilung, Mitgliedschaften und was Sie bei der Buchung erwartet.",
-    "h1": "Padelplatz-Preise in Antalya — Stand 2026",
+    "h1": "Padelplatz-Preise in Antalya — Stand {price_year}",
     "intro": "Plätze in Antalya werden pro Platz und Stunde berechnet und durch bis zu vier Spieler geteilt — pro Person ist Padel damit oft günstiger als Tennis. Das verlangen die geprüften Clubs aktuell.",
     "faqs": [
      [
@@ -516,9 +516,9 @@
     ]
    },
    "pl": {
-    "title": "Ceny kortów do padla w Antalyi (2026) — ile to kosztuje?",
+    "title": "Ceny kortów do padla w Antalyi ({price_year}) — ile to kosztuje?",
     "desc": "Ile kosztuje wynajęcie kortu do padla w Antalyi? Aktualne ceny, dzielenie kosztów, członkostwa i czego się spodziewać przy rezerwacji.",
-    "h1": "Ceny kortów do padla w Antalyi — stan na 2026",
+    "h1": "Ceny kortów do padla w Antalyi — stan na {price_year}",
     "intro": "Korty w Antalyi rozlicza się za kort za godzinę, koszt dzieli się na maksymalnie czterech graczy — dlatego padel na osobę często wychodzi taniej niż tenis. Oto aktualne ceny sprawdzonych klubów.",
     "faqs": [
      [

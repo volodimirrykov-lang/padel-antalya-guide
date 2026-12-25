@@ -34,12 +34,25 @@ _NEW_PRICE = court_prices.two_prices(next((c for c in CLUBS if c.get("primary"))
 
 
 def with_year(text):
-    text = text.replace("{year}", GUIDE_YEAR)
+    # {price_year} — год цены на странице цен (Delivery 26.12, п.4): до новой цены год нынешней, с ней GUIDE_YEAR
+    price_year = GUIDE_YEAR if _NEW_PRICE else str(int(GUIDE_YEAR) - 1)
+    text = text.replace("{year}", GUIDE_YEAR).replace("{price_year}", price_year)
     return re.sub(r"\[\[(.*?)\]\]", r"\1" if _NEW_PRICE else "", text)
 
 
+def _years(v):
+    """with_year по разобранным строкам: скобки JSON-массивов не трогаются (CTO, Security 25.12)."""
+    if isinstance(v, str):
+        return with_year(v)
+    if isinstance(v, list):
+        return [_years(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _years(x) for k, x in v.items()}
+    return v
+
+
 def load_topics():
-    return json.loads(with_year((Path(__file__).parent / "topics.json").read_text(encoding="utf-8")))["topics"]
+    return _years(json.loads((Path(__file__).parent / "topics.json").read_text(encoding="utf-8")))["topics"]
 
 # Languages: code -> (html lang, dir path '' for root, native name)
 LANGS = [
