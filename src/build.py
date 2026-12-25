@@ -18,6 +18,7 @@ CLUBS = DATA["clubs"]
 MFR = DATA["manufacturer_note"]
 import datetime as _dt
 import court_prices  # фразы под две цены корта, включаются дневной ценой из registry
+import per_person  # цена «с человека» первой, корт ниже (владелец 25.12 20:57)
 from disclosure import disclosure_html, our_club_tag  # sezon-3m-06 Э5: строка раскрытия до заголовка
 DATE = _dt.date.today().isoformat()  # штамп билда (weekly_refresh реально пересобирает контент)
 
@@ -289,8 +290,9 @@ def club_card(club, t, lang="en"):
     else:
         phone_html = f' · <a href="tel:{club["phone"].replace(" ", "")}" rel="nofollow">{club["phone"]}</a>'
     rows.append((L["booking"], esc(club["booking"]) + phone_html))
-    if club.get("price"):
-        rows.append((L["price"], esc(club["price"])))
+    price = per_person.line(lang, club.get("pricing")) if club.get("primary") else ""
+    if price or club.get("price"):
+        rows.append((L["price"], esc(price or club["price"])))
     links = []
     if club.get("website"):
         links.append(f'<a href="{club["website"]}" rel="nofollow">{club["website"].replace("https://","")}</a>')
@@ -353,7 +355,8 @@ a{color:#1f6feb}footer{border-top:1px solid #e3e9ef;color:#5b6b78;font-size:13px
 
 def render(code, path, native):
     t = T[code]
-    price = CLUBS[0].get("price", "")
+    v7 = next((c for c in CLUBS if c.get("primary")), CLUBS[0])
+    price = per_person.line(code, v7.get("pricing")) or v7.get("price", "")
     cards = "\n".join(club_card(c, t, code) for c in CLUBS)
     canonical = BASE + "/" + (path + "/" if path else "")
     html = f"""<!DOCTYPE html>
@@ -449,6 +452,9 @@ _PRICE_TOKEN = __import__("re").compile(r"\{(court_(?:60|90|120)(?:_pp)?)(?:\|([
 
 
 def _fill_prices(text, pricing):
+    if pricing:
+        per_person.check(pricing)  # с человека = корт / 4, иначе отказ сборки
+
     def num(m):
         key, sep = m.group(1), m.group(2)
         if key not in pricing:
@@ -461,46 +467,51 @@ def _fill_prices(text, pricing):
 PRICE_UI = {
     "en": {"cap": "V7 Padel Antalya — court prices (TRY)", "dur": "Duration", "court": "Per court", "pp": "Per person (4 players)",
            "rows": ["60 minutes", "90 minutes", "2 hours"],
-           "note": "Prices are per court, not per player. Rackets and balls available at the club. No percentage discounts."},
+           "note": "The court is booked as a whole; the per-person price is for four players. Rackets and balls available at the club. No percentage discounts."},
     "tr": {"cap": "V7 Padel Antalya — kort fiyatları (TL)", "dur": "Süre", "court": "Kort başına", "pp": "Kişi başı (4 oyuncu)",
            "rows": ["60 dakika", "90 dakika", "2 saat"],
-           "note": "Fiyatlar kort başınadır, oyuncu başına değil. Raket ve top kulüpte mevcut. Yüzde indirim yok."},
+           "note": "Kort bütün olarak kiralanır; kişi başı fiyat dört oyuncu içindir. Raket ve top kulüpte mevcut. Yüzde indirim yok."},
     "ru": {"cap": "V7 Padel Анталья — цены на корты (TL)", "dur": "Длительность", "court": "За корт", "pp": "С человека (4 игрока)",
            "rows": ["60 минут", "90 минут", "2 часа"],
-           "note": "Цены за корт, а не с игрока. Ракетки и мячи есть в клубе. Процентных скидок нет."},
+           "note": "Корт бронируется целиком; цена с человека — при игре вчетвером. Ракетки и мячи есть в клубе. Процентных скидок нет."},
     "de": {"cap": "V7 Padel Antalya — Platzpreise (TL)", "dur": "Dauer", "court": "Pro Platz", "pp": "Pro Person (4 Spieler)",
            "rows": ["60 Minuten", "90 Minuten", "2 Stunden"],
-           "note": "Preise gelten pro Platz, nicht pro Spieler. Schläger und Bälle im Club verfügbar. Keine Prozentrabatte."},
+           "note": "Der Platz wird als Ganzes gebucht; der Preis pro Person gilt bei vier Spielern. Schläger und Bälle im Club verfügbar. Keine Prozentrabatte."},
     "pl": {"cap": "V7 Padel Antalya — ceny kortów (TL)", "dur": "Czas", "court": "Za kort", "pp": "Od osoby (4 graczy)",
            "rows": ["60 minut", "90 minut", "2 godziny"],
-           "note": "Ceny za kort, nie od gracza. Rakiety i piłki dostępne w klubie. Bez rabatów procentowych."},
+           "note": "Kort rezerwuje się w całości; cena od osoby dotyczy gry w czwórkę. Rakiety i piłki dostępne w klubie. Bez rabatów procentowych."},
     "uk": {"cap": "V7 Padel Анталія — ціни на корти (TL)", "dur": "Тривалість", "court": "За корт", "pp": "З людини (4 гравці)",
            "rows": ["60 хвилин", "90 хвилин", "2 години"],
-           "note": "Ціни за корт, а не з гравця. Ракетки та м'ячі є в клубі. Відсоткових знижок немає."},
+           "note": "Корт бронюється цілком; ціна з людини — при грі вчотирьох. Ракетки та м'ячі є в клубі. Відсоткових знижок немає."},
 }
 
 
 # заголовки колонок, когда у корта две цены
+PRICE_COURT = {"en": "per court", "tr": "kort başına", "ru": "за корт", "de": "pro Platz", "pl": "za kort", "uk": "за корт",
+               "es": "por pista", "fr": "par terrain"}
+
 PRICE_PERIODS = {
-    "en": ("Weekdays before 17:00", "Weekdays from 17:00, weekends and public holidays", "per person",
+    "en": ("Weekdays before 17:00", "Weekdays from 17:00, weekends and public holidays", "per person, four players",
            "Prices include VAT and are valid from {d}. If a weekday booking runs past 17:00, the price is calculated by time."),
-    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde", "kişi başı",
+    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde", "kişi başı (4 oyuncu)",
            "Fiyatlara KDV dahildir. Fiyatlar {d} tarihinden itibaren geçerlidir. Hafta içi 17:00'den önce başlayıp 17:00'den sonra biten rezervasyonlarda ücret, ilgili zaman dilimlerine göre hesaplanır."),
-    "ru": ("Будни до 17:00", "Будни с 17:00, выходные и праздники", "с человека",
+    "ru": ("Будни до 17:00", "Будни с 17:00, выходные и праздники", "с человека вчетвером",
            "Цены с KDV, действуют с {d}. Если в будни бронь переходит через 17:00, цена считается по времени."),
-    "de": ("Mo–Fr vor 17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende und an Feiertagen", "pro Person",
+    "de": ("Mo–Fr vor 17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende und an Feiertagen", "pro Person zu viert",
            "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung an Werktagen über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
-    "pl": ("Dni robocze do 17:00", "Dni robocze od 17:00, weekendy i święta", "od osoby",
+    "pl": ("Dni robocze do 17:00", "Dni robocze od 17:00, weekendy i święta", "od osoby w czwórkę",
            "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja w dzień roboczy przekracza 17:00, cena jest liczona według godzin."),
-    "uk": ("Будні до 17:00", "Будні з 17:00, вихідні та свята", "з людини",
+    "uk": ("Будні до 17:00", "Будні з 17:00, вихідні та свята", "з людини вчотирьох",
            "Ціни з KDV, діють з {d}. Якщо в будні бронювання переходить через 17:00, ціна рахується за часом."),
 }
 
 
 def _two_price_table(pr, ui, lang):
     day, eve, pp, terms = PRICE_PERIODS.get(lang, PRICE_PERIODS["en"])
-    cell = lambda k: (f'<td style="padding:7px 6px"><strong>{pr[k]} TL</strong>'
-                      f'<br>{pr[k + "_pp"]} TL {pp}</td>')
+    court = PRICE_COURT.get(lang, PRICE_COURT["en"])
+    # крупно — с человека, ниже — корт (владелец 25.12 20:57)
+    cell = lambda k: (f'<td style="padding:7px 6px"><strong>{pr[k + "_pp"]} TL {pp}</strong>'
+                      f'<br><span style="color:#555">{pr[k]} TL {court}</span></td>')
     rows = "".join(f'<tr><td style="padding:7px 6px">{label}</td>{cell(k + "_day")}{cell(k)}</tr>'
                    for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")))
     return (f'<h2 style="margin-top:6px">{ui["cap"]}</h2>'
@@ -518,18 +529,19 @@ def price_table(lang):
     if not pr:
         return ""
     ui = PRICE_UI.get(lang, PRICE_UI["en"])
+    per_person.check(pr)
     if court_prices.two_prices(pr):
         return _two_price_table(pr, ui, lang)
     rows = ""
     for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")):
         rows += (f'<tr><td style="padding:7px 6px">{label}</td>'
-                 f'<td style="padding:7px 6px"><strong>{pr[k]} TL</strong></td>'
-                 f'<td style="padding:7px 6px">{pr[k + "_pp"]} TL</td></tr>')
+                 f'<td style="padding:7px 6px"><strong>{pr[k + "_pp"]} TL</strong></td>'
+                 f'<td style="padding:7px 6px">{pr[k]} TL</td></tr>')
     return (f'<h2 style="margin-top:6px">{ui["cap"]}</h2>'
             f'<table style="width:100%;border-collapse:collapse;margin:10px 0 6px">'
             f'<thead><tr style="text-align:left;border-bottom:2px solid #ddd">'
-            f'<th style="padding:8px 6px">{ui["dur"]}</th><th style="padding:8px 6px">{ui["court"]}</th>'
-            f'<th style="padding:8px 6px">{ui["pp"]}</th></tr></thead><tbody>' + rows +
+            f'<th style="padding:8px 6px">{ui["dur"]}</th><th style="padding:8px 6px">{ui["pp"]}</th>'
+            f'<th style="padding:8px 6px">{ui["court"]}</th></tr></thead><tbody>' + rows +
             f'</tbody></table><p style="color:#555;font-size:14px">{ui["note"]}</p>')
 
 
@@ -538,6 +550,9 @@ def render_topic(topic, lang="en"):
     slug = topic["slug"]
     t = topic if lang == "en" else topic[lang]
     t = {**t, "intro": _fill_facts(t["intro"]),
+         # страница цен: описание для Google с суммой с человека из реестра (владелец 25.12 20:57)
+         "desc": (slug == "padel-court-prices-antalya" and per_person.desc(
+             lang, next(c for c in CLUBS if c.get("primary")).get("pricing"))) or t["desc"],
          "faqs": [[_fill_facts(q), _fill_facts(a)] for q, a in t["faqs"]]}
     ui = TOPIC_UI[lang]
     canonical = f"{BASE}/{slug}/" if lang == "en" else f"{BASE}/{lang}/{slug}/"
@@ -661,7 +676,7 @@ def main():
             lines.append(f"- {c['name']} ({c.get('area','Antalya')}): " + "; ".join(parts))
     v7 = next(c for c in (clubs if isinstance(clubs, list) else clubs.values()) if c.get("primary"))
     lines += ["", "## Court prices — V7 Padel Antalya (TRY)",
-              f"- {v7.get('price','see prices page')}",
+              f"- {per_person.line('en', v7.get('pricing')) or v7.get('price', 'see prices page')}",
               "- Coaching: individual, pair and group lessons; individual and pair lessons also come in packages, cheaper per lesson. Same price for children and adults. Premium positioning: no percentage discounts.",
               "",
               "## Services (V7 Padel Antalya)",
