@@ -93,3 +93,88 @@ def test_no_gate_in_head_fails(repo):
     git(repo, "add", ".pd-gate.json")
     r = run(repo)
     assert r.returncode == 1 and "из HEAD" in r.stderr
+
+
+# --- Проверенный номер соседа (Security 25.12 20:19): только с полной отметкой и только на 8 главных ---
+NB = "+90 500 000 00 07"  # pd-gate: allow синтетика теста, не номер
+NB_NEAR = "+90 500 000 00 08"  # pd-gate: allow синтетика теста — отличается от NB на одну цифру
+OLD_NB = "+90 500 000 00 09"  # pd-gate: allow синтетика теста — «прежний номер» второго соседа
+MARK = {"date": "2026-12-25", "source": "Google Places", "by": "Hub", "number": NB}
+
+
+@pytest.fixture
+def nrepo(tmp_path):
+    r = tmp_path / "n"
+    (r / "src").mkdir(parents=True)
+    shutil.copy(SRC, r / "src" / "check_phones.py")
+    git(r, "init", "-q")
+    git(r, "config", "user.email", "t@example.invalid")  # pd-gate: allow тестовый адрес RFC 2606, не ПД
+    git(r, "config", "user.name", "t")
+    (tmp_path / "nohooks").mkdir()
+    git(r, "config", "core.hooksPath", str(tmp_path / "nohooks"))
+    clubs(r, MARK)
+    write(r, ".pd-gate.json", gate(["docs/kids/index.html", "docs/index.html", "src/clubs_data.json"]))
+    write(r, "docs/kids/index.html", f"<p>{CLUB}</p>")
+    write(r, "docs/index.html", f"<p>{CLUB} сосед {NB}</p>")
+    git(r, "add", "-A")
+    git(r, "commit", "-qm", "база")
+    return r
+
+
+def clubs(r, mark, phone=NB):
+    c = {"name": "Сосед", "phone": phone}
+    if mark is not None:
+        c["phone_verified"] = mark
+    write(r, "src/clubs_data.json", json.dumps({"clubs": [{"name": "V7 Padel Antalya", "phone": CLUB}, c]}))
+
+
+def strict(r):
+    return run(r, staged=False)
+
+
+def test_verified_neighbor_on_main_passes(nrepo):
+    r = strict(nrepo)
+    assert r.returncode == 0, r.stderr
+
+
+def test_verified_neighbor_on_kids_fails(nrepo):
+    write(nrepo, "docs/kids/index.html", f"<p>{CLUB} {NB}</p>")
+    r = strict(nrepo)
+    assert r.returncode == 1 and "docs/kids/index.html" in r.stderr
+
+
+def test_neighbor_without_mark_fails(nrepo):
+    clubs(nrepo, None)
+    r = strict(nrepo)
+    assert r.returncode == 1 and "docs/index.html" in r.stderr
+
+
+def test_incomplete_mark_fails(nrepo):
+    clubs(nrepo, {k: v for k, v in MARK.items() if k != "by"})
+    r = strict(nrepo)
+    assert r.returncode == 1 and "неполная" in r.stderr
+
+
+def test_mark_number_mismatch_fails(nrepo):
+    clubs(nrepo, MARK, phone=NB_NEAR)  # phone сменили, отметку — нет
+    write(nrepo, "docs/index.html", f"<p>{CLUB} сосед {NB_NEAR}</p>")
+    r = strict(nrepo)
+    assert r.returncode == 1 and "не совпадает" in r.stderr
+
+
+def test_old_other_neighbor_number_on_main_fails(nrepo):
+    write(nrepo, "docs/index.html", f"<p>{CLUB} сосед {NB} второй {OLD_NB}</p>")
+    r = strict(nrepo)
+    assert r.returncode == 1 and "docs/index.html" in r.stderr
+
+
+def test_one_digit_off_neighbor_fails(nrepo):
+    write(nrepo, "docs/index.html", f"<p>{CLUB} сосед {NB_NEAR}</p>")
+    r = strict(nrepo)
+    assert r.returncode == 1
+
+
+def test_staged_uses_same_rules(nrepo):
+    write(nrepo, "docs/kids/index.html", f"<p>{CLUB} {NB}</p>")
+    git(nrepo, "add", "docs/kids/index.html")
+    assert run(nrepo).returncode == 1

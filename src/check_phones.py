@@ -3,6 +3,9 @@
 
 Общие ворота ПД (v7-pd-scan) снимают вид «phone» для пути целиком, значение они не проверяют.
 Здесь на этих же путях допускается только номер V7 из src/clubs_data.json; любой другой — отказ.
+Исключение (Security 25.12 20:19): номер соседнего клуба с заполненной отметкой phone_verified
+(date, source, by, number; number совпадает с phone) — и только на путях NEIGHBOR_PATHS (8 главных и сам
+clubs_data). Сменят номер в данных — старый на странице сразу станет чужим.
 Запуск: check_phones.py [--staged | --selftest]. Без флага читает рабочую копию (проверка перед выпуском,
 список путей из рабочей копии, отказ строгий). С --staged список путей — из HEAD, как у pd_gate.
 Вызывает .git-hooks/pre-commit (глобальный хук V7 запускает его сам).
@@ -41,10 +44,35 @@ def digits(s):
     return "9" + d if len(d) == 11 and d.startswith("05") else d
 
 
+# Где допустим проверенный номер соседа. Детские, турнирные, ценовые, padel-in-turkey — только номер V7.
+NEIGHBOR_PATHS = ["src/clubs_data.json", "docs/index.html"] + [
+    f"docs/{lang}/index.html" for lang in ("de", "es", "fr", "pl", "ru", "tr", "uk")]
+VERIFIED_KEYS = ("date", "source", "by", "number")
+
+
 def foreign(text, club):
-    """Номера в тексте, кроме номера клуба (только последние 2 цифры — полный номер не печатаем)."""
+    """Номера в тексте, кроме допустимых (только последние 2 цифры — полный номер не печатаем).
+    club — номер клуба или множество допустимых номеров."""
+    ok = {club} if isinstance(club, str) else set(club)
     return ["…" + digits(m.group(0))[-2:] for p in PHONES for m in p.finditer(normalize(text))
-            if digits(m.group(0)) != club]
+            if digits(m.group(0)) not in ok]
+
+
+def numbers(clubs):
+    """(номер V7, проверенные номера соседей, ошибки отметок)."""
+    v7 = next(c for c in clubs if c.get("phone") and "V7" in json.dumps(c, ensure_ascii=False))
+    ok, errors = set(), []
+    for c in clubs:
+        pv = c.get("phone_verified")
+        if c is v7 or not c.get("phone") or pv is None:
+            continue
+        if not isinstance(pv, dict) or not all(str(pv.get(k) or "").strip() for k in VERIFIED_KEYS):
+            errors.append(f"{c.get('name')}: phone_verified неполная — нужны {', '.join(VERIFIED_KEYS)}")
+        elif digits(str(pv["number"])) != digits(c["phone"]):
+            errors.append(f"{c.get('name')}: phone_verified.number не совпадает с phone — обнови отметку")
+        else:
+            ok.add(digits(c["phone"]))
+    return digits(v7["phone"]), ok, errors
 
 
 def git(*args):
@@ -57,8 +85,10 @@ def allow_globs(text):
 
 def main(staged):
     read = (lambda p: git("show", f":{p}")) if staged else (lambda p: (ROOT / p).read_text(encoding="utf-8"))
-    club = digits(next(c["phone"] for c in json.loads(read("src/clubs_data.json"))["clubs"]
-                       if c.get("phone") and "V7" in json.dumps(c, ensure_ascii=False)))
+    club, nb, errors = numbers(json.loads(read("src/clubs_data.json"))["clubs"])
+    for e in errors:
+        print(f"ОТКАЗ: src/clubs_data.json: {e}", file=sys.stderr)
+    allowed = lambda f: {club} | (nb if f in NEIGHBOR_PATHS else set())
     ls = git("ls-files").splitlines()
     match = lambda globs: [f for f in ls if any(fnmatch.fnmatch(f, g) for g in globs)]
     if staged:
@@ -72,18 +102,19 @@ def main(staged):
         files = match(head)
         # пути, которые появятся только с этим коммитом: проверяем, но не отказываем — откажет следующий
         new = [f for f in match(allow_globs(read(".pd-gate.json"))) if f not in files]
-        warn = [f for f in new if foreign(read(f), club)]
+        warn = [f for f in new if foreign(read(f), allowed(f))]
         if warn:
             print(f"ВНИМАНИЕ: на {len(warn)} стр. из нового исключения чужие номера — следующий коммит откажет: "
                   + ", ".join(warn), file=sys.stderr)
     else:
         # проверка перед выпуском (рабочая копия): список из рабочей копии, отказ строгий
         files = match(allow_globs(read(".pd-gate.json")))
-    bad = [(f, x) for f in files for x in foreign(read(f), club)]
+    bad = [(f, x) for f in files for x in foreign(read(f), allowed(f))]
     for f, x in bad:
-        print(f"ОТКАЗ: {f}: номер {x} — не номер клуба", file=sys.stderr)
+        print(f"ОТКАЗ: {f}: номер {x} — не номер клуба"
+              + ("" if f in NEIGHBOR_PATHS else " (номера соседей здесь не допускаются)"), file=sys.stderr)
     print(f"check_phones: файлов {len(files)}, чужих номеров {len(bad)}")
-    return 1 if bad or not files else 0
+    return 1 if bad or errors or not files else 0
 
 
 def selftest():
