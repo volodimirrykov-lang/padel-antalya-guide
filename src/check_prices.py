@@ -85,6 +85,12 @@ def foreign(text, allowed):
     return [w for n, w in amounts(text) if n not in allowed]
 
 
+def court_by_hand(text, pricing):
+    """Цена корта в текстах тем — только меткой {court_…} из registry (d8d707); число рукой — отказ (Hub 25.12)."""
+    court = {int(v) for k, v in pricing.items() if k.startswith("court_") and str(v).isdigit()}
+    return [f"{w} — цена корта числом, нужна метка {{court_…}}" for n, w in amounts(text) if n in court]
+
+
 def checked(path):
     return (path == "src/topics.json" or path == "docs/llms.txt"
             or (path.startswith("docs/") and path.endswith(".html")))
@@ -108,6 +114,8 @@ def main(staged):
         names = git("ls-files").splitlines()
     files = [f for f in names if checked(f)]
     bad = [(f, w) for f in files for w in foreign(read(f), allowed)]
+    if "src/topics.json" in files:
+        bad += [("src/topics.json", w) for w in court_by_hand(read("src/topics.json"), v7.get("pricing") or {})]
     for f, w in bad[:20]:
         print(f"ОТКАЗ: {f}: сумма «{w}» — нет среди цен реестра (price_points)", file=sys.stderr)
     print(f"check_prices: файлов {len(files)}, сумм не из реестра {len(bad)}")
@@ -139,6 +147,9 @@ def selftest():
     assert foreign("2000 TLX", ok) == []
     assert checked("docs/ru/x/index.html") and checked("src/topics.json") and checked("docs/llms.txt")
     assert not checked("docs/sitemap.xml") and not checked("src/build.py")
+    pr = {"court_60": 2000, "court_60_pp": 500, "court_90": 3000, "valid_from": "01.01.2027"}
+    assert court_by_hand('{"a": "{court_60|,} TL, {court_60_pp} TL"}', pr) == []
+    assert len(court_by_hand('{"a": "2,000 TL"}', pr)) == 1 and court_by_hand('{"a": "1800 TL"}', pr) == []
     print("selftest OK")
     return 0
 
