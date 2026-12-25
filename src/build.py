@@ -437,22 +437,22 @@ def _fill_facts(text):
 PRICE_UI = {
     "en": {"cap": "V7 Padel Antalya — court prices (TRY)", "dur": "Duration", "court": "Per court", "pp": "Per person (4 players)",
            "rows": ["60 minutes", "90 minutes", "2 hours"],
-           "note": "Prices are per court, not per player. Rackets and balls available at the club. No percentage discounts — loyalty bonus on the V7 balance instead."},
+           "note": "Prices are per court, not per player. Rackets and balls available at the club. No percentage discounts."},
     "tr": {"cap": "V7 Padel Antalya — kort fiyatları (TL)", "dur": "Süre", "court": "Kort başına", "pp": "Kişi başı (4 oyuncu)",
            "rows": ["60 dakika", "90 dakika", "2 saat"],
-           "note": "Fiyatlar kort başınadır, oyuncu başına değil. Raket ve top kulüpte mevcut. Yüzde indirim yok — bunun yerine V7 bakiyesine sadakat bonusu."},
+           "note": "Fiyatlar kort başınadır, oyuncu başına değil. Raket ve top kulüpte mevcut. Yüzde indirim yok."},
     "ru": {"cap": "V7 Padel Анталья — цены на корты (TL)", "dur": "Длительность", "court": "За корт", "pp": "С человека (4 игрока)",
            "rows": ["60 минут", "90 минут", "2 часа"],
-           "note": "Цены за корт, а не с игрока. Ракетки и мячи есть в клубе. Процентных скидок нет — вместо них бонус на баланс V7."},
+           "note": "Цены за корт, а не с игрока. Ракетки и мячи есть в клубе. Процентных скидок нет."},
     "de": {"cap": "V7 Padel Antalya — Platzpreise (TL)", "dur": "Dauer", "court": "Pro Platz", "pp": "Pro Person (4 Spieler)",
            "rows": ["60 Minuten", "90 Minuten", "2 Stunden"],
-           "note": "Preise gelten pro Platz, nicht pro Spieler. Schläger und Bälle im Club verfügbar. Keine Prozentrabatte — stattdessen Treuebonus auf das V7-Guthaben."},
+           "note": "Preise gelten pro Platz, nicht pro Spieler. Schläger und Bälle im Club verfügbar. Keine Prozentrabatte."},
     "pl": {"cap": "V7 Padel Antalya — ceny kortów (TL)", "dur": "Czas", "court": "Za kort", "pp": "Od osoby (4 graczy)",
            "rows": ["60 minut", "90 minut", "2 godziny"],
-           "note": "Ceny za kort, nie od gracza. Rakiety i piłki dostępne w klubie. Bez rabatów procentowych — zamiast tego bonus lojalnościowy na saldo V7."},
+           "note": "Ceny za kort, nie od gracza. Rakiety i piłki dostępne w klubie. Bez rabatów procentowych."},
     "uk": {"cap": "V7 Padel Анталія — ціни на корти (TL)", "dur": "Тривалість", "court": "За корт", "pp": "З людини (4 гравці)",
            "rows": ["60 хвилин", "90 хвилин", "2 години"],
-           "note": "Ціни за корт, а не з гравця. Ракетки та м'ячі є в клубі. Відсоткових знижок немає — натомість бонус на баланс V7."},
+           "note": "Ціни за корт, а не з гравця. Ракетки та м'ячі є в клубі. Відсоткових знижок немає."},
 }
 
 
@@ -605,7 +605,7 @@ def main():
     v7 = next(c for c in (clubs if isinstance(clubs, list) else clubs.values()) if c.get("primary"))
     lines += ["", "## Court prices — V7 Padel Antalya (TRY)",
               f"- {v7.get('price','see prices page')}",
-              "- Coaching sold as packages (individual & group; children below adult rate; packages cheaper per lesson). Premium positioning: no percentage discounts (V7 Balance loyalty bonus instead).",
+              "- Coaching sold as packages (individual & group; children below adult rate; packages cheaper per lesson). Premium positioning: no percentage discounts.",
               "",
               "## Services (V7 Padel Antalya)",
               "Group training · private (1:1) training · padel school (adults & kids) · tournaments and leagues · partner matching (opponents of suitable level by racket.id rating).",
