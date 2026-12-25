@@ -411,7 +411,7 @@ def render(code, path, native):
     return canonical
 
 
-TOPIC_LANGS = ["tr", "ru", "uk", "de", "pl", "es"]  # de/pl добавлены 17.08: топ-2 и топ-4 туристов Антальи  # варианты помимо en; контент — ключи topic["tr"], topic["ru"], topic["uk"]
+TOPIC_LANGS = ["tr", "ru", "uk", "de", "pl", "es", "fr"]  # de/pl добавлены 17.08: топ-2 и топ-4 туристов Антальи  # варианты помимо en; контент — ключи topic["tr"], topic["ru"], topic["uk"]
 TOPIC_UI = {
     "en": {"back": "← Antalya padel guide", "back_url": "/", "see": 'See the full <a href="{home}">Antalya padel guide</a> for all clubs, prices and how to book.',
            "footer": "Padel Antalya Guide — maintained by the V7 Padel Antalya team · Facts last checked: {d}", "wa": "WhatsApp — book a court / ask a question"},
@@ -427,6 +427,8 @@ TOPIC_UI = {
            "footer": "Padel Antalya Guide — веде команда V7 Padel Antalya · Факти перевірено: {d}", "wa": "WhatsApp — забронювати корт / поставити запитання"},
     "es": {"back": "← Guía de pádel en Antalya", "back_url": "/es/", "see": 'Todos los clubes, precios y cómo reservar, en la <a href="{home}">guía de pádel en Antalya</a>.',
            "footer": "Padel Antalya Guide — mantenida por el equipo de V7 Padel Antalya · Datos verificados: {d}", "wa": "WhatsApp — reservar pista / hacer una pregunta"},
+    "fr": {"back": "← Guide du padel à Antalya", "back_url": "/fr/", "see": 'Tous les clubs, les tarifs et la réservation : voir le <a href="{home}">guide du padel à Antalya</a>.',
+           "footer": "Padel Antalya Guide — tenu par l'équipe de V7 Padel Antalya · Informations vérifiées le : {d}", "wa": "WhatsApp — réserver un terrain / poser une question"},
 }
 
 def _fill_facts(text):
@@ -482,6 +484,9 @@ PRICE_UI = {
     "es": {"cap": "V7 Padel Antalya — precios de pista (TL)", "dur": "Duración", "court": "Por pista", "pp": "Por persona (4 jugadores)",
            "rows": ["60 minutos", "90 minutos", "2 horas"],
            "note": "Los precios son por pista, no por jugador. En el club hay palas y pelotas. Sin descuentos porcentuales."},
+    "fr": {"cap": "V7 Padel Antalya — tarifs des terrains (TL)", "dur": "Durée", "court": "Par terrain", "pp": "Par personne (4 joueurs)",
+           "rows": ["60 minutes", "90 minutes", "2 heures"],
+           "note": "Les prix s'entendent par terrain, pas par joueur. Raquettes et balles disponibles au club. Pas de remises en pourcentage."},
 }
 
 
@@ -501,6 +506,8 @@ PRICE_PERIODS = {
            "Ціни з KDV, діють з {d}. Якщо в будні бронювання переходить через 17:00, ціна рахується за часом."),
     "es": ("Entre semana antes de las 17:00", "Entre semana desde las 17:00, fines de semana y festivos", "por persona",
            "Precios con IVA incluido, válidos desde el {d}. Si una reserva entre semana pasa de las 17:00, el precio se calcula según la franja horaria."),
+    "fr": ("En semaine avant 17 h", "En semaine à partir de 17 h, le week-end et les jours fériés", "par personne",
+           "Prix TVA comprise, valables à partir du {d}. Si une réservation en semaine dépasse 17 h, le prix est calculé selon les créneaux horaires."),
 }
 
 

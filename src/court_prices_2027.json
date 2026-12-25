@@ -338,5 +338,60 @@
   "lang": "es",
   "old": "El alquiler de pista va aparte: {court_60|.} TL la hora por pista, a repartir entre los jugadores.",
   "new": "El alquiler de pista va aparte: la hora de pista cuesta {d60} TL entre semana antes de las 17:00 y {e60} TL a partir de las 17:00, los fines de semana y los festivos, IVA incluido, a repartir entre los jugadores."
+ },
+ {
+  "lang": "fr",
+  "old": "Chez V7 Padel Antalya, un terrain coûte {court_60| } TL les 60 minutes (environ {court_60_pp} TL par personne à quatre), {court_90| } TL les 90 minutes et {court_120| } TL les 2 heures.",
+  "new": "Chez V7 Padel Antalya, un terrain coûte {d60} TL les 60 minutes en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés ({d60p} et {e60p} TL par personne à quatre). 90 minutes coûtent {d90} et {e90} TL, 2 heures {d120} et {e120} TL, TVA comprise."
+ },
+ {
+  "lang": "fr",
+  "old": "Chez V7 Padel Antalya (Konyaaltı), un terrain coûte {court_60| } TL les 60 minutes, {court_90| } TL les 90 minutes et {court_120| } TL les 2 heures.",
+  "new": "Chez V7 Padel Antalya (Konyaaltı), un terrain coûte {d60} TL les 60 minutes en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés ; 90 minutes coûtent {d90} et {e90} TL, 2 heures {d120} et {e120} TL, TVA comprise."
+ },
+ {
+  "lang": "fr",
+  "old": "À quatre joueurs, cela fait environ {court_60_pp} TL par personne et par heure.",
+  "new": "À quatre joueurs, cela fait {d60p} ou {e60p} TL par personne et par heure."
+ },
+ {
+  "lang": "fr",
+  "old": "Les prix sont à peu près les mêmes dans les grandes villes turques, et le padel en Turquie reste bon marché par rapport aux standards européens.",
+  "new": "Les prix sont à peu près les mêmes dans les grandes villes turques."
+ },
+ {
+  "lang": "fr",
+  "old": "À Antalya, la référence vérifiée est V7 Padel : {court_60| } TL l'heure de terrain, soit environ {court_60_pp} TL par personne à quatre, bien en dessous des tarifs habituels des clubs d'Europe de l'Ouest.",
+  "new": "Un exemple de prix actuel à Antalya, chez V7 Padel : l'heure de terrain coûte {d60} TL en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés, soit {d60p} et {e60p} TL par personne à quatre. TVA comprise."
+ },
+ {
+  "lang": "fr",
+  "old": "Le club vous confirmera l'horaire, le niveau et le prix du terrain (le même qu'une location classique : {court_60| } TL les 60 minutes, à partager à quatre).",
+  "new": "Le club vous confirmera l'horaire, le niveau et le prix du terrain (le même qu'une location classique : 60 minutes coûtent {d60} TL en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés, TVA comprise, à partager à quatre)."
+ },
+ {
+  "lang": "fr",
+  "old": "En Turquie, les prix des terrains sont bas par rapport aux standards européens : chez V7, un terrain coûte {court_60} TL de l'heure (environ {court_60_pp} TL par personne à quatre).",
+  "new": "Chez V7, un terrain coûte {d60} TL de l'heure en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés ({d60p} et {e60p} TL par personne à quatre), TVA comprise."
+ },
+ {
+  "lang": "fr",
+  "old": "À titre de référence vérifiée : V7 Padel Antalya facture {court_60} TL les 60 minutes de terrain (≈ {court_60_pp} TL par personne à quatre), {court_90} TL les 90 minutes et {court_120} TL les 2 heures, raquettes et balles disponibles au club.",
+  "new": "Un exemple de prix actuel : chez V7 Padel Antalya, un terrain coûte {d60} TL les 60 minutes en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés ({d60p} et {e60p} TL par personne à quatre). 90 minutes coûtent {d90} et {e90} TL, 2 heures {d120} et {e120} TL, TVA comprise. Raquettes et balles sont disponibles au club."
+ },
+ {
+  "lang": "fr",
+  "old": "Chez V7 Padel Antalya, un terrain coûte {court_60| } TL les 60 minutes, {court_90| } TL les 90 minutes et {court_120| } TL les deux heures ; c'est le prix du terrain, à partager entre quatre joueurs au maximum, soit environ {court_60_pp} TL par personne et par heure.",
+  "new": "Chez V7 Padel Antalya, un terrain coûte {d60} TL les 60 minutes en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés ; 90 minutes coûtent {d90} et {e90} TL, deux heures {d120} et {e120} TL, TVA comprise. C'est le prix du terrain, à partager entre quatre joueurs au maximum, soit {d60p} ou {e60p} TL par personne et par heure."
+ },
+ {
+  "lang": "fr",
+  "old": "{court_60| } TL les 60 minutes, {court_90| } TL les 90 minutes et {court_120| } TL les deux heures ; c'est le prix du terrain pour quatre joueurs au maximum, soit environ {court_60_pp} TL par personne et par heure.",
+  "new": "60 minutes coûtent {d60} TL en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés, 90 minutes {d90} et {e90} TL, deux heures {d120} et {e120} TL, TVA comprise. C'est le prix du terrain pour quatre joueurs au maximum : {d60p} ou {e60p} TL par personne et par heure."
+ },
+ {
+  "lang": "fr",
+  "old": "La location du terrain est à part : {court_60| } TL l'heure pour le terrain, à partager entre les joueurs.",
+  "new": "La location du terrain est à part : l'heure de terrain coûte {d60} TL en semaine avant 17 h et {e60} TL à partir de 17 h, le week-end et les jours fériés, TVA comprise, à partager entre les joueurs."
  }
 ]
