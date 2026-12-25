@@ -1671,7 +1671,7 @@
     ],
     [
      "How do you play padel in Antalya's summer heat?",
-     "Two ways: play under a roof (shade makes a big difference even without air conditioning) or shift to morning/evening slots. Clubs open early — V7 starts at 07:00 — and evenings after 18:00 are the busiest for a reason."
+     "Two ways: play under a roof (shade makes a big difference even without air conditioning) or shift to morning/evening slots. Clubs open early — V7 starts at {hours_open} — and evenings after 18:00 are the busiest for a reason."
     ],
     [
      "What is the difference between indoor, roofed and open-air padel courts?",
@@ -1694,7 +1694,7 @@
      ],
      [
       "Yaz sıcağında padel nasıl oynanır?",
-      "İki yol: üstü kapalı kortta oynayın (klima olmasa da gölge büyük fark yaratır) veya sabah/akşam saatlerine kayın. Kulüpler erken açılır — V7 sabah 07:00'de başlar; akşam 18:00 sonrası en yoğun dilimdir."
+      "İki yol: üstü kapalı kortta oynayın (klima olmasa da gölge büyük fark yaratır) veya sabah/akşam saatlerine kayın. Kulüpler erken açılır — V7 sabah {hours_open}'de başlar; akşam 18:00 sonrası en yoğun dilimdir."
      ],
      [
       "Kapalı kort, üstü kapalı kort ve açık kort farkı nedir?",
@@ -1718,7 +1718,7 @@
      ],
      [
       "Как играть в падел в летнюю жару?",
-      "Два способа: играть под крышей (тень даёт большую разницу даже без кондиционера) или сдвигаться на утро/вечер. Клубы открываются рано — V7 с 07:00; вечер после 18:00 — самое востребованное время."
+      "Два способа: играть под крышей (тень даёт большую разницу даже без кондиционера) или сдвигаться на утро/вечер. Клубы открываются рано — V7 с {hours_open}; вечер после 18:00 — самое востребованное время."
      ],
      [
       "Чем отличается indoor, корт под крышей и открытый корт?",
@@ -1742,7 +1742,7 @@
      ],
      [
       "Як грати в падел в анталійську літню спеку?",
-      "Два шляхи: грати під дахом (тінь дає велику різницю навіть без кондиціонера) або зміщуватися на ранкові/вечірні слоти. Клуби відчиняються рано — V7 стартує о 07:00, — а вечори після 18:00 найзавантаженіші не просто так."
+      "Два шляхи: грати під дахом (тінь дає велику різницю навіть без кондиціонера) або зміщуватися на ранкові/вечірні слоти. Клуби відчиняються рано — V7 стартує о {hours_open}, — а вечори після 18:00 найзавантаженіші не просто так."
      ],
      [
       "Чим відрізняються критий, накритий і відкритий падел-корти?",
@@ -2508,7 +2508,7 @@
    "faqs": [
     [
      "Is there a padel court in Sarısu?",
-     "Sarısu itself is a beach and picnic area rather than a sports district, so the courts sit a little inland along Konyaaltı. The nearest dedicated club is V7 Padel Antalya on Hürriyet Caddesi — 4 panoramic courts, three of them open-sided roofed and one open-air, open every day 07:00-00:00."
+     "Sarısu itself is a beach and picnic area rather than a sports district, so the courts sit a little inland along Konyaaltı. The nearest dedicated club is V7 Padel Antalya on Hürriyet Caddesi — 4 panoramic courts, three of them open-sided roofed and one open-air, open every day {hours_range}."
     ],
     [
      "How far is the nearest padel club from Sarısu beach?",
@@ -2516,7 +2516,7 @@
     ],
     [
      "Can I play in the evening after the beach?",
-     "Yes — the club is open until midnight and evening slots between 18:00 and 22:00 are the busiest, so book a day ahead in summer. Three of the four courts are roofed, which matters in Antalya heat and in autumn rain."
+     "Yes — the club is open until {hours_close} and evening slots between 18:00 and 22:00 are the busiest, so book a day ahead in summer. Three of the four courts are roofed, which matters in Antalya heat and in autumn rain."
     ],
     [
      "What does a court cost near Sarısu?",
@@ -2535,7 +2535,7 @@
     "faqs": [
      [
       "Sarısu'da padel kortu var mı?",
-      "Sarısu daha çok plaj ve mesire alanı; kortlar Konyaaltı'nın iç kısmında. En yakın kulüp Hürriyet Caddesi'ndeki V7 Padel Antalya: 4 panoramik kort (üçü üstü kapalı yanları açık, biri açık hava), her gün 07:00-00:00."
+      "Sarısu daha çok plaj ve mesire alanı; kortlar Konyaaltı'nın iç kısmında. En yakın kulüp Hürriyet Caddesi'ndeki V7 Padel Antalya: 4 panoramik kort (üçü üstü kapalı yanları açık, biri açık hava), her gün {hours_range}."
      ],
      [
       "Sarısu plajından kulübe ne kadar sürer?",
@@ -2543,7 +2543,7 @@
      ],
      [
       "Plajdan sonra akşam oynanır mı?",
-      "Evet, kulüp gece 00:00'a kadar açık. 18:00-22:00 arası en yoğun dilim, yazın bir gün önceden yer ayırtmak iyi olur. Dört korttan üçü üstü kapalı — sıcakta ve sonbahar yağmurunda fark ediyor."
+      "Evet, kulüp {hours_close}'a kadar açık. 18:00-22:00 arası en yoğun dilim, yazın bir gün önceden yer ayırtmak iyi olur. Dört korttan üçü üstü kapalı — sıcakta ve sonbahar yağmurunda fark ediyor."
      ],
      [
       "Fiyat ne kadar?",
@@ -2563,7 +2563,7 @@
     "faqs": [
      [
       "Есть ли корт в самом Сарысу?",
-      "Сарысу — это пляж и зона отдыха, а не спортивный район, корты находятся ближе к жилой части Коньяалты. Ближайший клуб — V7 Padel Antalya на Hürriyet Caddesi: 4 панорамных корта (три под крышей с открытыми боками, один открытый), работает каждый день с 07:00 до 00:00."
+      "Сарысу — это пляж и зона отдыха, а не спортивный район, корты находятся ближе к жилой части Коньяалты. Ближайший клуб — V7 Padel Antalya на Hürriyet Caddesi: 4 панорамных корта (три под крышей с открытыми боками, один открытый), работает каждый день с {hours_open} до {hours_close}."
      ],
      [
       "Далеко ли от пляжа Сарысу?",
@@ -2571,7 +2571,7 @@
      ],
      [
       "Можно поиграть вечером после пляжа?",
-      "Да, клуб работает до полуночи. Самое загруженное время — с 18:00 до 22:00, летом лучше бронировать за день. Три корта из четырёх под крышей, что важно и в жару, и в осенний дождь."
+      "Да, клуб работает до {hours_close}. Самое загруженное время — с 18:00 до 22:00, летом лучше бронировать за день. Три корта из четырёх под крышей, что важно и в жару, и в осенний дождь."
      ],
      [
       "Сколько стоит корт?",
@@ -2593,7 +2593,7 @@
    "faqs": [
     [
      "Where can I play padel in Konyaaltı?",
-     "The main dedicated club is V7 Padel Antalya, Hürriyet Caddesi No: 51 — 4 panoramic courts, three open-sided roofed and one open-air, open daily 07:00-00:00, with parking next to the courts."
+     "The main dedicated club is V7 Padel Antalya, Hürriyet Caddesi No: 51 — 4 panoramic courts, three open-sided roofed and one open-air, open daily {hours_range}, with parking next to the courts."
     ],
     [
      "Are the Konyaaltı courts covered?",
@@ -2620,7 +2620,7 @@
     "faqs": [
      [
       "Konyaaltı'nda padel nerede oynanır?",
-      "Ana kulüp Hürriyet Caddesi No: 51'deki V7 Padel Antalya: 4 panoramik kort (üçü üstü kapalı yanları açık, biri açık hava), her gün 07:00-00:00, kortların yanında otopark."
+      "Ana kulüp Hürriyet Caddesi No: 51'deki V7 Padel Antalya: 4 panoramik kort (üçü üstü kapalı yanları açık, biri açık hava), her gün {hours_range}, kortların yanında otopark."
      ],
      [
       "Kortlar kapalı mı?",
@@ -2648,7 +2648,7 @@
     "faqs": [
      [
       "Где играть в падел в Коньяалты?",
-      "Главный профильный клуб — V7 Padel Antalya, Hürriyet Caddesi No: 51: 4 панорамных корта (три под крышей с открытыми боками, один открытый), каждый день 07:00-00:00, парковка рядом с кортами."
+      "Главный профильный клуб — V7 Padel Antalya, Hürriyet Caddesi No: 51: 4 панорамных корта (три под крышей с открытыми боками, один открытый), каждый день {hours_range}, парковка рядом с кортами."
      ],
      [
       "Корты крытые?",
