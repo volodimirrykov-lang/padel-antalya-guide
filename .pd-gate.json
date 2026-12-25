@@ -27,6 +27,20 @@
   },
   {
    "paths": [
+    "docs/padel-court-prices-antalya/index.html",
+    "docs/de/padel-court-prices-antalya/index.html",
+    "docs/pl/padel-court-prices-antalya/index.html",
+    "docs/ru/padel-court-prices-antalya/index.html",
+    "docs/tr/padel-court-prices-antalya/index.html",
+    "docs/uk/padel-court-prices-antalya/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp, clubs_data ← registry) — тот же, что на детских и турнирных страницах (сверено CMO 16.12), не персональные данные. Любой другой номер отклоняет src/check_phones.py (.git-hooks/pre-commit)"
+  },
+  {
+   "paths": [
     "docs/tr/padel-in-turkey/index.html",
     "docs/ru/padel-in-turkey/index.html",
     "docs/uk/padel-in-turkey/index.html"

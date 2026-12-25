@@ -41,8 +41,8 @@
  },
  {
   "lang": "en",
-  "old": "In Antalya the verified reference is V7 Padel: {court_60|,} TL per court-hour works out to about {court_60_pp} TL (≈12-13 EUR) per person in a four — significantly below typical Western European club rates.",
-  "new": "A current price example from Antalya, V7 Padel: {d60} TL per court-hour on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays, which is {d60p} and {e60p} TL (≈10-11 EUR) per person in a four. VAT included."
+  "old": "In Antalya the verified reference is V7 Padel: {court_60|,} TL per court-hour works out to about {court_60_pp} TL per person in a four — significantly below typical Western European club rates.",
+  "new": "A current price example from Antalya, V7 Padel: {d60} TL per court-hour on weekdays before 17:00 and {e60} TL from 17:00, at weekends and on public holidays, which is {d60p} and {e60p} TL per person in a four. VAT included."
  },
  {
   "lang": "tr",
@@ -56,8 +56,8 @@
  },
  {
   "lang": "tr",
-  "old": "Antalya'daki doğrulanmış referans V7 Padel: kort saati {court_60|.} TL — dörtte kişi başı ≈{court_60_pp} TL (≈12-13 EUR), Batı Avrupa kulüp fiyatlarının belirgin altında.",
-  "new": "Antalya'dan güncel bir fiyat örneği: V7 Padel'de saatlik kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. Dört kişi oynadığınızda kişi başı ücret sırasıyla {d60p} TL ve {e60p} TL'dir (yaklaşık 10-11 EUR). KDV dahildir."
+  "old": "Antalya'daki doğrulanmış referans V7 Padel: kort saati {court_60|.} TL — dörtte kişi başı ≈{court_60_pp} TL, Batı Avrupa kulüp fiyatlarının belirgin altında.",
+  "new": "Antalya'dan güncel bir fiyat örneği: V7 Padel'de saatlik kort kiralama ücreti hafta içi 17:00'ye kadar {d60} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde ise {e60} TL'dir. Dört kişi oynadığınızda kişi başı ücret sırasıyla {d60p} TL ve {e60p} TL'dir. KDV dahildir."
  },
  {
   "lang": "ru",
@@ -71,8 +71,8 @@
  },
  {
   "lang": "ru",
-  "old": "Проверенный ориентир Антальи — V7 Padel: {court_60} TL за корт-час ≈ {court_60_pp} TL (≈12-13 EUR) с человека вчетвером — заметно ниже типичных ставок клубов Западной Европы.",
-  "new": "Актуальный пример цены в Анталье, V7 Padel: корт-час в будни до 17:00 стоит {d60} TL, с 17:00, в выходные и праздники {e60} TL, то есть {d60p} и {e60p} TL (≈10-11 EUR) с человека вчетвером. Цены с KDV."
+  "old": "Проверенный ориентир Антальи — V7 Padel: {court_60} TL за корт-час ≈ {court_60_pp} TL с человека вчетвером — заметно ниже типичных ставок клубов Западной Европы.",
+  "new": "Актуальный пример цены в Анталье, V7 Padel: корт-час в будни до 17:00 стоит {d60} TL, с 17:00, в выходные и праздники {e60} TL, то есть {d60p} и {e60p} TL с человека вчетвером. Цены с KDV."
  },
  {
   "lang": "uk",
@@ -86,8 +86,8 @@
  },
  {
   "lang": "uk",
-  "old": "В Анталії перевірений орієнтир — V7 Padel: {court_60| } TL за корт-годину — це близько {court_60_pp} TL (≈12-13 EUR) з особи в четвірці, помітно нижче типових ставок клубів Західної Європи.",
-  "new": "Актуальний приклад ціни в Анталії, V7 Padel: корт-година в будні до 17:00 коштує {d60} TL, з 17:00, у вихідні та свята {e60} TL, тобто {d60p} і {e60p} TL (≈10-11 EUR) з особи в четвірці. Ціни з KDV."
+  "old": "В Анталії перевірений орієнтир — V7 Padel: {court_60| } TL за корт-годину — це близько {court_60_pp} TL з особи в четвірці, помітно нижче типових ставок клубів Західної Європи.",
+  "new": "Актуальний приклад ціни в Анталії, V7 Padel: корт-година в будні до 17:00 коштує {d60} TL, з 17:00, у вихідні та свята {e60} TL, тобто {d60p} і {e60p} TL з особи в четвірці. Ціни з KDV."
  },
  {
   "lang": "de",
@@ -101,8 +101,8 @@
  },
  {
   "lang": "de",
-  "old": "In Antalya ist die geprüfte Referenz V7 Padel: {court_60|.} TL pro Platzstunde ergibt etwa {court_60_pp} TL (≈12-13 EUR) pro Person im Viererspiel — deutlich unter westeuropäischen Clubpreisen.",
-  "new": "Ein aktuelles Preisbeispiel aus Antalya, V7 Padel: Eine Platzstunde kostet montags bis freitags vor 17:00 Uhr {d60} TL, ab 17:00 Uhr, am Wochenende und an Feiertagen {e60} TL, also {d60p} und {e60p} TL (≈10-11 EUR) pro Person im Viererspiel, inkl. MwSt."
+  "old": "In Antalya ist die geprüfte Referenz V7 Padel: {court_60|.} TL pro Platzstunde ergibt etwa {court_60_pp} TL pro Person im Viererspiel — deutlich unter westeuropäischen Clubpreisen.",
+  "new": "Ein aktuelles Preisbeispiel aus Antalya, V7 Padel: Eine Platzstunde kostet montags bis freitags vor 17:00 Uhr {d60} TL, ab 17:00 Uhr, am Wochenende und an Feiertagen {e60} TL, also {d60p} und {e60p} TL pro Person im Viererspiel, inkl. MwSt."
  },
  {
   "lang": "pl",
@@ -116,8 +116,8 @@
  },
  {
   "lang": "pl",
-  "old": "W Antalyi sprawdzonym punktem odniesienia jest V7 Padel: {court_60} TL za kortogodzinę to ok. {court_60_pp} TL (≈12-13 EUR) od osoby w czwórce — wyraźnie poniżej stawek klubów Europy Zachodniej.",
-  "new": "Aktualny przykład ceny z Antalyi, V7 Padel: godzina na korcie kosztuje w dni robocze do 17:00 {d60} TL, od 17:00, w weekendy i święta {e60} TL, czyli {d60p} i {e60p} TL (≈10-11 EUR) od osoby w czwórce, z VAT."
+  "old": "W Antalyi sprawdzonym punktem odniesienia jest V7 Padel: {court_60} TL za kortogodzinę to ok. {court_60_pp} TL od osoby w czwórce — wyraźnie poniżej stawek klubów Europy Zachodniej.",
+  "new": "Aktualny przykład ceny z Antalyi, V7 Padel: godzina na korcie kosztuje w dni robocze do 17:00 {d60} TL, od 17:00, w weekendy i święta {e60} TL, czyli {d60p} i {e60p} TL od osoby w czwórce, z VAT."
  },
  {
   "lang": "en",
