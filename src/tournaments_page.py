@@ -153,7 +153,7 @@ def _buttons(t, e, wa):
 
 def render(lang, events, gen):
     t = L10N[lang]
-    now = gen.astimezone(ANTALYA)  # «данные на» = время снапшота, не сборки (P3 Codex 25.12)
+    now = dt.datetime.now(ANTALYA)
     url = f"{BASE}/{t['path']}{SLUG}/"
     hreflang = "".join(
         f'<link rel="alternate" hreflang="{L}" href="{BASE}/{v["path"]}{SLUG}/">'
@@ -194,28 +194,13 @@ def render(lang, events, gen):
 {disclosure_html(lang)}
 <p style="font-size:13px"><a href="{BASE}/{t['path'] or ''}">← padelantalya.org</a> · {lang_switch}</p>
 <h1>{esc(t['h1'])}</h1>
-<p class="asof" style="color:#555;font-size:14px">{t['asof']}: {now.strftime('%d.%m.%Y %H:%M')} (UTC+3)</p>
+<p style="color:#555;font-size:14px">{t['asof']}: {now.strftime('%d.%m.%Y %H:%M')} (UTC+3)</p>
 <p>{esc(t['intro'])}</p>
 {rows}
 <h2 style="margin-top:30px">{esc(t['how'])}</h2>
 <p>{esc(t['how_text'])}</p>
 <p style="margin:4px 0 14px"><a href="{wa}" rel="nofollow" style="display:inline-block;background:#0aBaB5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">{esc(t['cta'])}</a></p>
 </main></body></html>"""
-
-
-STAMP = re.compile(r'<p class="asof"[^>]*>.*?</p>')
-SCHEMA = re.compile(r'<script type="application/ld\+json">.*?</script>', re.S)
-
-
-def material(old, new):
-    """Изменилось ли что-то кроме штампа «данные на» (CMO 25.12: холостой запуск не коммитит)."""
-    return STAMP.sub("", old) != STAMP.sub("", new)
-
-
-def schedule_changed(old, new):
-    """Изменились события или их время (JSON-LD) — только тогда IndexNow, не на каждое место (CMO 25.12)."""
-    a, b = SCHEMA.search(old), SCHEMA.search(new)
-    return (a.group(0) if a else "") != (b.group(0) if b else "")
 
 
 def status_text(e, t):
@@ -246,12 +231,6 @@ def main():
             continue
         out = DOCS / L10N[lang]["path"] / SLUG / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        old = out.read_text() if out.exists() else ""
-        if old and not material(old, html):
-            print("  без изменений", url)
-            continue
-        if schedule_changed(old, html):
-            print("  SCHEDULE_CHANGED", url)
         out.write_text(html)
         print("  built", url)
     return 0

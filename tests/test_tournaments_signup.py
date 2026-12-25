@@ -57,3 +57,17 @@ def test_no_fixed_player_range():
     # Concierge 25.12: мест бывает 8, 12, 16 и 32 — диапазона «8-12» в тексте быть не должно
     for t in tp.L10N.values():
         assert "8-12" not in t["how_text"]
+
+
+def _e(slots, free):
+    return {"slots": slots, "free": free, "full": slots > 0 and free == 0}
+
+
+def test_places_shown_only_when_half_taken():
+    t = tp.L10N["ru"]
+    assert tp.status_text(_e(16, 15), t) == "запись открыта"
+    assert tp.status_text(_e(8, 5), t) == "запись открыта"
+    assert tp.status_text(_e(8, 4), t) == "Свободно мест: 4 из 8"
+    assert tp.status_text(_e(16, 2), t) == "Свободно мест: 2 из 16"
+    assert tp.status_text(_e(8, 0), t) == "мест нет"
+    assert tp.status_text(_e(0, 0), t) == "запись открыта"
