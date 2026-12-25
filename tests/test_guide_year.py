@@ -35,3 +35,37 @@ def test_year_filled_from_one_place():
 def test_no_placeholder_on_pages():
     left = [str(p) for p in (ROOT / "docs").rglob("index.html") if "{year}" in p.read_text(encoding="utf-8")]
     assert not left
+
+
+# «Цены» рядом с годом — только вместе с новой ценой (Hub 25.12 22:31)
+PRICE_WORD = re.compile(r"\b(Prices|Fiyatlar|цены|ціни|Preise|ceny|precios|prix)\b")
+NEW = {"valid_from": "01.01.2027", **{f"court_{m}_day{s}": 1 for m in (60, 90, 120) for s in ("", "_pp")}}
+
+
+def test_price_word_hidden_until_new_price(monkeypatch):
+    monkeypatch.setattr(build, "_NEW_PRICE", False)
+    t = "A[[, Prices]] ({year})"
+    assert build.with_year(t) == f"A ({build.GUIDE_YEAR})"
+    monkeypatch.setattr(build, "_NEW_PRICE", True)
+    assert build.with_year(t) == f"A, Prices ({build.GUIDE_YEAR})"
+
+
+def test_price_word_marked_wherever_year_stands():
+    raw = [(t["slug"], L, h["title"]) for t in RAW for L, h in _heads(t)]
+    raw += [("главная", L, ui["title"]) for L, ui in build.T.items()]
+    # в сыром тексте ищем год как {year}; у главной T уже подставлен — смотрим исходник build.py
+    src = (ROOT / "src" / "build.py").read_text(encoding="utf-8")
+    home = re.findall(r'"title": "([^"]*\{year\}[^"]*)"', src)
+    bad = [(s, L, x) for s, L, x in raw if "{year}" in x and PRICE_WORD.search(re.sub(r"\[\[.*?\]\]", "", x))]
+    bad += [("главная", x) for x in home if PRICE_WORD.search(re.sub(r"\[\[.*?\]\]", "", x))]
+    assert not bad, f"слово «цены» рядом с годом без [[…]]: {bad}"
+
+
+def test_two_prices_switch_is_real():
+    assert build.court_prices.two_prices(NEW)
+    assert not build.court_prices.two_prices({"court_60": 2000})
+
+
+def test_no_brackets_on_pages():
+    left = [str(p) for p in (ROOT / "docs").rglob("index.html") if "[[" in p.read_text(encoding="utf-8")]
+    assert not left
