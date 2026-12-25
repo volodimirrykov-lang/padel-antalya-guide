@@ -17,6 +17,7 @@ DATA = json.load(open(Path(__file__).parent / "clubs_data.json"))
 CLUBS = DATA["clubs"]
 MFR = DATA["manufacturer_note"]
 import datetime as _dt
+import court_prices  # фразы под две цены корта, включаются дневной ценой из registry
 from disclosure import disclosure_html, our_club_tag  # sezon-3m-06 Э5: строка раскрытия до заголовка
 DATE = _dt.date.today().isoformat()  # штамп билда (weekly_refresh реально пересобирает контент)
 
@@ -434,6 +435,9 @@ def _fill_facts(text):
     hours_open, _, hours_close = hours_range.partition("–")
     text = (text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
             .replace("{hours_open}", hours_open).replace("{hours_close}", hours_close))
+    # две цены корта (будни до 17:00 / остальное время) — фразы из court_prices_2027.json, только когда
+    # sync_registry принёс дневную цену и дату её начала; иначе остаётся фраза с одной ценой
+    text = court_prices.apply(text, v7.get("pricing"))
     return _fill_prices(text, v7.get("pricing") or {})
 
 
@@ -476,6 +480,37 @@ PRICE_UI = {
 }
 
 
+# заголовки колонок, когда у корта две цены
+PRICE_PERIODS = {
+    "en": ("Weekdays before 17:00", "Weekdays from 17:00, weekends and public holidays", "per person",
+           "Prices include VAT and are valid from {d}. If a weekday booking runs past 17:00, the price is calculated by time."),
+    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde", "kişi başı",
+           "Fiyatlara KDV dahildir. Fiyatlar {d} tarihinden itibaren geçerlidir. Hafta içi 17:00'den önce başlayıp 17:00'den sonra biten rezervasyonlarda ücret, ilgili zaman dilimlerine göre hesaplanır."),
+    "ru": ("Будни до 17:00", "Будни с 17:00, выходные и праздники", "с человека",
+           "Цены с KDV, действуют с {d}. Если в будни бронь переходит через 17:00, цена считается по времени."),
+    "de": ("Mo–Fr vor 17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende und an Feiertagen", "pro Person",
+           "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung an Werktagen über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
+    "pl": ("Dni robocze do 17:00", "Dni robocze od 17:00, weekendy i święta", "od osoby",
+           "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja w dzień roboczy przekracza 17:00, cena jest liczona według godzin."),
+    "uk": ("Будні до 17:00", "Будні з 17:00, вихідні та свята", "з людини",
+           "Ціни з KDV, діють з {d}. Якщо в будні бронювання переходить через 17:00, ціна рахується за часом."),
+}
+
+
+def _two_price_table(pr, ui, lang):
+    day, eve, pp, terms = PRICE_PERIODS.get(lang, PRICE_PERIODS["en"])
+    cell = lambda k: (f'<td style="padding:7px 6px"><strong>{pr[k]} TL</strong>'
+                      f'<br>{pr[k + "_pp"]} TL {pp}</td>')
+    rows = "".join(f'<tr><td style="padding:7px 6px">{label}</td>{cell(k + "_day")}{cell(k)}</tr>'
+                   for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")))
+    return (f'<h2 style="margin-top:6px">{ui["cap"]}</h2>'
+            f'<table style="width:100%;border-collapse:collapse;margin:10px 0 6px">'
+            f'<thead><tr style="text-align:left;border-bottom:2px solid #ddd">'
+            f'<th style="padding:8px 6px">{ui["dur"]}</th><th style="padding:8px 6px;white-space:normal">{day}</th>'
+            f'<th style="padding:8px 6px;white-space:normal">{eve}</th></tr></thead><tbody>' + rows +
+            f'</tbody></table><p style="color:#555;font-size:14px">{terms.format(d=pr["valid_from"])} {ui["note"]}</p>')
+
+
 def price_table(lang):
     """Авто-таблица цен из clubs_data.pricing (синк из registry). Нет pricing — нет таблицы."""
     v7 = next((c for c in CLUBS if c.get("primary")), None)
@@ -483,6 +518,8 @@ def price_table(lang):
     if not pr:
         return ""
     ui = PRICE_UI.get(lang, PRICE_UI["en"])
+    if court_prices.two_prices(pr):
+        return _two_price_table(pr, ui, lang)
     rows = ""
     for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")):
         rows += (f'<tr><td style="padding:7px 6px">{label}</td>'
