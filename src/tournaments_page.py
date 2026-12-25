@@ -12,8 +12,9 @@ LLM цитируют конкретику («ranked по воскресенья�
 Против протухания:
   * страница пересобирается кроном 3 раза в день и при каждом weekly refresh;
   * на странице явный штамп «по состоянию на»;
-  * числа свободных мест НЕ печатаются (протухают за часы — урок сториз 11.08);
-    вместо них статус: «набор открыт» / «мест нет» — живёт сутки нормально;
+  * у каждого события кнопка «Записаться» на страницу события в racket.id
+    (там живой счёт мест) и число свободных мест рядом со штампом «данные на»;
+    мест нет — та же страница как «Лист ожидания» (Hub 25.12 20:55);
   * если снапшот старше 6 часов — страница НЕ перезаписывается (лучше вчерашняя
     честная, чем свежая из битого фида).
 
@@ -24,6 +25,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import sys
 import urllib.parse
 from pathlib import Path
@@ -42,47 +44,54 @@ WA_PHONE = V7.get("phone", "").replace(" ", "").replace("+", "")
 ANTALYA = dt.timezone(dt.timedelta(hours=3))
 MAX_SNAPSHOT_AGE_H = 6
 SLUG = "tournaments-antalya-this-week"
+# Страница события в группе клуба V7 на racket.id. product_id — из снапшота (у повторяющихся с датой).
+RACKET_EVENT = "https://racket.id/groups/pQ5uN5ZErqRufJ/{}"
+PRODUCT_ID = re.compile(r"[A-Za-z0-9]{8,20}(_\d{4}-\d{2}-\d{2})?")
 
 L10N = {
     "en": {"path": "", "title": "Padel tournaments in Antalya this week — live schedule",
            "desc": "Live schedule of padel tournaments, americanos and ranked games in Antalya this week at V7 Padel (Konyaaltı): days, times and registration status.",
            "h1": "Padel tournaments in Antalya — this week",
            "intro": "Live list of padel tournaments, americanos and ranked games in Antalya for the next 7 days, held at V7 Padel in Konyaaltı. Updated several times a day straight from the registration system.",
-           "open": "registration open", "full": "full — waitlist via WhatsApp",
+           "open": "registration open", "full": "full",
+           "signup": "Sign up", "waitlist": "Join the waitlist", "left": "Free spots: {n} of {s}", "wa_short": "WhatsApp",
            "cta": "Ask about a tournament on WhatsApp",
            "wa_text": "Hi! I'm interested in a padel tournament in Antalya this week",
            "asof": "As of", "none": "No events scheduled for the next 7 days — new tournaments are announced weekly.",
-           "how": "How to join", "how_text": "Spots are limited (8-12 players). Message the club on WhatsApp — staff speak English, Turkish, Russian and Ukrainian — or register in the racket.id app.",
+           "how": "How to join", "how_text": "Spots are limited and the number differs by event. Tap «Sign up» to register in the racket.id app, where free spots are live, or message the club on WhatsApp — staff speak English, Turkish, Russian and Ukrainian.",
            "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]},
     "tr": {"path": "tr/", "title": "Antalya padel turnuvaları bu hafta — canlı program",
            "desc": "Antalya'da bu haftaki padel turnuvaları, americano ve ranked oyunların canlı programı — V7 Padel Konyaaltı: günler, saatler ve kayıt durumu.",
            "h1": "Antalya padel turnuvaları — bu hafta",
            "intro": "Önümüzdeki 7 günde Antalya'daki padel turnuvaları, americano ve ranked oyunların canlı listesi (V7 Padel, Konyaaltı). Kayıt sisteminden günde birkaç kez güncellenir.",
-           "open": "kayıt açık", "full": "dolu — WhatsApp'tan yedek liste",
+           "open": "kayıt açık", "full": "dolu",
+           "signup": "Kayıt ol", "waitlist": "Bekleme listesi", "left": "Boş yer: {n}/{s}", "wa_short": "WhatsApp",
            "cta": "WhatsApp'tan turnuva sorun",
            "wa_text": "Merhaba! Bu hafta Antalya'daki padel turnuvasıyla ilgileniyorum",
            "asof": "Güncelleme", "none": "Önümüzdeki 7 gün için planlanmış etkinlik yok — yeni turnuvalar her hafta duyurulur.",
-           "how": "Nasıl katılırım", "how_text": "Kontenjan sınırlı (8-12 oyuncu). Kulübe WhatsApp'tan yazın — ekip Türkçe, İngilizce, Rusça ve Ukraynaca konuşuyor — veya racket.id uygulamasından kayıt olun.",
+           "how": "Nasıl katılırım", "how_text": "Kontenjan sınırlı ve etkinliğe göre değişiyor. «Kayıt ol» ile racket.id uygulamasından kaydolun — boş yerler orada canlı — veya kulübe WhatsApp'tan yazın: ekip Türkçe, İngilizce, Rusça ve Ukraynaca konuşuyor.",
            "days": ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]},
     "ru": {"path": "ru/", "title": "Турниры по паделу в Анталье на этой неделе — живое расписание",
            "desc": "Живое расписание падел-турниров, американо и ranked-игр в Анталье на эту неделю — V7 Padel (Коньяалты): дни, время и статус записи.",
            "h1": "Турниры по паделу в Анталье — эта неделя",
            "intro": "Живой список турниров, американо и ranked-игр по паделу в Анталье на ближайшие 7 дней (V7 Padel, Коньяалты). Обновляется несколько раз в день прямо из системы регистрации.",
-           "open": "запись открыта", "full": "мест нет — лист ожидания в WhatsApp",
+           "open": "запись открыта", "full": "мест нет",
+           "signup": "Записаться", "waitlist": "Лист ожидания", "left": "Свободно мест: {n} из {s}", "wa_short": "WhatsApp",
            "cta": "Спросить про турнир в WhatsApp",
            "wa_text": "Здравствуйте! Интересует падел-турнир в Анталье на этой неделе",
            "asof": "Данные на", "none": "На ближайшие 7 дней событий не запланировано — новые турниры анонсируются еженедельно.",
-           "how": "Как участвовать", "how_text": "Мест немного (8-12 игроков). Напишите клубу в WhatsApp — персонал говорит по-русски, по-английски и по-турецки — или зарегистрируйтесь в приложении racket.id.",
+           "how": "Как участвовать", "how_text": "Мест немного, и у каждого события их число своё. Кнопка «Записаться» ведёт в приложение racket.id — там свободные места видны вживую. Или напишите клубу в WhatsApp — персонал говорит по-русски, по-английски и по-турецки.",
            "days": ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]},
     "uk": {"path": "uk/", "title": "Турніри з паделу в Анталії цього тижня — живий розклад",
            "desc": "Живий розклад падел-турнірів, американо та ranked-ігор в Анталії цього тижня — V7 Padel (Коньяалти): дні, час і статус запису.",
            "h1": "Турніри з паделу в Анталії — цей тиждень",
            "intro": "Живий список турнірів, американо та ranked-ігор з паделу в Анталії на найближчі 7 днів (V7 Padel, Коньяалти). Оновлюється кілька разів на день прямо з системи реєстрації.",
-           "open": "запис відкрито", "full": "місць немає — лист очікування у WhatsApp",
+           "open": "запис відкрито", "full": "місць немає",
+           "signup": "Записатися", "waitlist": "Лист очікування", "left": "Вільних місць: {n} з {s}", "wa_short": "WhatsApp",
            "cta": "Запитати про турнір у WhatsApp",
            "wa_text": "Вітаю! Цікавить падел-турнір в Анталії цього тижня",
            "asof": "Дані станом на", "none": "На найближчі 7 днів подій не заплановано — нові турніри анонсуються щотижня.",
-           "how": "Як взяти участь", "how_text": "Місць небагато (8-12 гравців). Напишіть клубу у WhatsApp — персонал говорить українською, англійською та турецькою — або зареєструйтесь у застосунку racket.id.",
+           "how": "Як взяти участь", "how_text": "Місць небагато, і в кожної події їхня кількість своя. Кнопка «Записатися» веде в застосунок racket.id — там вільні місця видно наживо. Або напишіть клубу у WhatsApp — персонал говорить українською, англійською та турецькою.",
            "days": ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота", "Неділя"]},
 }
 
@@ -101,10 +110,14 @@ def load_events():
         if not (today <= start.date() <= today + dt.timedelta(days=7)):
             continue
         slots = int(t.get("slots") or 0)
-        taken = len(t.get("participants") or [])
+        taken = int(t.get("participants_count") or len(t.get("participants") or []))
+        pid = str(t.get("product_id") or "")
         events.append({"title": t["title"].strip(), "start": start,
                        "end": (t.get("end_time") or "")[:5],
-                       "full": slots > 0 and taken >= slots})
+                       "slots": slots, "free": max(slots - taken, 0),
+                       "full": slots > 0 and taken >= slots,
+                       # нет id или он странный — кнопки нет, остаётся WhatsApp (битая ссылка хуже)
+                       "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None})
     events.sort(key=lambda e: e["start"])
     return events, gen, age_h
 
@@ -122,6 +135,22 @@ def event_schema(events):
     return {"@context": "https://schema.org", "@graph": nodes}
 
 
+BTN = ("display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;"
+       "font-weight:700;font-size:14px")
+
+
+def _buttons(t, e, wa):
+    """«Записаться» (или «Лист ожидания», если мест нет) — на страницу события racket.id; WhatsApp вторым."""
+    out = '<span style="display:flex;gap:8px;flex-wrap:wrap">'
+    if e["link"]:
+        label = t["waitlist"] if e["full"] else t["signup"]
+        out += (f'<a href="{esc(e["link"])}" rel="nofollow" style="{BTN};background:#0aBaB5;color:#fff">'
+                f'{esc(label)}</a>')
+    out += (f'<a href="{wa}" rel="nofollow" style="{BTN};border:1px solid #0aBaB5;color:#0a7a77">'
+            f'{esc(t["wa_short"])}</a></span>')
+    return out
+
+
 def render(lang, events, gen):
     t = L10N[lang]
     now = dt.datetime.now(ANTALYA)
@@ -137,7 +166,8 @@ def render(lang, events, gen):
         if dlabel != day:
             rows += f'<h2 style="margin:26px 0 6px">{esc(dlabel)}</h2>'
             day = dlabel
-        status = t["full"] if e["full"] else t["open"]
+        status = t["full"] if e["full"] else (
+            t["left"].format(n=e["free"], s=e["slots"]) if e["slots"] else t["open"])
         badge = ("background:#fde8e8;color:#8a1f1f" if e["full"]
                  else "background:#e7f6ef;color:#116149")
         rows += (f'<div class="card" style="display:flex;justify-content:space-between;'
@@ -146,7 +176,8 @@ def render(lang, events, gen):
                  f'<span style="color:#555">{e["start"].strftime("%H:%M")}'
                  + (f'–{esc(e["end"])}' if e["end"] else "") + "</span></div>"
                  f'<span style="{badge};padding:5px 12px;border-radius:14px;'
-                 f'font-size:13px;font-weight:700">{esc(status)}</span></div>')
+                 f'font-size:13px;font-weight:700">{esc(status)}</span>'
+                 + _buttons(t, e, wa) + '</div>')
     if not events:
         rows = f'<p>{esc(t["none"])}</p>'
     schema = json.dumps(event_schema(events), ensure_ascii=False)
