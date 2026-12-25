@@ -640,7 +640,7 @@ def main():
     v7 = next(c for c in (clubs if isinstance(clubs, list) else clubs.values()) if c.get("primary"))
     lines += ["", "## Court prices — V7 Padel Antalya (TRY)",
               f"- {v7.get('price','see prices page')}",
-              "- Coaching sold as packages (individual & group; children below adult rate; packages cheaper per lesson). Premium positioning: no percentage discounts.",
+              "- Coaching sold as packages (individual & group; packages cheaper per lesson). Premium positioning: no percentage discounts.",
               "",
               "## Services (V7 Padel Antalya)",
               "Group training · private (1:1) training · padel school (adults & kids) · tournaments and leagues · partner matching (opponents of suitable level by racket.id rating).",
