@@ -103,6 +103,25 @@ if two:
     pricing["valid_from"] = f"{start:%d.%m.%Y}"
 set_field("pricing", pricing)
 
+# все действующие цены V7 (₺) — для src/check_prices.py: сумма рядом с ₺/TL на собранной странице
+# или в src/topics.json должна быть среди них, иначе коммит не проходит (Security 25.12).
+# Снятые блоки (_superseded) и служебные ключи (_*) не берём; значения меньше 100 — количества и минуты.
+def _price_points(o, out):
+    if isinstance(o, dict):
+        if o.get("_superseded"):
+            return out
+        for k, v in o.items():
+            if not k.startswith("_"):
+                _price_points(v, out)
+    elif isinstance(o, list):
+        for v in o:
+            _price_points(v, out)
+    elif isinstance(o, (int, float)) and not isinstance(o, bool) and o >= 100:
+        out.add(int(o))
+    return out
+
+set_field("price_points", sorted(_price_points(p, set())))
+
 # instagram
 ig = club["contacts"].get("instagram_main", "").lstrip("@")
 if ig:
