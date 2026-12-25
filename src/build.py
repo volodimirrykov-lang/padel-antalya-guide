@@ -460,18 +460,18 @@ PRICE_UI = {
 
 # заголовки колонок, когда у корта две цены
 PRICE_PERIODS = {
-    "en": ("Weekdays before 17:00", "Evenings, weekends and public holidays", "per person",
-           "Prices include VAT and are valid from {d}. If a booking runs past 17:00, the price is calculated by time."),
-    "tr": ("Hafta içi 17:00'ye kadar", "Akşam, hafta sonu ve resmî tatil", "kişi başı",
-           "Fiyatlara KDV dahildir ve {d} tarihinden itibaren geçerlidir. Rezervasyon 17:00'den sonraya uzanıyorsa ücret saate göre hesaplanır."),
-    "ru": ("Будни до 17:00", "Вечер, выходные и праздники", "с человека",
-           "Цены с KDV, действуют с {d}. Если бронь переходит через 17:00, цена считается по времени."),
-    "de": ("Mo–Fr vor 17:00 Uhr", "Abends, am Wochenende und an Feiertagen", "pro Person",
-           "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
-    "pl": ("Dni robocze do 17:00", "Wieczory, weekendy i święta", "od osoby",
-           "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja przekracza 17:00, cena jest liczona według godzin."),
-    "uk": ("Будні до 17:00", "Вечір, вихідні та свята", "з людини",
-           "Ціни з KDV, діють з {d}. Якщо бронювання переходить через 17:00, ціна рахується за часом."),
+    "en": ("Weekdays before 17:00", "Weekdays from 17:00, weekends and public holidays", "per person",
+           "Prices include VAT and are valid from {d}. If a weekday booking runs past 17:00, the price is calculated by time."),
+    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde", "kişi başı",
+           "Fiyatlara KDV dahildir. Fiyatlar {d} tarihinden itibaren geçerlidir. Hafta içi 17:00'den önce başlayıp 17:00'den sonra biten rezervasyonlarda ücret, ilgili zaman dilimlerine göre hesaplanır."),
+    "ru": ("Будни до 17:00", "Будни с 17:00, выходные и праздники", "с человека",
+           "Цены с KDV, действуют с {d}. Если в будни бронь переходит через 17:00, цена считается по времени."),
+    "de": ("Mo–Fr vor 17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende und an Feiertagen", "pro Person",
+           "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung an Werktagen über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
+    "pl": ("Dni robocze do 17:00", "Dni robocze od 17:00, weekendy i święta", "od osoby",
+           "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja w dzień roboczy przekracza 17:00, cena jest liczona według godzin."),
+    "uk": ("Будні до 17:00", "Будні з 17:00, вихідні та свята", "з людини",
+           "Ціни з KDV, діють з {d}. Якщо в будні бронювання переходить через 17:00, ціна рахується за часом."),
 }
 
 

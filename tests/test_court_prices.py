@@ -48,6 +48,11 @@ def test_every_evening_price_names_holidays():
     assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and word[p["lang"]] not in p["new"]] == []
 
 
+def test_evening_price_names_the_border_not_the_evening():
+    border = {"en": "from 17:00", "tr": "17:00'den itibaren", "ru": "с 17:00", "uk": "з 17:00", "de": "ab 17:00", "pl": "od 17:00"}
+    assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and border[p["lang"]] not in p["new"]] == []
+
+
 def test_every_phrase_is_still_in_topics():
     assert [p["old"] for p in cp.PHRASES if not any(p["old"] in s for s in TOPICS)] == []
 
