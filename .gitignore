@@ -1,0 +1,4 @@
+# Байт-код Python не храним: auto-commit (~/bin/auto-commit, :47) клал .pyc в main и сжигал подписи PR (Hub2 25.12)
+__pycache__/
+*.pyc
+.pytest_cache/
