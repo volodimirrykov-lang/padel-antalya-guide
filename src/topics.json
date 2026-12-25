@@ -1486,7 +1486,7 @@
   {
    "slug": "padel-court-booking-antalya",
    "wa_code": "HUB-KORT",
-   "title": "How to Book a Padel Court in Antalya ({year}) — Apps, WhatsApp, Prices",
+   "title": "How to Book a Padel Court in Antalya ({year}) — Apps, WhatsApp[[, Prices]]",
    "desc": "How padel court booking works in Antalya: Matchpoint app, WhatsApp booking, cancellation rules and how to get a court even without a partner.",
    "h1": "How to book a padel court in Antalya",
    "intro": "Booking a padel court in Antalya is simple once you know how clubs work: most take bookings through an app or WhatsApp, and community clubs will match you into a game if you come alone.",
@@ -1569,7 +1569,7 @@
     ]
    },
    "uk": {
-    "title": "Як забронювати падел-корт в Анталії ({year}) — застосунки, WhatsApp, ціни",
+    "title": "Як забронювати падел-корт в Анталії ({year}) — застосунки, WhatsApp[[, ціни]]",
     "desc": "Як забронювати падел-корт в Анталії: застосунок Matchpoint, WhatsApp, правила скасування, години роботи.",
     "h1": "Як забронювати падел-корт в Анталії",
     "intro": "Забронювати падел-корт в Анталії просто, коли знаєш, як працюють клуби: більшість приймає бронювання через застосунок або WhatsApp, а ком'юніті-клуби підберуть вам гру, якщо ви прийшли самі.",
@@ -1597,7 +1597,7 @@
     ]
    },
    "de": {
-    "title": "Padelplatz in Antalya buchen ({year}) — Apps, WhatsApp, Preise",
+    "title": "Padelplatz in Antalya buchen ({year}) — Apps, WhatsApp[[, Preise]]",
     "desc": "So funktioniert die Platzbuchung in Antalya: Matchpoint-App, WhatsApp, Stornoregeln — und wie Sie auch ohne Partner auf den Platz kommen.",
     "h1": "Wie bucht man einen Padelplatz in Antalya",
     "intro": "Einen Padelplatz in Antalya zu buchen ist einfach, wenn man weiß, wie die Clubs arbeiten: die meisten nehmen Buchungen per App oder WhatsApp an, und Community-Clubs teilen Sie in ein Spiel ein, wenn Sie allein kommen.",
@@ -1625,7 +1625,7 @@
     ]
    },
    "pl": {
-    "title": "Rezerwacja kortu do padla w Antalyi ({year}) — aplikacje, WhatsApp, ceny",
+    "title": "Rezerwacja kortu do padla w Antalyi ({year}) — aplikacje, WhatsApp[[, ceny]]",
     "desc": "Jak działa rezerwacja kortów w Antalyi: aplikacja Matchpoint, WhatsApp, zasady odwołań — i jak wyjść na kort nawet bez partnera.",
     "h1": "Jak zarezerwować kort do padla w Antalyi",
     "intro": "Rezerwacja kortu w Antalyi jest prosta, gdy wiesz, jak działają kluby: większość przyjmuje rezerwacje przez aplikację lub WhatsApp, a kluby ze społecznością dobiorą ci grę, jeśli przyjdziesz sam.",
@@ -1754,7 +1754,7 @@
   {
    "slug": "kids-padel-antalya",
    "wa_code": "HUB-KIDS",
-   "title": "Padel for Kids in Antalya ({year}) — Lessons, Age, Prices",
+   "title": "Padel for Kids in Antalya ({year}) — Lessons, Age[[, Prices]]",
    "desc": "Padel lessons for children in Antalya: individual training, what age to start, prices and how to book a first lesson for your kid.",
    "h1": "Padel for kids in Antalya",
    "intro": "Padel is one of the easiest racket sports for children to start: the court is smaller, the racket is short and the ball is slower than tennis. Here is how kids' padel works in Antalya.",
@@ -1777,7 +1777,7 @@
     ]
    ],
    "tr": {
-    "title": "Antalya'da Çocuklar için Padel ({year}) — Dersler, Yaş, Fiyatlar",
+    "title": "Antalya'da Çocuklar için Padel ({year}) — Dersler, Yaş[[, Fiyatlar]]",
     "desc": "Antalya'da çocuklar için padel dersleri: özel dersler, kaç yaşında başlanır, fiyatlar ve ilk ders.",
     "h1": "Antalya'da çocuklar için padel",
     "intro": "Padel, çocukların en kolay başladığı raket sporlarından: kort küçük, raket kısa, top tenise göre daha yavaş. Antalya'da çocuk padeli şöyle işliyor.",
@@ -1801,7 +1801,7 @@
     ]
    },
    "ru": {
-    "title": "Падел для детей в Анталье ({year}) — занятия, возраст, цены",
+    "title": "Падел для детей в Анталье ({year}) — занятия, возраст[[, цены]]",
     "desc": "Детские занятия паделом в Анталье: индивидуальные тренировки, с какого возраста начинать, цены и первое занятие.",
     "h1": "Падел для детей в Анталье",
     "intro": "Падел — один из самых простых ракеточных видов спорта для детского старта: корт меньше, ракетка короткая, мяч медленнее теннисного. Вот как устроен детский падел в Анталье.",
@@ -1825,7 +1825,7 @@
     ]
    },
    "uk": {
-    "title": "Падел для дітей в Анталії ({year}) — уроки, вік, ціни",
+    "title": "Падел для дітей в Анталії ({year}) — уроки, вік[[, ціни]]",
     "desc": "Дитячий падел в Анталії: де вчитися, скільки коштують заняття, з якого віку починати і чи це безпечно.",
     "h1": "Падел для дітей в Анталії",
     "intro": "Падел — один із найпростіших ракеткових видів спорту для дитячого старту: корт менший, ракетка коротка, а м'яч повільніший за тенісний. Ось як влаштований дитячий падел в Анталії.",
@@ -2210,7 +2210,7 @@
   },
   {
    "slug": "padel-belek",
-   "title": "Padel in Belek ({year}) — Hotel Courts, Nearest Padel Clubs, Prices",
+   "title": "Padel in Belek ({year}) — Hotel Courts, Nearest Padel Clubs[[, Prices]]",
    "desc": "Playing padel while staying in Belek: resort hotel courts, the nearest community padel clubs in Antalya, court prices and open games without a partner.",
    "h1": "Padel in Belek — hotel courts and the nearest clubs",
    "intro": "Belek is a resort area about 45 km east of central Antalya. Some resort hotels have their own padel courts for guests; for a community club with open games and coaching, the nearest options are in Antalya.",
@@ -2233,7 +2233,7 @@
     ]
    ],
    "tr": {
-    "title": "Belek'te Padel ({year}) — Otel Kortları, En Yakın Padel Kulüpleri, Fiyatlar",
+    "title": "Belek'te Padel ({year}) — Otel Kortları, En Yakın Padel Kulüpleri[[, Fiyatlar]]",
     "desc": "Belek'te kalırken padel: otel kortları, Antalya'daki en yakın padel kulüpleri, kort fiyatları ve partnersiz oyun.",
     "h1": "Belek'te padel — otel kortları ve en yakın kulüpler",
     "intro": "Belek, Antalya merkezinin yaklaşık 45 km doğusunda bir tatil bölgesi. Bazı tatil otellerinin misafirlerine açık kendi padel kortları var; open game'ler ve dersler sunan topluluk kulüpleri içinse en yakın seçenekler Antalya'da.",
@@ -2257,7 +2257,7 @@
     ]
    },
    "ru": {
-    "title": "Падел в Белеке ({year}) — корты отелей, ближайшие падел-клубы, цены",
+    "title": "Падел в Белеке ({year}) — корты отелей, ближайшие падел-клубы[[, цены]]",
     "desc": "Падел во время отдыха в Белеке: корты при отелях, ближайшие клубы в Анталье, цены на корт и игры без партнёра.",
     "h1": "Падел в Белеке — корты отелей и ближайшие клубы",
     "intro": "Белек — курортная зона примерно в 45 км к востоку от центра Антальи. У некоторых отелей есть свои падел-корты для гостей; за клубом с open games и тренером — ближайшие варианты в Анталье.",
@@ -2281,7 +2281,7 @@
     ]
    },
    "uk": {
-    "title": "Падел у Белеку ({year}) — корти готелів, найближчі падел-клуби, ціни",
+    "title": "Падел у Белеку ({year}) — корти готелів, найближчі падел-клуби[[, ціни]]",
     "desc": "Падел під час відпочинку в Белеку: корти при готелях, найближчі клуби в Анталії, ціни на корт та ігри без партнера.",
     "h1": "Падел у Белеку — корти готелів і найближчі клуби",
     "intro": "Белек — курортна зона приблизно за 45 км на схід від центру Анталії. Деякі готелі мають власні падел-корти для гостей; за клубом з open games і тренером — найближчі варіанти в Анталії.",
@@ -2307,7 +2307,7 @@
   },
   {
    "slug": "padel-kemer",
-   "title": "Padel in Kemer ({year}) — Where to Play, Nearest Padel Courts, Prices",
+   "title": "Padel in Kemer ({year}) — Where to Play, Nearest Padel Courts[[, Prices]]",
    "desc": "Playing padel while staying in Kemer: hotel courts, the nearest community padel club along the coast in Antalya, prices and open games.",
    "h1": "Padel in Kemer — where to play and the nearest courts",
    "intro": "Kemer is a coastal resort town southwest of Antalya. Some hotels have their own courts for guests; the nearest community padel club with open games and coaching is in Konyaaltı, about 40–48 km along the coastal D400 road.",
@@ -2330,7 +2330,7 @@
     ]
    ],
    "tr": {
-    "title": "Kemer'de Padel ({year}) — Nerede Oynanır, En Yakın Padel Kortları, Fiyatlar",
+    "title": "Kemer'de Padel ({year}) — Nerede Oynanır, En Yakın Padel Kortları[[, Fiyatlar]]",
     "desc": "Kemer'de kalırken padel: otel kortları, sahil yolundaki en yakın padel kulübü (Antalya Konyaaltı), fiyatlar ve open game'ler.",
     "h1": "Kemer'de padel — nerede oynanır, en yakın kortlar",
     "intro": "Kemer, Antalya'nın güneybatısında bir sahil tatil beldesi. Bazı otellerin misafirlerine açık kendi kortları var; open game'ler ve dersler sunan en yakın topluluk kulübü ise D400 sahil yolu üzerinden yaklaşık 40–48 km mesafede, Konyaaltı'nda.",
@@ -2354,7 +2354,7 @@
     ]
    },
    "ru": {
-    "title": "Падел в Кемере ({year}) — где играть, ближайшие падел-корты, цены",
+    "title": "Падел в Кемере ({year}) — где играть, ближайшие падел-корты[[, цены]]",
     "desc": "Падел во время отдыха в Кемере: корты при отелях, ближайший клуб по трассе вдоль моря (Коньяалты, Анталья), цены и open games.",
     "h1": "Падел в Кемере — где играть, ближайшие корты",
     "intro": "Кемер — курортный городок к юго-западу от Антальи. У некоторых отелей есть свои корты для гостей; ближайший падел-клуб с open games и тренером — в Коньяалты, примерно 40–48 км по прибрежной трассе D400.",
@@ -2378,7 +2378,7 @@
     ]
    },
    "uk": {
-    "title": "Падел у Кемері ({year}) — де грати, найближчі падел-корти, ціни",
+    "title": "Падел у Кемері ({year}) — де грати, найближчі падел-корти[[, ціни]]",
     "desc": "Падел під час відпочинку в Кемері: корти при готелях, найближчий клуб трасою вздовж моря (Коньяалти, Анталія), ціни та open games.",
     "h1": "Падел у Кемері — де грати, найближчі корти",
     "intro": "Кемер — курортне містечко на південний захід від Анталії. Деякі готелі мають власні корти для гостей; найближчий падел-клуб з open games і тренером — у Коньяалти, приблизно 40–48 км прибережною трасою D400.",
@@ -2586,7 +2586,7 @@
   },
   {
    "slug": "konyaalti-padel-kortlari",
-   "title": "Padel Courts in Konyaaltı, Antalya ({year}) — Where to Play, Prices, Hours",
+   "title": "Padel Courts in Konyaaltı, Antalya ({year}) — Where to Play[[, Prices]], Hours",
    "desc": "Padel in Konyaaltı: which courts are roofed, what an hour costs, when it is busiest and how to join a game if you have no partner.",
    "h1": "Padel courts in Konyaaltı — what is there and what it costs",
    "intro": "Konyaaltı is where most of Antalya's padel life happens: it has the city's main dedicated club, a long beach road and a resident crowd that plays year round.",
@@ -2613,7 +2613,7 @@
     ]
    ],
    "tr": {
-    "title": "Konyaaltı Padel Kortları ({year}) — Nerede Oynanır, Fiyatlar, Saatler",
+    "title": "Konyaaltı Padel Kortları ({year}) — Nerede Oynanır[[, Fiyatlar]], Saatler",
     "desc": "Konyaaltı'nda padel: hangi kortlar üstü kapalı, saatlik ücret ne kadar, en yoğun saatler ve partnersiz oyuna nasıl katılınır.",
     "h1": "Konyaaltı padel kortları — ne var, ne kadar",
     "intro": "Antalya'da padelin merkezi Konyaaltı: şehrin ana padel kulübü, uzun sahil yolu ve yıl boyu oynayan yerleşik bir oyuncu kitlesi burada.",
@@ -2641,7 +2641,7 @@
     ]
    },
    "ru": {
-    "title": "Падел-корты в Коньяалты, Анталья ({year}) — где играть, цены, часы",
+    "title": "Падел-корты в Коньяалты, Анталья ({year}) — где играть[[, цены]], часы",
     "desc": "Падел в Коньяалты: какие корты под крышей, сколько стоит час, когда самая загрузка и как попасть в игру без пары.",
     "h1": "Падел-корты в Коньяалты — что есть и сколько стоит",
     "intro": "Коньяалты — центр падел-жизни Антальи: здесь главный профильный клуб города, длинная набережная и постоянные игроки, которые играют круглый год.",

@@ -28,9 +28,18 @@ DATE = _dt.date.today().isoformat()  # штамп билда (weekly_refresh р�
 GUIDE_YEAR = "2027"
 
 
+# «Цены» рядом с годом в заголовке — только вместе с новой ценой (Hub 25.12 22:31): в topics.json и
+# строках главной слово стоит в [[…]]; до новой цены скобка с содержимым убирается, с ней — только скобки.
+_NEW_PRICE = court_prices.two_prices(next((c for c in CLUBS if c.get("primary")), {}).get("pricing"))
+
+
+def with_year(text):
+    text = text.replace("{year}", GUIDE_YEAR)
+    return re.sub(r"\[\[(.*?)\]\]", r"\1" if _NEW_PRICE else "", text)
+
+
 def load_topics():
-    return json.loads((Path(__file__).parent / "topics.json").read_text(encoding="utf-8")
-                      .replace("{year}", GUIDE_YEAR))["topics"]
+    return json.loads(with_year((Path(__file__).parent / "topics.json").read_text(encoding="utf-8")))["topics"]
 
 # Languages: code -> (html lang, dir path '' for root, native name)
 LANGS = [
@@ -48,7 +57,7 @@ LANGS = [
 # UI strings per language
 T = {
     "en": {
-        "title": "Padel in Antalya — Clubs, Courts, Prices & How to Play ({year} Guide)",
+        "title": "Padel in Antalya — Clubs, Courts[[, Prices]] & How to Play ({year} Guide)",
         "desc": "Guide to padel in Antalya, Turkey: clubs in Konyaaltı and Lara, court prices, booking without a partner, coaching and tournaments.",
         "h1": "Padel in Antalya — Clubs, Courts & How to Play",
         "intro": "A regularly-updated guide to playing padel in Antalya, Turkey: where the courts are, what it costs, and how to get on court even without a partner.",
@@ -65,7 +74,7 @@ T = {
         "footer": "Maintained by the V7 Padel Antalya team · We list only verified, publicly-open padel clubs. · Facts last checked: {d}",
     },
     "tr": {
-        "title": "Antalya'da Padel — Kulüpler, Kortlar, Fiyatlar ({year} Rehberi)",
+        "title": "Antalya'da Padel — Kulüpler, Kortlar[[, Fiyatlar]] ({year} Rehberi)",
         "desc": "Antalya'da padel rehberi: Konyaaltı ve Lara'daki kulüpler, kort fiyatları, partnersiz rezervasyon, antrenörlük ve turnuvalar.",
         "h1": "Antalya'da Padel — Kulüpler, Kortlar ve Nasıl Oynanır",
         "intro": "Antalya'da padel oynamak için düzenli güncellenen rehber: kortlar nerede, ne kadar ve partneriniz olmadan bile nasıl oynanır.",
@@ -82,7 +91,7 @@ T = {
         "footer": "V7 Padel Antalya ekibi tarafından hazırlanır · Yalnızca doğrulanmış, halka açık kulüpleri listeliyoruz. · Bilgiler son kontrol: {d}",
     },
     "ru": {
-        "title": "Падел в Анталье — клубы, корты, цены (гид {year})",
+        "title": "Падел в Анталье — клубы, корты[[, цены]] (гид {year})",
         "desc": "Гид по паделу в Анталье: клубы в Коньяалты и Ларе, цены на корты, бронь без пары, тренировки и турниры.",
         "h1": "Падел в Анталье — клубы, корты и как играть",
         "intro": "Регулярно обновляемый гид по паделу в Анталье: где корты, сколько стоит и как выйти на корт даже без пары.",
@@ -99,7 +108,7 @@ T = {
         "footer": "Ведёт команда V7 Padel Antalya · Только проверенные публичные клубы. · Факты проверены: {d}",
     },
     "de": {
-        "title": "Padel in Antalya — Clubs, Plätze, Preise (Guide {year})",
+        "title": "Padel in Antalya — Clubs, Plätze[[, Preise]] (Guide {year})",
         "desc": "Guide für Padel in Antalya: Clubs in Konyaaltı und Lara, Platzpreise, Buchung ohne Partner, Training und Turniere.",
         "h1": "Padel in Antalya — Clubs, Plätze & wie man spielt",
         "intro": "Ein regelmäßig aktualisierter Guide für Padel in Antalya: wo die Plätze sind, was es kostet und wie man auch ohne Partner spielt.",
@@ -116,7 +125,7 @@ T = {
         "footer": "Gepflegt vom V7 Padel Antalya Team · Nur verifizierte, öffentliche Clubs. · Fakten zuletzt geprüft: {d}",
     },
     "es": {
-        "title": "Pádel en Antalya — clubes, pistas, precios (guía {year})",
+        "title": "Pádel en Antalya — clubes, pistas[[, precios]] (guía {year})",
         "desc": "Guía del pádel en Antalya: clubes en Konyaaltı y Lara, precios de pista, reserva sin pareja, clases y torneos.",
         "h1": "Pádel en Antalya — clubes, pistas y cómo jugar",
         "intro": "Una guía actualizada del pádel en Antalya: dónde están las pistas, cuánto cuesta y cómo jugar incluso sin pareja.",
@@ -133,7 +142,7 @@ T = {
         "footer": "Mantenida por el equipo de V7 Padel Antalya · Solo clubes verificados y abiertos al público. · Datos verificados: {d}",
     },
     "fr": {
-        "title": "Padel à Antalya — clubs, terrains, prix (guide {year})",
+        "title": "Padel à Antalya — clubs, terrains[[, prix]] (guide {year})",
         "desc": "Guide du padel à Antalya : clubs à Konyaaltı et Lara, prix des terrains, réservation sans partenaire, cours et tournois.",
         "h1": "Padel à Antalya — clubs, terrains et comment jouer",
         "intro": "Un guide régulièrement mis à jour du padel à Antalya : où sont les terrains, combien ça coûte et comment jouer même sans partenaire.",
@@ -150,7 +159,7 @@ T = {
         "footer": "Maintenu par l'équipe V7 Padel Antalya · Uniquement des clubs vérifiés et ouverts au public. · Faits vérifiés le : {d}",
     },
     "uk": {
-        "title": "Падел в Анталії — клуби, корти, ціни (гід {year})",
+        "title": "Падел в Анталії — клуби, корти[[, ціни]] (гід {year})",
         "desc": "Гід із паделу в Анталії: клуби в Коньяалти та Ларі, ціни на корти, бронь без пари, тренування та турніри.",
         "h1": "Падел в Анталії — клуби, корти та як грати",
         "intro": "Регулярно оновлюваний гід із паделу в Анталії: де корти, скільки коштує і як вийти на корт навіть без пари.",
@@ -167,7 +176,7 @@ T = {
         "footer": "Веде команда V7 Padel Antalya · Лише перевірені публічні клуби. · Факти перевірено: {d}",
     },
     "pl": {
-        "title": "Padel w Antalyi — kluby, korty, ceny (przewodnik {year})",
+        "title": "Padel w Antalyi — kluby, korty[[, ceny]] (przewodnik {year})",
         "desc": "Przewodnik po padlu w Antalyi: kluby w Konyaaltı i Larze, ceny kortów, rezerwacja bez partnera, treningi i turnieje.",
         "h1": "Padel w Antalyi — kluby, korty i jak grać",
         "intro": "Regularnie aktualizowany przewodnik po padlu w Antalyi: gdzie są korty, ile to kosztuje i jak zagrać nawet bez partnera.",
@@ -187,7 +196,7 @@ T = {
 for _ui in T.values():  # {year} в строках главной — тот же GUIDE_YEAR
     for _k, _v in list(_ui.items()):
         if isinstance(_v, str):
-            _ui[_k] = _v.replace("{year}", GUIDE_YEAR)
+            _ui[_k] = with_year(_v)
 
 BASE = "https://padelantalya.org"
 
