@@ -116,6 +116,22 @@
     "phone"
    ],
    "reason": "Security 25.12: проверенный публичный номер Lara Padel Club (phone_verified в clubs_data.json) на страницах про этот клуб и в обзоре клубов, плюс телефон клуба V7. Пути точно, без звёздочки. Любой другой номер отклоняет src/check_phones.py (NEIGHBOR_PATHS)"
+  },
+  {
+   "paths": [
+    "docs/padel-lessons-antalya/index.html",
+    "docs/tr/padel-lessons-antalya/index.html",
+    "docs/ru/padel-lessons-antalya/index.html",
+    "docs/uk/padel-lessons-antalya/index.html",
+    "docs/de/padel-lessons-antalya/index.html",
+    "docs/pl/padel-lessons-antalya/index.html",
+    "docs/es/padel-lessons-antalya/index.html",
+    "docs/fr/padel-lessons-antalya/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya из clubs_data.json (primary, ← registry) в ссылке WhatsApp темы «уроки», не персональные данные; как af6fe87 для других тем. Любой другой номер отклоняет src/check_phones.py"
   }
  ]
 }
