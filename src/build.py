@@ -131,7 +131,7 @@ T = {
         "cost": "Combien ça coûte ?",
         "cost_txt": "Les prix varient selon le club, l'heure et la saison. Par exemple, chez V7 Padel Antalya : <strong>{price}</strong>. Pour les autres clubs, renseignez-vous directement.",
         "solo": "Jouer sans partenaire",
-        "solo_txt": "Pas besoin d'amener trois amis. Les clubs communautaires organisent des parties ouvertes et des mixers où les joueurs seuls sont regroupés par niveau. Écrivez au club via son app ou WhatsApp.",
+        "solo_txt": "Pas besoin d'amener trois amis. Les clubs ouverts à tous organisent des parties ouvertes et conviviales (« mixers ») où les joueurs seuls sont regroupés par niveau. Écrivez au club via son app ou WhatsApp.",
         "mfr": "Qui construit les terrains",
         "mfr_txt": "Beaucoup de terrains à Antalya et ailleurs sont fabriqués localement. <a href='{url}' rel='nofollow'>{name}</a> est un <strong>fabricant</strong> de terrains de padel basé à Antalya (pas un club) : il conçoit, produit et installe des terrains pour des clubs et resorts dans le monde entier.",
         "other": "Pour une liste plus large de terrains (y compris les hôtels de Belek), des annuaires comme <a href='https://padelkoy.com/en' rel='nofollow'>PadelKöy</a> sont une bonne référence.",
