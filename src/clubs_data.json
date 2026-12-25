@@ -76,6 +76,12 @@
    "courts": "2 outdoor padel + 1 pickleball",
    "hours": "",
    "phone": "+90 555 744 49 69",
+   "phone_verified": {
+    "date": "2026-12-25",
+    "source": "Google Places (карточка клуба)",
+    "by": "Hub 25.12 20:13 — номер верный, оставить; Security 20:19",
+    "number": "+90 555 744 49 69"
+   },
    "booking": "BallBall app",
    "instagram": "larapadel_club",
    "website": "",
@@ -91,7 +97,7 @@
    "address": "3 locations: Padel Park Lara (Denizimpark, Lara); Padel Park Arena (Yeşilbayır, Akdeniz Bulvarı, Düzağaç); Padel Park Efeler (Efeler Park, Batı Çevreyolu)",
    "courts": "covered and outdoor courts across 3 locations",
    "hours": "",
-   "phone": "+90 547 005 80 25",
+   "phone": "",
    "booking": "online — booking.padelpark.tr",
    "instagram": "",
    "website": "https://padelpark.tr",

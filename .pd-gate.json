@@ -49,6 +49,23 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp, clubs_data ← registry) — тот же, что на детских и турнирных страницах (сверено CMO 16.12), не персональные данные. Любой другой номер отклоняет src/check_phones.py (.git-hooks/pre-commit)"
+  },
+  {
+   "paths": [
+    "src/clubs_data.json",
+    "docs/index.html",
+    "docs/de/index.html",
+    "docs/es/index.html",
+    "docs/fr/index.html",
+    "docs/pl/index.html",
+    "docs/ru/index.html",
+    "docs/tr/index.html",
+    "docs/uk/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 и проверенный номер соседнего клуба Lara Padel Club (отметка phone_verified в clubs_data: Google Places 25.12, оставлен решением Hub 25.12 20:13; условия Security 20:19). Любой другой номер, номер без отметки или с несовпавшей отметкой отклоняет src/check_phones.py"
   }
  ]
 }
