@@ -53,6 +53,13 @@ def test_evening_price_names_the_border_not_the_evening():
     assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and border[p["lang"]] not in p["new"]] == []
 
 
+def test_no_price_comparison_with_europe_and_tax_named():
+    text = " ".join(cp.apply(s, TWO) for s in TOPICS)
+    assert not re.search(r"European standards|European club|Avrupa standart|Avrupa'daki kulüp|Avrupa'ya|европейским меркам|Западной Европы"
+                         r"|європейськими|Західної Європи|europäischen Maßst|westeuropäisch|standardy europ|Europy Zachodniej", text)
+    assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and not re.search("VAT|KDV|MwSt", p["new"])] == []
+
+
 def test_every_phrase_is_still_in_topics():
     assert [p["old"] for p in cp.PHRASES if not any(p["old"] in s for s in TOPICS)] == []
 
