@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import build  # noqa: E402
 
 RAW = json.loads((ROOT / "src" / "topics.json").read_text(encoding="utf-8"))["topics"]
-PRICES = "padel-court-prices-antalya"  # год только вместе с новой ценой (49e0f9)
+PRICES = "padel-court-prices-antalya"  # год цены: {price_year}, сменится вместе с новой ценой (49e0f9, Delivery 26.12)
 
 
 def _heads(t):
@@ -20,7 +20,7 @@ def _heads(t):
 
 
 def test_year_not_written_by_hand():
-    bad = [(t["slug"], L, k) for t in RAW if t["slug"] != PRICES
+    bad = [(t["slug"], L, k) for t in RAW
            for L, h in _heads(t) for k, v in h.items() if re.search(r"\b20(2[6-9])\b", v)]
     assert not bad, f"год в title/h1/desc пишется как {{year}}: {bad}"
 
@@ -69,3 +69,29 @@ def test_two_prices_switch_is_real():
 def test_no_brackets_on_pages():
     left = [str(p) for p in (ROOT / "docs").rglob("index.html") if "[[" in p.read_text(encoding="utf-8")]
     assert not left
+
+
+def test_price_page_year_follows_price(monkeypatch):
+    t = "Prices ({price_year}) — {year}"
+    monkeypatch.setattr(build, "_NEW_PRICE", False)
+    assert build.with_year(t) == f"Prices ({int(build.GUIDE_YEAR) - 1}) — {build.GUIDE_YEAR}"
+    monkeypatch.setattr(build, "_NEW_PRICE", True)
+    assert build.with_year(t) == f"Prices ({build.GUIDE_YEAR}) — {build.GUIDE_YEAR}"
+
+
+def test_price_page_uses_price_year():
+    t = next(t for t in RAW if t["slug"] == PRICES)
+    heads = dict(_heads(t))
+    assert len(heads) >= 6
+    assert all("{price_year}" in h["title"] and "{price_year}" in h["h1"] for h in heads.values())
+
+
+def test_years_on_parsed_strings_keep_lists():
+    assert build._years({"faqs": [["[[a]]", "b"], ["c", "{year}"]]}) == \
+        {"faqs": [["a" if build._NEW_PRICE else "", "b"], ["c", build.GUIDE_YEAR]]}
+
+
+def test_no_turkish_suffix_after_year():
+    # 2026'da, но 2027'de: суффикс зависит от числа, после подставляемого года его не пишем
+    src = (ROOT / "src" / "topics.json").read_text(encoding="utf-8")
+    assert not re.search(r"\{(price_)?year\}'", src)
