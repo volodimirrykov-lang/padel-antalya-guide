@@ -66,6 +66,35 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 и проверенный номер соседнего клуба Lara Padel Club (отметка phone_verified в clubs_data: Google Places 25.12, оставлен решением Hub 25.12 20:13; условия Security 20:19). Любой другой номер, номер без отметки или с несовпавшей отметкой отклоняет src/check_phones.py"
+  },
+  {
+   "paths": [
+    "docs/es/best-padel-antalya/index.html",
+    "docs/es/padel-antalya-tourists/index.html",
+    "docs/es/padel-court-prices-antalya/index.html",
+    "docs/es/padel-lessons-antalya/index.html",
+    "docs/es/padel-antalya-open-play/index.html",
+    "docs/es/padel-tournaments-antalya/index.html",
+    "docs/es/padel-in-turkey/index.html",
+    "docs/es/padel-rules-how-to-play/index.html",
+    "docs/es/padel-vs-tennis/index.html",
+    "docs/es/padel-court-booking-antalya/index.html",
+    "docs/es/indoor-padel-antalya/index.html",
+    "docs/es/kids-padel-antalya/index.html",
+    "docs/es/what-is-padel/index.html",
+    "docs/es/padel-racket-ball-guide/index.html",
+    "docs/es/padel-lara-antalya/index.html",
+    "docs/es/padel-belek/index.html",
+    "docs/es/padel-kemer/index.html",
+    "docs/es/padel-side/index.html",
+    "docs/es/padel-sarisu-antalya/index.html",
+    "docs/es/konyaalti-padel-kortlari/index.html",
+    "docs/es/english-speaking-padel-coach-antalya/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya (кнопка WhatsApp и JSON-LD, clubs_data ← registry) на испанских страницах тем — тот же номер, что на en/tr/ru/uk/de/pl (сверено CMO 16.12), не персональные данные. Любой другой номер отклоняет src/check_phones.py. Growth 25.12, перевод тем на es"
   }
  ]
 }
