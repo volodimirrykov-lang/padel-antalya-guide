@@ -2210,7 +2210,7 @@
   },
   {
    "slug": "padel-belek",
-   "title": "Padel in Belek — Hotel Courts, Nearest Padel Clubs, Prices",
+   "title": "Padel in Belek ({year}) — Hotel Courts, Nearest Padel Clubs, Prices",
    "desc": "Playing padel while staying in Belek: resort hotel courts, the nearest community padel clubs in Antalya, court prices and open games without a partner.",
    "h1": "Padel in Belek — hotel courts and the nearest clubs",
    "intro": "Belek is a resort area about 45 km east of central Antalya. Some resort hotels have their own padel courts for guests; for a community club with open games and coaching, the nearest options are in Antalya.",
@@ -2233,7 +2233,7 @@
     ]
    ],
    "tr": {
-    "title": "Belek'te Padel — Otel Kortları, En Yakın Padel Kulüpleri, Fiyatlar",
+    "title": "Belek'te Padel ({year}) — Otel Kortları, En Yakın Padel Kulüpleri, Fiyatlar",
     "desc": "Belek'te kalırken padel: otel kortları, Antalya'daki en yakın padel kulüpleri, kort fiyatları ve partnersiz oyun.",
     "h1": "Belek'te padel — otel kortları ve en yakın kulüpler",
     "intro": "Belek, Antalya merkezinin yaklaşık 45 km doğusunda bir tatil bölgesi. Bazı tatil otellerinin misafirlerine açık kendi padel kortları var; open game'ler ve dersler sunan topluluk kulüpleri içinse en yakın seçenekler Antalya'da.",
@@ -2257,7 +2257,7 @@
     ]
    },
    "ru": {
-    "title": "Падел в Белеке — корты отелей, ближайшие падел-клубы, цены",
+    "title": "Падел в Белеке ({year}) — корты отелей, ближайшие падел-клубы, цены",
     "desc": "Падел во время отдыха в Белеке: корты при отелях, ближайшие клубы в Анталье, цены на корт и игры без партнёра.",
     "h1": "Падел в Белеке — корты отелей и ближайшие клубы",
     "intro": "Белек — курортная зона примерно в 45 км к востоку от центра Антальи. У некоторых отелей есть свои падел-корты для гостей; за клубом с open games и тренером — ближайшие варианты в Анталье.",
@@ -2281,7 +2281,7 @@
     ]
    },
    "uk": {
-    "title": "Падел у Белеку — корти готелів, найближчі падел-клуби, ціни",
+    "title": "Падел у Белеку ({year}) — корти готелів, найближчі падел-клуби, ціни",
     "desc": "Падел під час відпочинку в Белеку: корти при готелях, найближчі клуби в Анталії, ціни на корт та ігри без партнера.",
     "h1": "Падел у Белеку — корти готелів і найближчі клуби",
     "intro": "Белек — курортна зона приблизно за 45 км на схід від центру Анталії. Деякі готелі мають власні падел-корти для гостей; за клубом з open games і тренером — найближчі варіанти в Анталії.",
@@ -2307,7 +2307,7 @@
   },
   {
    "slug": "padel-kemer",
-   "title": "Padel in Kemer — Where to Play, Nearest Padel Courts, Prices",
+   "title": "Padel in Kemer ({year}) — Where to Play, Nearest Padel Courts, Prices",
    "desc": "Playing padel while staying in Kemer: hotel courts, the nearest community padel club along the coast in Antalya, prices and open games.",
    "h1": "Padel in Kemer — where to play and the nearest courts",
    "intro": "Kemer is a coastal resort town southwest of Antalya. Some hotels have their own courts for guests; the nearest community padel club with open games and coaching is in Konyaaltı, about 40–48 km along the coastal D400 road.",
@@ -2330,7 +2330,7 @@
     ]
    ],
    "tr": {
-    "title": "Kemer'de Padel — Nerede Oynanır, En Yakın Padel Kortları, Fiyatlar",
+    "title": "Kemer'de Padel ({year}) — Nerede Oynanır, En Yakın Padel Kortları, Fiyatlar",
     "desc": "Kemer'de kalırken padel: otel kortları, sahil yolundaki en yakın padel kulübü (Antalya Konyaaltı), fiyatlar ve open game'ler.",
     "h1": "Kemer'de padel — nerede oynanır, en yakın kortlar",
     "intro": "Kemer, Antalya'nın güneybatısında bir sahil tatil beldesi. Bazı otellerin misafirlerine açık kendi kortları var; open game'ler ve dersler sunan en yakın topluluk kulübü ise D400 sahil yolu üzerinden yaklaşık 40–48 km mesafede, Konyaaltı'nda.",
@@ -2354,7 +2354,7 @@
     ]
    },
    "ru": {
-    "title": "Падел в Кемере — где играть, ближайшие падел-корты, цены",
+    "title": "Падел в Кемере ({year}) — где играть, ближайшие падел-корты, цены",
     "desc": "Падел во время отдыха в Кемере: корты при отелях, ближайший клуб по трассе вдоль моря (Коньяалты, Анталья), цены и open games.",
     "h1": "Падел в Кемере — где играть, ближайшие корты",
     "intro": "Кемер — курортный городок к юго-западу от Антальи. У некоторых отелей есть свои корты для гостей; ближайший падел-клуб с open games и тренером — в Коньяалты, примерно 40–48 км по прибрежной трассе D400.",
@@ -2378,7 +2378,7 @@
     ]
    },
    "uk": {
-    "title": "Падел у Кемері — де грати, найближчі падел-корти, ціни",
+    "title": "Падел у Кемері ({year}) — де грати, найближчі падел-корти, ціни",
     "desc": "Падел під час відпочинку в Кемері: корти при готелях, найближчий клуб трасою вздовж моря (Коньяалти, Анталія), ціни та open games.",
     "h1": "Падел у Кемері — де грати, найближчі корти",
     "intro": "Кемер — курортне містечко на південний захід від Анталії. Деякі готелі мають власні корти для гостей; найближчий падел-клуб з open games і тренером — у Коньяалти, приблизно 40–48 км прибережною трасою D400.",
@@ -2404,7 +2404,7 @@
   },
   {
    "slug": "padel-side",
-   "title": "Padel in Side — Where to Play Padel Near Side, Turkey",
+   "title": "Padel in Side ({year}) — Where to Play Padel Near Side, Turkey",
    "desc": "Playing padel while staying in Side or Manavgat: hotel courts, the nearest padel clubs in Antalya, whether the trip is worth it, prices and open games.",
    "h1": "Padel in Side — where to play and whether the trip to Antalya is worth it",
    "intro": "Side sits about 75 km east of central Antalya. Some resort hotels have their own courts for guests; the community padel clubs with open games and coaching are in Antalya, so a padel session combines well with a day trip to the city.",
@@ -2427,7 +2427,7 @@
     ]
    ],
    "tr": {
-    "title": "Side'de Padel — Side Yakınında Padel Nerede Oynanır",
+    "title": "Side'de Padel ({year}) — Side Yakınında Padel Nerede Oynanır",
     "desc": "Side veya Manavgat'ta kalırken padel: otel kortları, Antalya'daki en yakın padel kulüpleri, yolculuğa değer mi, fiyatlar ve open game'ler.",
     "h1": "Side'de padel — nerede oynanır, Antalya'ya gitmeye değer mi",
     "intro": "Side, Antalya merkezinin yaklaşık 75 km doğusunda. Bazı tatil otellerinin misafirlerine açık kendi kortları var; open game'ler ve dersler sunan topluluk kulüpleri ise Antalya'da — padel, şehre yapılacak bir günübirlik geziyle iyi birleşiyor.",
@@ -2451,7 +2451,7 @@
     ]
    },
    "ru": {
-    "title": "Падел в Сиде — где играть в падел рядом с Сиде",
+    "title": "Падел в Сиде ({year}) — где играть в падел рядом с Сиде",
     "desc": "Падел во время отдыха в Сиде или Манавгате: корты при отелях, ближайшие клубы в Анталье, стоит ли ехать, цены и open games.",
     "h1": "Падел в Сиде — где играть и стоит ли ехать в Анталью",
     "intro": "Сиде — примерно в 75 км к востоку от центра Антальи. У некоторых отелей есть свои корты для гостей; клубы с open games и тренером — в Анталье, так что падел хорошо совмещается с поездкой в город на день.",
@@ -2475,7 +2475,7 @@
     ]
    },
    "uk": {
-    "title": "Падел у Сіде — де грати в падел поруч із Сіде",
+    "title": "Падел у Сіде ({year}) — де грати в падел поруч із Сіде",
     "desc": "Падел під час відпочинку в Сіде чи Манавгаті: корти при готелях, найближчі клуби в Анталії, чи варта поїздка, ціни та open games.",
     "h1": "Падел у Сіде — де грати і чи варто їхати в Анталію",
     "intro": "Сіде — приблизно за 75 км на схід від центру Анталії. Деякі готелі мають власні корти для гостей; клуби з open games і тренером — в Анталії, тож падел добре поєднується з одноденною поїздкою до міста.",
