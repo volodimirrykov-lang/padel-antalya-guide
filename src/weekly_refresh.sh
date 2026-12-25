@@ -17,6 +17,10 @@ python3 build.py
 cd ..
 if ! git diff --quiet docs/ src/; then
     git add -A
+    # --no-verify обходит хук SSoT из ~/bin (пока он считает цену реестра хардкодом); проверки гида
+    # гоняем явно — номера и суммы, при ошибке set -e останавливает выкладку (Codex 25.12, #12)
+    python3 src/check_phones.py --staged
+    python3 src/check_prices.py --staged
     git commit --no-verify -q -m "weekly refresh: registry-sync + rebuild (lastmod $TODAY)"
     git push -q
     # IndexNow: уведомить Bing обо ВСЕХ URL сайта (было 4 захардкоженных — остальные

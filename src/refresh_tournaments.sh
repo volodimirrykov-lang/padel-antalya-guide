@@ -10,6 +10,10 @@ cd ..
 if ! git diff --quiet docs/; then
     git add docs/tournaments-antalya-this-week docs/tr/tournaments-antalya-this-week \
             docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week
+    # --no-verify обходит хук SSoT из ~/bin (пока он считает цену реестра хардкодом); проверки гида
+    # гоняем явно — номера и суммы, при ошибке set -e останавливает выкладку (Codex 25.12, #12)
+    python3 src/check_phones.py --staged
+    python3 src/check_prices.py --staged
     git commit --no-verify -q -m "tournaments page auto-refresh $(date +%Y-%m-%dT%H:%M)"
     git push -q origin main
     # В docs два файла ключа плюс llms.txt и robots.txt: берём один ключ, имя файла = ключ.
