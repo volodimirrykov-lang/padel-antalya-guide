@@ -132,6 +132,18 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 Padel Antalya из clubs_data.json (primary, ← registry) в ссылке WhatsApp темы «уроки», не персональные данные; как af6fe87 для других тем. Любой другой номер отклоняет src/check_phones.py"
+  },
+  {
+   "paths": [
+    "docs/what-is-padel/index.html",
+    "docs/tr/what-is-padel/index.html",
+    "docs/ru/what-is-padel/index.html",
+    "docs/uk/what-is-padel/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya из clubs_data.json (primary, ← registry) в ответе про open-игры темы «что такое падел», не персональные данные; как записи выше. Любой другой номер отклоняет src/check_phones.py. Growth 26.12, PR про прокат ракеток"
   }
  ]
 }
