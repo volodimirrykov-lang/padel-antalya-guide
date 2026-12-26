@@ -1,9 +1,12 @@
 """Сборка главной «Открытка»: 7 языков по макету 56 (tourist/), /tr/ по макету 57 (tr/).
 
     python3 src/otkrytka/build_home.py <папка> [--noindex]
+    python3 src/otkrytka/build_home.py docs --release      # выпуск: build.py и refresh_tournaments.sh
 
 Пишет <папка>/index.html (en), <папка>/<язык>/index.html и картинки в <папка>/otk/.
-В docs/ НЕ пишет: пока это каркас для проверки, не выпуск (Hub 26.12 08:11).
+В docs/ пишет только с --release (Hub 26.12 08:11; predvypusk п.154, 155). Снимок racket.id
+старше tournaments_page.MAX_SNAPSHOT_AGE_H — главные в docs/ не перезаписываются: лучше прошлая
+сборка, чем пустой список игр.
 Игры и цены берутся из источника (live.py), руками в страницу не вписываются.
 """
 import os
@@ -110,10 +113,18 @@ def _speed(out, pages):
         p.write_text(h.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + pre, 1), encoding="utf-8")
 
 
-def build(out, noindex=False):
+def build(out, noindex=False, release=False):
     out = Path(out).resolve()
-    if (live.DOCS.resolve() == out) or live.DOCS.resolve() in out.parents:
-        raise SystemExit("каркас не пишется в docs/: это выпуск, его делает дверь")
+    in_docs = (live.DOCS.resolve() == out) or live.DOCS.resolve() in out.parents
+    if in_docs and (not release or noindex):
+        raise SystemExit("в docs/ пишет только выпуск: --release, без --noindex")
+    if release:
+        if os.environ.get("OTK_SNAP"):
+            live.tp.SNAP = Path(os.environ["OTK_SNAP"])
+        _, _, age_h = live.tp.load_events()
+        if age_h > live.tp.MAX_SNAPSHOT_AGE_H:
+            print(f"[otkrytka] снимок racket.id старше {live.tp.MAX_SNAPSHOT_AGE_H} ч ({age_h:.1f} ч) — главные не перезаписываю")
+            return False
     out.mkdir(parents=True, exist_ok=True)
     _assets(out, "t", "tourist")
     _assets(out, "tr", "tr")
@@ -159,8 +170,10 @@ def build(out, noindex=False):
         raise SystemExit(f"нет файлов: {missing[:10]}")
     for p in pages:
         print(f"{p.relative_to(out)}  {p.stat().st_size // 1024} КБ")
+    return True
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--noindex"]
-    build(args[0] if args else HERE.parent.parent / "preview", noindex="--noindex" in sys.argv)
+    args = [a for a in sys.argv[1:] if a not in ("--noindex", "--release")]
+    build(args[0] if args else HERE.parent.parent / "preview", noindex="--noindex" in sys.argv,
+          release="--release" in sys.argv)

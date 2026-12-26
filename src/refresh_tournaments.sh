@@ -6,10 +6,14 @@
 set -e
 cd "$(dirname "$0")"
 python3 tournaments_page.py
+# 8 главных «Открытки»: игры недели вписаны в HTML, без пересборки к 31.12 останутся одни прошедшие
+# (predvypusk п.154). Снимок старше 6 ч — build_home сам ничего не пишет.
+PYTHONDONTWRITEBYTECODE=1 python3 otkrytka/build_home.py ../docs --release
 cd ..
-if ! git diff --quiet docs/; then
+if ! git diff --quiet docs/ || [ -n "$(git ls-files --others --exclude-standard docs/otk)" ]; then
     git add docs/tournaments-antalya-this-week docs/tr/tournaments-antalya-this-week \
-            docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week
+            docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week \
+            docs/index.html docs/{tr,ru,de,es,fr,uk,pl}/index.html docs/otk
     # --no-verify обходит хук SSoT из ~/bin (пока он считает цену реестра хардкодом); проверки гида
     # гоняем явно — номера и суммы, при ошибке set -e останавливает выкладку (Codex 25.12, #12)
     python3 src/check_phones.py --staged
