@@ -26,3 +26,16 @@ def test_coach_page_lesson_includes_rackets():
         h = (DOCS / p / "index.html").read_text(encoding="utf-8")
         assert not re.search(r"напрокат|rented", h), p
         assert re.search(r"included in the price|входят в цену", h), p
+
+
+def test_tournament_signup_is_racket_id():
+    """Турниры (в т.ч. Mexicano) записываются в racket.id, не через Matchpoint (Events 26.12 09:15)."""
+    bad = re.compile(r"(?:Mexicano|tournament|turnuva|турнир|турнір|Turnier|turniej)[^\"]{0,400}Matchpoint", re.I)
+    t = (SRC / "topics.json").read_text(encoding="utf-8")
+    assert not [m[0][:80] for m in bad.finditer(t)]
+
+
+def test_tr_tennis_first_try_not_below_court_share():
+    """«падел и теннис» tr: ракетки платные, первая проба — «чуть больше» доли корта (Hub 26.12 09:13)."""
+    t = (SRC / "topics.json").read_text(encoding="utf-8")
+    assert "payınızdan fazlasına mal olmaz" not in t
