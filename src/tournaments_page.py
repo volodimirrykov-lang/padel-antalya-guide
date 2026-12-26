@@ -27,12 +27,9 @@ import datetime as dt
 import json
 import re
 import sys
-import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build import CSS, esc  # тот же стиль, что у всего сайта
-from disclosure import disclosure_html  # sezon-3m-06 Э5
 
 BASE = "https://padelantalya.org"
 DOCS = Path(__file__).parent.parent / "docs"
@@ -40,7 +37,6 @@ SNAP = Path.home() / "projects" / "v7padel-site" / "data" / "tournaments" / "sna
 CLUBS = json.load(open(Path(__file__).parent / "clubs_data.json"))
 CLUBS = CLUBS.get("clubs") or CLUBS
 V7 = next(c for c in (CLUBS if isinstance(CLUBS, list) else CLUBS.values()) if c.get("primary"))
-WA_PHONE = V7.get("phone", "").replace(" ", "").replace("+", "")
 ANTALYA = dt.timezone(dt.timedelta(hours=3))
 MAX_SNAPSHOT_AGE_H = 6
 SLUG = "tournaments-antalya-this-week"
@@ -135,72 +131,11 @@ def event_schema(events):
     return {"@context": "https://schema.org", "@graph": nodes}
 
 
-BTN = ("display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;"
-       "font-weight:700;font-size:14px")
-
-
-def _buttons(t, e, wa):
-    """«Записаться» (или «Лист ожидания», если мест нет) — на страницу события racket.id; WhatsApp вторым."""
-    out = '<span style="display:flex;gap:8px;flex-wrap:wrap">'
-    if e["link"]:
-        label = t["waitlist"] if e["full"] else t["signup"]
-        out += (f'<a href="{esc(e["link"])}" rel="nofollow" style="{BTN};background:#0aBaB5;color:#fff">'
-                f'{esc(label)}</a>')
-    out += (f'<a href="{wa}" rel="nofollow" style="{BTN};border:1px solid #0aBaB5;color:#0a7a77">'
-            f'{esc(t["wa_short"])}</a></span>')
-    return out
-
-
 def render(lang, events, gen):
-    t = L10N[lang]
-    now = dt.datetime.now(ANTALYA)
-    url = f"{BASE}/{t['path']}{SLUG}/"
-    hreflang = "".join(
-        f'<link rel="alternate" hreflang="{L}" href="{BASE}/{v["path"]}{SLUG}/">'
-        for L, v in L10N.items()) + f'<link rel="alternate" hreflang="x-default" href="{BASE}/{SLUG}/">'
-    wa = f"https://wa.me/{WA_PHONE}?text={urllib.parse.quote(t['wa_text'] + ' [HUB-TURNUVA]')}"
-    rows = ""
-    day = None
-    for e in events:
-        dlabel = f"{t['days'][e['start'].weekday()]} {e['start'].strftime('%d.%m')}"
-        if dlabel != day:
-            rows += f'<h2 style="margin:26px 0 6px">{esc(dlabel)}</h2>'
-            day = dlabel
-        status = status_text(e, t)
-        badge = ("background:#fde8e8;color:#8a1f1f" if e["full"]
-                 else "background:#e7f6ef;color:#116149")
-        rows += (f'<div class="card" style="display:flex;justify-content:space-between;'
-                 f'gap:12px;align-items:center;flex-wrap:wrap">'
-                 f'<div><strong>{esc(e["title"])}</strong><br>'
-                 f'<span style="color:#555">{e["start"].strftime("%H:%M")}'
-                 + (f'–{esc(e["end"])}' if e["end"] else "") + "</span></div>"
-                 f'<span style="{badge};padding:5px 12px;border-radius:14px;'
-                 f'font-size:13px;font-weight:700">{esc(status)}</span>'
-                 + _buttons(t, e, wa) + '</div>')
-    if not events:
-        rows = f'<p>{esc(t["none"])}</p>'
-    schema = json.dumps(event_schema(events), ensure_ascii=False)
-    lang_switch = " · ".join(f'<a href="{BASE}/{v["path"]}{SLUG}/">{L.upper()}</a>'
-                             for L, v in L10N.items() if L != lang)
-    return url, f"""<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(t['title'])}</title>
-<meta name="description" content="{esc(t['desc'])}">
-<link rel="canonical" href="{url}">{hreflang}
-<script type="application/ld+json">{schema}</script>
-<style>{CSS}</style></head><body>
-<main style="max-width:760px;margin:0 auto;padding:24px 18px">
-{disclosure_html(lang)}
-<p style="font-size:13px"><a href="{BASE}/{t['path'] or ''}">← padelantalya.org</a> · {lang_switch}</p>
-<h1>{esc(t['h1'])}</h1>
-<p style="color:#555;font-size:14px">{t['asof']}: {now.strftime('%d.%m.%Y %H:%M')} (UTC+3)</p>
-<p>{esc(t['intro'])}</p>
-{rows}
-<h2 style="margin-top:30px">{esc(t['how'])}</h2>
-<p>{esc(t['how_text'])}</p>
-<p style="margin:4px 0 14px"><a href="{wa}" rel="nofollow" style="display:inline-block;background:#0aBaB5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">{esc(t['cta'])}</a></p>
-</main></body></html>"""
+    """(адрес, html). Вид — «Открытка» (src/otkrytka/inner/turniry.py), тексты и события — отсюда."""
+    sys.path[:0] = [p for p in [str(Path(__file__).parent / "otkrytka" / "inner")] if p not in sys.path]
+    import turniry  # здесь, а не сверху: turniry сам берёт тексты отсюда
+    return turniry.render(lang, events, gen)
 
 
 def status_text(e, t):

@@ -47,14 +47,13 @@ def _assets(dst, kind, folder):
 def _speed(out, pages):
     """Hub 26.12 10:27 (скорость без смены вида).
     1) Jost — preload в начале head (замер 26.12: без него LCP en 2,4 с, с ним 2,2 с).
-    2) Caveat (рукописный) урезан до знаков, которые есть на страницах: 140 КБ → десятки.
+    2) Caveat (рукописный) урезан до знаков, которые есть на всех собранных страницах: 140 КБ → десятки.
        Новые слова в текстах сами попадут в набор при сборке."""
     import re as _re
     from fontTools import subset as _ss
     chars = set()
-    for p in pages:
-        h = p.read_text(encoding="utf-8")
-        chars |= set(_re.sub(r"<[^>]+>", " ", h))
+    for p in sorted(out.rglob("index.html")):  # и внутренние страницы: шрифты у них общие с главной
+        chars |= set(_re.sub(r"<[^>]+>", " ", p.read_text(encoding="utf-8")))
     chars |= set("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ .,:;!?'\"«»—–-()₺%")
     uni = sorted(ord(c) for c in chars if ord(c) > 31)
     for d in ("t", "tr"):

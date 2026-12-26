@@ -26,10 +26,14 @@ def test_lastmod_follows_content(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "lm.json").read_text())[u][1] == "2026-12-28"
 
 
-def test_sitemap_dates_not_all_today():
+def test_sitemap_dates_match_store():
+    """Дата каждой страницы в sitemap — из хранилища отпечатков, а не день сборки (одинаковые даты допустимы,
+    если страницы правда менялись в один день — например, выпуск нового вида всех внутренних)."""
+    import re
     sm = (ROOT / "docs" / "sitemap.xml").read_text()
-    assert sm.count("<lastmod>") > 50
-    assert len(set(__import__("re").findall(r"<lastmod>([^<]+)", sm))) > 1
+    store = json.loads((ROOT / "src" / "sitemap_lastmod.json").read_text())
+    pairs = re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", sm)
+    assert len(pairs) > 50 and all(store[u][1] == d for u, d in pairs)
 
 
 def test_fingerprint_ignores_fonts_and_german_stamp():
