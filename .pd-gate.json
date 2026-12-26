@@ -162,6 +162,15 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 Padel Antalya (clubs_data.json primary, ← registry) в разметке SportsActivityLocation тем «бронь корта» и «крытые корты», не ПД. Строки изменились из-за точки клуба по карточке Google (Hub 26.12 10:35). Любой другой номер отклоняет src/check_phones.py. Growth 26.12, PR #38"
+  },
+  {
+   "paths": [
+    "docs/llms.txt"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya и проверенный номер соседнего клуба (phone_verified в clubs_data) в карте фактов для ИИ — те же, что на главных страницах гида; не ПД. Другие номера отклоняет src/check_phones.py (llms.txt добавлен в NEIGHBOR_PATHS). Growth 26.12, PR #38 по Codex 125778"
   }
  ]
 }
