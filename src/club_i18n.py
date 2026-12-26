@@ -24,11 +24,12 @@ TEXT = {
         "uk": "2 відкриті падел-корти + 1 для піклболу", "de": "2 Padelplätze im Freien + 1 Pickleballplatz",
         "pl": "2 odkryte korty do padla + 1 do pickleballa", "es": "2 pistas de pádel al aire libre + 1 de pickleball",
         "fr": "2 terrains de padel en plein air + 1 de pickleball"},
-    "covered and outdoor courts across 3 locations": {
-        "tr": "3 tesiste üstü kapalı ve açık kortlar", "ru": "крытые и открытые корты на 3 площадках",
-        "uk": "криті та відкриті корти на 3 майданчиках", "de": "überdachte Plätze und Außenplätze an 3 Standorten",
-        "pl": "korty zadaszone i odkryte w 3 lokalizacjach", "es": "pistas cubiertas y al aire libre en 3 sedes",
-        "fr": "terrains couverts et en plein air sur 3 sites"},
+    # Padel Park: Arena (Döşemealtı) в Google «закрыто навсегда» (Research 26.12) — две площадки; крытые корты Lara не пишем (обещание на январь)
+    "courts at 2 locations": {
+        "tr": "2 tesiste kortlar", "ru": "корты на 2 площадках",
+        "uk": "корти на 2 майданчиках", "de": "Plätze an 2 Standorten",
+        "pl": "korty w 2 lokalizacjach", "es": "pistas en 2 sedes",
+        "fr": "terrains sur 2 sites"},
     "Roofed + Outdoor": {
         "tr": "Üstü kapalı + açık", "ru": "Под крышей + открытый", "uk": "Під дахом + відкритий",
         "de": "Überdacht + im Freien", "pl": "Zadaszone + odkryty", "es": "Cubiertas + al aire libre",

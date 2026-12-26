@@ -52,7 +52,9 @@ NEIGHBOR_PATHS = ["src/clubs_data.json", "docs/index.html"] + [
     "docs/tr/padel-lara-antalya/index.html", "docs/uk/padel-lara-antalya/index.html",
     "docs/best-padel-antalya/index.html", "docs/de/best-padel-antalya/index.html",
     "docs/pl/best-padel-antalya/index.html", "docs/ru/best-padel-antalya/index.html",
-    "docs/tr/best-padel-antalya/index.html", "docs/uk/best-padel-antalya/index.html"]
+    "docs/tr/best-padel-antalya/index.html", "docs/uk/best-padel-antalya/index.html",
+    # Growth 26.12 (PR #38): карта фактов для ИИ перечисляет те же клубы, что главная
+    "docs/llms.txt"]
 VERIFIED_KEYS = ("date", "source", "by", "number")
 OWN_NAME = "V7 Padel Antalya"
 

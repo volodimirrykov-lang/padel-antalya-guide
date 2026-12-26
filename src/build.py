@@ -338,7 +338,8 @@ def club_card(club, t, lang="en"):
         rows.append((L["links"], " · ".join(links)))
     tr = "".join(f"<tr><th>{esc(k)}</th><td>{v}</td></tr>" for k, v in rows)
     cls = "card top" if club.get("primary") else "card"
-    tag = f'<span class="tag">{esc(club["area"])}</span> <span class="tag">{esc(club_field(club, "type", lang))}</span>'
+    typ = club_field(club, "type", lang)   # пустой тип (Padel Park, 26.12) — без пустой метки
+    tag = f'<span class="tag">{esc(club["area"])}</span>' + (f' <span class="tag">{esc(typ)}</span>' if typ else "")
     if club.get("primary"):   # свой клуб помечен «наш клуб» — так обещает строка раскрытия (sezon-3m-06 Э5)
         tag = our_club_tag(lang) + " " + tag
     # pd-gate: allow — у V7 в карточке публичный WhatsApp клуба (номер компании, не ПД); метка в той же строке HTML
@@ -705,7 +706,9 @@ def main():
                 + (f" Instagram @{c['instagram']}." if c.get('instagram') else "")
                 + " Staff languages: TR / EN / RU / UA.")
         else:
-            parts = [f"courts {c['courts']}"] if c.get("courts") else []
+            # Codex 26.12 (шина 125778): «courts courts at 2 locations» — не повторять слово
+            cs = str(c.get("courts") or "")
+            parts = [cs if cs.startswith("courts") else f"courts {cs}"] if cs else []
             for key, label in (("hours", "hours"), ("booking", "booking"), ("phone", "phone"), ("website", "website")):
                 if c.get(key):
                     parts.append(f"{label} {c[key]}")
