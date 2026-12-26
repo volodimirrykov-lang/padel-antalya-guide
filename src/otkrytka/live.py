@@ -24,6 +24,20 @@ FACTS_CHECKED = "26.12.2026"
 from build import WA_PHONE  # noqa: E402  телефон клуба — один источник с гидом
 WA = f"https://wa.me/{WA_PHONE}"
 LG = ["en", "tr", "ru", "de", "es", "fr", "uk", "pl"]
+
+# Особые дни клуба V7 (Демид 26.12 17:46; «да» Hub 17:57): строка рядом с часами, видна с SHOW_FROM
+# по сам день включительно, потом исчезает при очередной пересборке (крон 7:05/12:05/17:05).
+# Только про V7; 31.12 — не писать, пока нет решения.
+CLOSED = {"2027-01-01": {"show_from": "2026-12-28", "text": {
+    "en": "Closed on 1 January.", "tr": "1 Ocak'ta kapalıyız.", "ru": "1 января клуб закрыт.",
+    "de": "Am 1. Januar geschlossen.", "es": "Cerrado el 1 de enero.", "fr": "Fermé le 1er janvier.",
+    "uk": "1 січня клуб зачинено.", "pl": "1 stycznia nieczynne."}}}
+
+
+def closed_note(lang, today=None):
+    """Текст «закрыто» на сегодня или ''. today — date или 'YYYY-MM-DD' (для тестов)."""
+    d = str(today or os.environ.get("OTK_TODAY") or dt.date.today())  # OTK_TODAY — только для просмотра
+    return " ".join(v["text"][lang] for day, v in sorted(CLOSED.items()) if v["show_from"] <= d <= day)
 # префикс языка на padelantalya.org: английский в корне
 PREFIX = {l: ("" if l == "en" else l + "/") for l in LG}
 

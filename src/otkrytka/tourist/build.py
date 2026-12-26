@@ -17,6 +17,8 @@ for i,d in enumerate(days): T[f'd{i}']={l:live.day_names([d],l)[d] for l in live
 T['upd']={l:live.updated(GEN,l) for l in live.LG}
 TODAY=dt.date.today().strftime('%d.%m.%Y')
 for l in live.LG: T['foot'][l]=re.sub(r'\d\d\.\d\d\.20\d\d',live.FACTS_CHECKED,T['foot'][l])
+for l in live.LG:
+    if live.closed_note(l): T['hrs'][l]+='. '+live.closed_note(l)  # textContent при смене языка — без тегов
 PR=live.prices();LES=live.lesson_price()
 ocenka.apply(T,LES)
 def st(g,full=True):

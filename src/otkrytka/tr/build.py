@@ -46,6 +46,7 @@ G,GEN=live.games();days=sorted({g['date'] for g in G});col=[C['apr'],'#8FCDBF','
 DAY.clear();DAY.update(live.day_names(days,'tr',full=True))
 T['upd']=live.updated(GEN,'tr')
 T['foot']=re.sub(r'\d\d\.\d\d\.20\d\d',live.FACTS_CHECKED,T['foot'])
+if live.closed_note('tr'): T['hrs']+='. '+live.closed_note('tr')
 PR=live.prices();LES=live.lesson_price()
 if LES: T['lq']=ocenka.N['lqx']['tr'].replace('{x}',str(LES))
 T['crt']=T['crt'].replace('2000',str(PR[0][2]))

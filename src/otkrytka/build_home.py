@@ -142,7 +142,7 @@ def build(out, noindex=False, release=False):
             cwd = HERE / "tourist"
         dst.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(cmd, cwd=cwd, check=True, env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin", "OTK_FACES": os.environ.get("OTK_FACES", ""),
-                                                               "OTK_SNAP": os.environ.get("OTK_SNAP", "")})
+                                                               "OTK_SNAP": os.environ.get("OTK_SNAP", ""), "OTK_TODAY": os.environ.get("OTK_TODAY", "")})
         pages.append(dst)
     if not noindex:  # выпуск: как на действующей главной (predvypusk п.129)
         for p in pages:
