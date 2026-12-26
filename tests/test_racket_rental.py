@@ -18,3 +18,11 @@ def test_no_racket_in_court_price_anywhere():
     bad = [(f.name if f.parent == SRC else str(f.relative_to(DOCS)), m[0])
            for f in files for m in WRONG.finditer(f.read_text(encoding="utf-8"))]
     assert not bad, bad[:10]
+
+
+def test_coach_page_lesson_includes_rackets():
+    """На тренировке ракетки и мячи входят в цену (registry pricing_TRY._training_includes; CTO 26.12 09:07)."""
+    for p in ("english-speaking-padel-coach-antalya", "ru/english-speaking-padel-coach-antalya"):
+        h = (DOCS / p / "index.html").read_text(encoding="utf-8")
+        assert not re.search(r"напрокат|rented", h), p
+        assert re.search(r"included in the price|входят в цену", h), p
