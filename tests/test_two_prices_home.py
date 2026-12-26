@@ -64,7 +64,7 @@ def test_two_prices_day_big_evening_below(two, lang):
     day, rest = live.PERIODS[lang]
     # крупно и в калькуляторе — дневная, корт — дневной
     assert "data-q>551<" in h and "data-c>2204<" in h
-    assert f'<p class="pr2">{day}. {rest}: <b><span data-e>651</span>&nbsp;₺</b></p>' in h
+    assert f'<p class="pr2" style="margin:0 0 14px">{day}. {rest}: <b><span data-e>651</span>&nbsp;₺</b></p>' in h
     js = json.loads(re.search(r"const P=(\[ ?\[.*?\]\])", h)[1])
     assert [[r[0], r[1], r[3]] for r in js] == [[551, 2204, 651], [827, 3308, 978], [1103, 4412, 1303]]
     assert "$('[data-e]'" in h  # при смене длительности вечерняя цена меняется
