@@ -92,6 +92,9 @@ L10N = {
 }
 
 
+EXTRA = Path(__file__).resolve().parent / "extra_events.json"
+
+
 def load_events():
     d = json.loads(SNAP.read_text())
     gen = dt.datetime.fromisoformat(d["generated_at"].replace("Z", "+00:00"))
@@ -114,6 +117,12 @@ def load_events():
                        "full": slots > 0 and taken >= slots,
                        # нет id или он странный — кнопки нет, остаётся WhatsApp (битая ссылка хуже)
                        "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None})
+    # турниры клуба вне racket.id (MatchPoint): ссылка своя, мест не считаем — статус «открыта запись»
+    for t in json.loads(EXTRA.read_text(encoding="utf-8"))["events"]:
+        start = dt.datetime.strptime(t["date"], "%Y-%m-%d %H:%M:%S")
+        if today <= start.date() <= today + dt.timedelta(days=7):
+            events.append({"title": t["title"], "start": start, "end": t.get("end_time", ""),
+                           "slots": 0, "free": 0, "full": False, "link": t["link"]})
     events.sort(key=lambda e: e["start"])
     return events, gen, age_h
 
