@@ -87,7 +87,7 @@ def _speed(out, pages):
             f = _inst.instantiateVariableFont(f, {"wght": 800})
             o = _ss.Options(); o.flavor = "woff2"; o.layout_features = ["kern"]; o.hinting = False
             s = _ss.Subsetter(o); s.populate(unicodes=mine); s.subset(f)
-            b = _io.BytesIO(); f.flavor = "woff2"; f.save(b)
+            b = _io.BytesIO(); f.flavor = "woff2"; f.recalcTimestamp = False; f.save(b)  # без времени сборки в head: тот же шрифт при каждой сборке
             cut.append(f"@font-face{{font-family:'JostH';font-weight:800;font-display:block;src:url(data:font/woff2;base64,{_b64.b64encode(b.getvalue()).decode()}) format('woff2');unicode-range:{','.join('U+%04X' % u for u in sorted(mine))}}}")
         h = _re.sub(r'(<text[^>]*?)font-family="Jost,sans-serif"([^>]*font-weight="800")', r'\1font-family="JostH,Jost,sans-serif"\2', h)
         h = _re.sub(r'(<text[^>]*font-weight="800"[^>]*?)font-family="Jost,sans-serif"', r'\1font-family="JostH,Jost,sans-serif"', h)
