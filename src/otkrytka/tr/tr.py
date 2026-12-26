@@ -1,7 +1,7 @@
 """Тексты турецкой главной. Обращение «sen» везде. Остальные языки живут на туристической странице d/56."""
 T=dict(
 title='Antalya’da padel 2027: kulüpler, kortlar, turnuvalar',  # predvypusk п.159
-meta='Antalya’da padel 2027: Konyaaltı ve Lara’daki kulüpler, bu haftanın akşam ve hafta sonu oyunları, ilk ders ve ekip yoksa oyuna girmenin yolu.',
+meta='Antalya’da padel 2027: Konyaaltı ve Lara’daki kulüpler, bu haftanın akşam ve hafta sonu oyunları, ilk ders; ekibin yoksa oyuna nasıl katılırsın.',
 sub='şehrin padel rehberi',tour='Turnuvalar',first='İlk kez',price='Fiyat',clubs='Kulüpler',les='Dersler',gds='Rehber',
 city_='Antalya’da padel',h1='İş çıkışı kortta buluşalım',
 lead='Bilgisayarı kapat, gel. Nerede oynanır, kort kaç para, yanında kimse yoksa oyuna nasıl girersin: hepsi burada.',
@@ -30,7 +30,7 @@ rh='İster çatı altında, ister açık havada',ra='Çatı altında: 3 kort, ya
 lh='Dersler',lp='İlk vuruştan smaca, her seviyeye antrenör var. Sana uyan günü ve saati yaz.',lb='Ders ayarla',ll='Dersler nasıl geçiyor?',c_l1='at topu, hazırım!',c_l2='gözüm topta',
 gh='Rehber: aklına takılanlar',mg='Dahası:',
 g0='5 dakikada kurallar',g1='Padel mi, tenis mi?',g2='Padel nedir?',g3='Raket ve top',g4='Çocuklar için padel',g5='Üstü kapalı kortlar',g6='Lara',g7='Belek',g8='Kemer',g9='Side',g10='Konyaaltı',g11='Türkiye’de padel',
-x0='Kulüp nasıl seçilir?',x1='Kort fiyatları',x2='Dersler ve antrenörler',x3='Partnersiz oyun',x4='Haftanın turnuvaları',
+x0='Kulüp nasıl seçilir?',x1='Kort fiyatları',x2='Dersler ve antrenörler',x5='Kort nasıl ayırtılır?',x6='Antalya’ya gelenler için padel',x7='Sarısu',x3='Partnersiz oyun',x4='Haftanın turnuvaları',
 eh='Servis sende',ep='Hangi gün, kaç kişi? Yaz, sana kort ya da oyun bulalım. V7’de kortlar her gün 23:30’a kadar açık.',c_f1='maç bitti, sohbet bitmedi',c_f2='bir kahve daha?',
 foot='Bu rehberi V7 Padel Antalya ekibi hazırlıyor. Kendi kulübümüzü “bizim kulübümüz” diye işaretliyoruz. Bu, kulübün tanıtım içeriğidir. Bilgiler 25.12.2026 tarihinde kontrol edildi.',
 w0='Merhaba! Antalya’da padel oynamak istiyorum.',w1='Merhaba! Tek başımayım, açık oyuna katılmak istiyorum. Seviyem: ',w2='Merhaba! Padel dersi almak istiyorum. Bana uyan gün ve saat: ',w3='Merhaba! Kort ayırtmak istiyorum. Gün ve saat: ',w4='Merhaba! Hiç padel oynamadım, ilk dersimi ayarlamak istiyorum. Bana uyan gün ve saat: ',

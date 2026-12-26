@@ -21,7 +21,7 @@ pravki=_pravki();ocenka=_pravki('ocenka')
 LNT=dict(en='İngilizce',tr='Türkçe',ru='Rusça',de='Almanca',es='İspanyolca',fr='Fransızca',uk='Ukraynaca',pl='Lehçe')  # без кириллицы на турецкой странице
 for _k,_v in pravki.N.items():
     if not _k.startswith('a_') and _k not in ('lead','c_co','pst1','sh','fp'): T[_k]=_v['tr']  # вводный текст 57 остаётся свой (Hub: турецкий текст и блок «Hiç oynamadın mı?» не трогать)
-T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='İlk dersini planla',eve='Öğleden sonra ve akşam',free='{n} kişilik yer var',
+T.update(fee='Katılım ücreti racket.id’de',nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='İlk dersini planla',eve='Öğleden sonra ve akşam',free='{n} kişilik yer var',
  m3p='Topu yere sektir, bel hizasında ya da daha aşağıda vur. Sayılar tenisteki gibi.',sch='Ölçeksiz kroki',mg='Diğer konular:',nxt_any='Boş yeri olan ilk oyun',
  m4p='Raket ve top kulüpte kiralanır. Spor ayakkabını giy, gel.',ppp='Üç noktada üstü kapalı ve açık kortlar.',
  # 26.12: кадры заменены (Hub 08:11) — подписи под новые снимки
@@ -86,16 +86,18 @@ def band(L):
     for g in L: o+=tkt(g,n.get(g['date'],0));n[g['date']]=n.get(g['date'],0)+1
     return o
 EVE,MOR=band([g for g in G if late(g)]),band([g for g in G if not late(g)])
+# predvypusk 26.12: фото стояли во 2-м ряду и закрывали вторую вечернюю игру дня (вс 27.12 18:00) — фото ниже всех рядов игр
+_ec={};[_ec.__setitem__(g['date'],_ec.get(g['date'],0)+1) for g in G if late(g)];PHR=max(_ec.values(),default=1)+1
 wknd=lambda g:g['date'] in days[:2]
 # 1: билет — ближайшая вечерняя ALL LEVELS с местами, иначе ближайшая с местами
 G1=sorted(G,key=lambda g:(g['date'],g['from']))
 n0=next((g for g in G1 if g['free'] and late(g) and 'ALL LEVELS' in g['title']),None);nk='nxt'
 if n0 is None: n0=next((g for g in G1 if g['free']),None);nk='nxt_any'
-nx='' if not n0 else f'<a class="nx" href="{n0["url"]}"><span><small>{T[nk]}</small><b>{DAY[n0["date"]]} {n0["from"]}</b><span class="t">{dm(n0)} · {ti(n0)}</span></span><span class="j">{T["join"]}</span></a>'
+nx='' if not n0 else f'<a class="nx" href="{n0["url"]}"><span><small>{T[nk]}</small><b>{DAY[n0["date"]]} {n0["from"]}</b><span class="t">{dm(n0)} · {ti(n0)}</span><small class="fe">{T["fee"]}</small></span><span class="j">{T["join"]}</span></a>'
 near=''.join(f'<a href="{g["url"]}"><b>{DAY[g["date"]]} {g["from"]}</b><i>{re.sub("<[^>]+>","",st(g))}</i><span>{ti(g)}</span></a>' for g in sorted([g for g in G if 'ALL LEVELS' in g['title'] and g['free']],key=lambda g:(not late(g),g['date']))[:3])
 SL=['padel-rules-how-to-play','padel-vs-tennis','what-is-padel','padel-racket-ball-guide','kids-padel-antalya','indoor-padel-antalya','padel-lara-antalya','padel-belek','padel-kemer','padel-side','konyaalti-padel-kortlari','padel-in-turkey']
 stl=''.join(f'<li><a data-g="{s}"><span class="stp"><svg viewBox="0 6 140 158" style="background:{b}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{i}</svg></span><span>{T[f"g{n}"]}</span></a></li>' for n,((t,b,i),s) in enumerate(zip(stamps(),SL)))
-XT=''.join(f'<a data-g="{s}">{T[f"x{n}"]}</a>' for n,s in enumerate(['best-padel-antalya','padel-court-prices-antalya','padel-lessons-antalya','padel-antalya-open-play','tournaments-antalya-this-week']))
+XT=''.join(f'<a data-g="{s}">{T[f"x{n}"]}</a>' for n,s in enumerate(['best-padel-antalya','padel-court-prices-antalya','padel-lessons-antalya','padel-antalya-open-play','tournaments-antalya-this-week','padel-court-booking-antalya','padel-antalya-tourists','padel-sarisu-antalya']))
 def ic(bg,inner): return f'<svg viewBox="0 0 220 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="220" height="190" fill="{bg}"/>{inner}</svg>'
 ICL=ic(C['apr'],f'<circle cx="146" cy="72" r="38" fill="{C["coral"]}"/><path d="M0 104H220V190H0Z" fill="{C["sea"]}"/>'+waves(0,220,108,140,C['tl'],5,10,.8,.5)+f'<path d="M0 146Q110 124 220 140V190H0Z" fill="{C["sand"]}"/>'+palm(48,156,104,16,.6,C['teal'],C['td'],C['brick'],3)+court_ic(98,144,.72,'oop'))
 ICP=ic(C['tl'],f'<circle cx="160" cy="44" r="22" fill="{C["cream"]}"/>'+ridge([(-20,110),(30,70),(66,96),(112,52),(150,92),(190,64),(240,104)],130,'#35908A','#1D7472',5)+f'<path d="M0 118Q110 96 220 118V190H0Z" fill="{C["sand"]}"/>'+court_ic(30,126,.6,'ro')+court_ic(96,140,.6,'ro')+court_ic(160,122,.6,'ro')+palm(200,176,66,-8,.4,C['teal'],C['td'],C['brick'],8))
@@ -144,7 +146,7 @@ R=dict(
  F_f2=im('f2','(max-width:600px) 170px,330px','','c_f2'),
  XT=XT,SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,
  HERO=hero.eve()+hero.eve(True),MAPW=wide(T['h1s'],T['h1b']),MAPT=tall(T['h1s'],T['h1b']),TUR='<svg class="tur" viewBox="0 0 330 200" aria-hidden="true">'+hero.turunc(6,14,1,0)+'</svg>',
- EVE=EVE,MOR=MOR,MORE=f'{T["more"]} (+{HIDE})' if HIDE else '',NX=nx,NEAR=near,MIN=MIN,GRV=ocenka.GRV,MPL=T['mp'].replace('{mp}',f'<a href="{ocenka.MP}">Matchpoint</a>'),STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
+ EVE=EVE,PHR=str(PHR),MOR=MOR,MORE=f'{T["more"]} (+{HIDE})' if HIDE else '',NX=nx,NEAR=near,MIN=MIN,GRV=ocenka.GRV,MPL=T['mp'].replace('{mp}',f'<a href="{ocenka.MP}">Matchpoint</a>'),STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
  LANGS=''.join(f'<a href="#top" lang="tr" aria-current="true">TR</a>' if l=='tr' else f'<a href="{live.rel("tr",l)}" lang="{l}" hreflang="{l}" aria-label="{LNT[l]}">{l.upper()}</a>' for l in LG),
  HEADX=live.head_extra('tr',T['title'],T['meta'],T['h1']),MAPS=live.MAPS,CONTACT=live.contact_line(),WAU=WA,
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in live.LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url("tr")}">',
