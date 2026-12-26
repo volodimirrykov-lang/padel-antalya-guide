@@ -114,7 +114,15 @@ def head_extra(lang, title, desc, h1):
     og = (f'<meta property="og:title" content="{e(title)}"><meta property="og:type" content="website"><meta property="og:url" content="{u}">'
           '<meta property="og:image" content="https://padelantalya.org/og-banner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
           f'<meta property="og:description" content="{e(desc)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://padelantalya.org/og-banner.png">')
-    return og + _gb.schema_jsonld({"h1": h1}).replace("\n", "")
+    pp = dict(name="Padel Park Lara", primary=False, area="Lara · Muratpaşa", address="Padel Park Lara, Lara, Muratpaşa, Antalya", website="https://padelpark.tr/padel-park-lara/")
+    pe = dict(name="Padel Park Efeler", primary=False, area="Kepez", address="Padel Park Efeler, Kepez, Antalya", website="https://padelpark.tr")
+    keep = _gb.CLUBS
+    try:  # слово владельца 26.12 10:33: на новой главной V7, Padel Park Lara, Padel Park Efeler; живой гид не трогаем
+        _gb.CLUBS = [CLUB, pp, pe]
+        js = _gb.schema_jsonld({"h1": h1}).replace("\n", "")
+    finally:
+        _gb.CLUBS = keep
+    return og + js
 
 
 def contact_line():

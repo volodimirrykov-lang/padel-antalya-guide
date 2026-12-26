@@ -88,6 +88,9 @@ lq=r('A coach’s price we’ll tell you on WhatsApp.','Antrenör ücretini What
 lqx=r('Coach for 60 minutes: {x} ₺.','Antrenör, 60 dakika: {x} ₺.','Тренер на 60 минут: {x} ₺.','Trainer für 60 Minuten: {x} ₺.','Entrenador 60 minutos: {x} ₺.','Coach pour 60 minutes : {x} ₺.','Тренер на 60 хвилин: {x} ₺.','Trener na 60 minut: {x} ₺.'),
 tf0=r('Never played? Start with a trial lesson.','Hiç oynamadın mı? Deneme dersiyle başla.','Ни разу не играли? Начните с пробного занятия.','Noch nie gespielt? Beginnen Sie mit einer Probestunde.','¿Nunca has jugado? Empieza con una clase de prueba.','Jamais joué\xa0? Commencez par un cours d’essai.','Жодного разу не грали? Почніть із пробного заняття.','Nigdy nie grałeś? Zacznij od lekcji próbnej.'),
 rv=r('Google reviews','Google yorumları','Отзывы в Google','Google-Bewertungen','Reseñas en Google','Avis Google','Відгуки в Google','Opinie w Google'),
+ppl=r('3 outdoor courts.','3 açık kort.','3 открытых корта.','3 Plätze im Freien.','3 pistas al aire libre.','3 terrains en plein air.','3 відкриті корти.','3 korty odkryte.'),
+ppe=r('4 courts.','4 kort.','4 корта.','4 Plätze.','4 pistas.','4 terrains.','4 корти.','4 korty.'),
+kep=r('Kepez','Kepez','Кепез','Kepez','Kepez','Kepez','Кепез','Kepez'),
 # 6. нас четверо
 qh=r('We are four, none of us has played','Dört kişiyiz, hiçbirimiz oynamadı','Нас четверо, никто не играл','Wir sind zu viert, keiner hat gespielt','Somos cuatro y nadie ha jugado','Nous sommes quatre, aucun n’a joué','Нас четверо, ніхто не грав','Jest nas czworo, nikt nie grał'),
 qp=r('Book a court for the four of you and, if you like, a coach for the first time. Say whether you need rackets.',

@@ -30,7 +30,7 @@ T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='�
  a_sky='Gökyüzü altında açık kortta iki kadın',a_l1='File başında el çakan dört kadın',
  a_l2='Gün batımında çatı altındaki kortta oynayan iki kişi',a_f2='Kortun yanında kahve masasında oturan arkadaşlar')
 # Hub 26.12 09:40: шесть переделок — общие тексты из tourist/ocenka.py
-for _k in ('tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq'): T[_k]=ocenka.N[_k]['tr']
+for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq'): T[_k]=ocenka.N[_k]['tr']
 T['more']='Bu haftanın tüm oyunları';T['ppp']='İki noktada üstü kapalı ve açık kortlar.'
 for _k,_c in ocenka.CODES.items(): T[_k]=ocenka.code1(T[_k],_c)
 if not any(g['free'] and 'BEGINNER' in g['title'].upper() for g in __import__('live').games()[0]): T['tf']=T['tf0']
