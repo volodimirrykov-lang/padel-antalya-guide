@@ -28,7 +28,11 @@ T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='�
  a_s1='Açık kortta oynayan iki kadın, uzaktan',a_s3='Açık kortta topa vuran beyazlı bir kadın',
  a_t2='Tente altındaki kortta topa vuran bir adam',a_t3='Cam duvarın önünde topa uzanan bir oyuncu',
  a_sky='Gökyüzü altında açık kortta iki kadın',a_l1='File başında el çakan dört kadın',
- a_l2='Gün batımında çatı altındaki kortta oynayan iki kişi',a_f2='Kortun yanında kahve masasında oturan arkadaşlar')
+ a_l2='Gün batımında çatı altındaki kortta oynayan iki kişi',a_f2='Kortun yanında kahve masasında oturan arkadaşlar',
+ # Hub 26.12 10:48: o akşamın kareleri kaldırıldı — gündüz çekiminden yeni kareler
+ a_s2='Kortta el çakan iki kadın',c_s2='güzel puandı!',
+ a_t1='Mavi kortta vuruşa hazırlanan bir kadın, arkadan',c_t1='sıra bizde',
+ a_f1='Maçtan sonra kort kenarında masada oturan iki kadın',c_f1='maç bitti, sohbet bitmedi')
 # Hub 26.12 09:40: шесть переделок — общие тексты из tourist/ocenka.py
 for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq'): T[_k]=ocenka.N[_k]['tr']
 T['more']='Bu haftanın tüm oyunları';T['ppp']='İki noktada üstü kapalı ve açık kortlar.'

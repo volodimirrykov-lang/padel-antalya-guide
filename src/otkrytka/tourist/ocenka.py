@@ -91,6 +91,10 @@ rv=r('Google reviews','Google yorumları','Отзывы в Google','Google-Bewer
 ppl=r('3 outdoor courts.','3 açık kort.','3 открытых корта.','3 Plätze im Freien.','3 pistas al aire libre.','3 terrains en plein air.','3 відкриті корти.','3 korty odkryte.'),
 ppe=r('4 courts.','4 kort.','4 корта.','4 Plätze.','4 pistas.','4 terrains.','4 корти.','4 korty.'),
 kep=r('Kepez','Kepez','Кепез','Kepez','Kepez','Kepez','Кепез','Kepez'),
+# Hub 26.12 10:48: вечерние кадры той группы сняты — подписи под дневные кадры
+c_ev=r('ready for the next ball','sıradaki top','жду следующий мяч','bereit für den nächsten Ball','lista para la siguiente','prête pour la suivante','чекаю наступний м’яч','czekam na następną piłkę'),
+a_f2=r('A woman on a blue court gets ready to hit, seen from behind','Mavi kortta vuruşa hazırlanan bir kadın, arkadan','Девушка на синем корте готовится к удару, со спины','Eine Frau auf blauem Platz holt zum Schlag aus, von hinten','Una mujer se prepara para golpear en pista azul, de espaldas','Une femme s’apprête à frapper sur un terrain bleu, de dos','Дівчина на синьому корті готується до удару, зі спини','Kobieta na niebieskim korcie szykuje się do uderzenia, od tyłu'),
+a_l2=r('A woman in white serves on an outdoor court','Açık kortta servis atan beyazlı bir kadın','Девушка в белом подаёт на открытом корте','Eine Frau in Weiß schlägt auf einem Außenplatz auf','Una mujer de blanco saca en una pista exterior','Une femme en blanc sert sur un terrain extérieur','Дівчина в білому подає на відкритому корті','Kobieta w bieli serwuje na odkrytym korcie'),
 # 6. нас четверо
 qh=r('We are four, none of us has played','Dört kişiyiz, hiçbirimiz oynamadı','Нас четверо, никто не играл','Wir sind zu viert, keiner hat gespielt','Somos cuatro y nadie ha jugado','Nous sommes quatre, aucun n’a joué','Нас четверо, ніхто не грав','Jest nas czworo, nikt nie grał'),
 qp=r('Book a court for the four of you and, if you like, a coach for the first time. Say whether you need rackets.',
