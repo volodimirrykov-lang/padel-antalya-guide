@@ -7,6 +7,27 @@ from urllib.parse import quote
 from map import *
 import hero
 from tr import T,LG,DAY
+def _pravki():
+    # общие с 56 тексты правок новичка 26.12; грузим из tourist/, не трогая здешние tr, ph, map
+    import importlib.util,pathlib
+    d=pathlib.Path(__file__).resolve().parent.parent/'tourist';own=sys.modules.pop('tr')
+    sys.path.insert(0,str(d))
+    try:
+        s=importlib.util.spec_from_file_location('pravki',d/'pravki.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+    finally:
+        sys.path.remove(str(d));sys.modules['tr']=own
+    return m
+pravki=_pravki()
+LNT=dict(en='İngilizce',tr='Türkçe',ru='Rusça',de='Almanca',es='İspanyolca',fr='Fransızca',uk='Ukraynaca',pl='Lehçe')  # без кириллицы на турецкой странице
+for _k,_v in pravki.N.items():
+    if not _k.startswith('a_') and _k not in ('lead','c_co','pst1'): T[_k]=_v['tr']  # вводный текст 57 остаётся свой (Hub: турецкий текст и блок «Hiç oynamadın mı?» не трогать)
+T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',nxt_any='Boş yeri olan ilk oyun',
+ m4p='Raket ve top kulüpte kiralanır. Spor ayakkabını giy, gel.',ppp='Üç noktada üstü kapalı ve açık kortlar.',
+ # 26.12: кадры заменены (Hub 08:11) — подписи под новые снимки
+ a_s1='Açık kortta oynayan iki kadın, uzaktan',a_s3='Açık kortta topa vuran beyazlı bir kadın',
+ a_t2='Tente altındaki kortta topa vuran bir adam',a_t3='Cam duvarın önünde topa uzanan bir oyuncu',
+ a_sky='Gökyüzü altında açık kortta iki kadın',a_l1='File başında el çakan dört kadın',
+ a_l2='Gün batımında çatı altındaki kortta oynayan iki kişi',a_f2='Kortun yanında kahve masasında oturan arkadaşlar')
 from ph import P as PH
 from PIL import Image
 RU=lambda k:T[k]
@@ -28,11 +49,23 @@ def im(k,sizes,cls='',cap='',lazy=True,fig=True):
         i=f'<span class="noface" style="aspect-ratio:{b[0]}/{b[1]}" role="img" aria-label="V7 Padel Antalya"></span>'
     if not fig: return i
     return f'<figure class="print {cls}">{i}'+(f'<figcaption>{T[cap]}</figcaption>' if cap else '')+'</figure>'
+def rule(g):
+    t=g['title'].upper()
+    if 'MEXICANO' in t: return 'r_mex'
+    if 'PAIR AMERICANO' in t: return 'r_pair'
+    if 'RANKED' in t and '1100+' in t: return 'r_rk2'
+    if 'RANKED' in t and 'TO 1100' in t: return 'r_rk1'
+    if 'LADY' in t: return 'r_lady'
+    if 'ALL LEVELS' in t: return 'r_all'
 dm=lambda g:'.'.join(g['date'].split('-')[:0:-1]);ti=lambda g:g['title'].replace("'",'’')
 def tkt(g,r=0):
     i=days.index(g['date']);x=g['free']==0
-    return f'<li style="--d:{i+1};--r:{r+1}"><a class="tkt{" x" if x else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b>{DAY[g["date"]]}</b> {dm(g)}</span><span class="w"><time>{g["from"]}–{g["to"]}</time><strong>{ti(g)}</strong></span></span><span class="s">{st(g)}<span class="j">{T["wait" if x else "join"]}</span></span></a></li>'
+    return f'<li{" class=m" if id(g) in VIS else ""} style="--d:{i+1};--r:{r+1}"><a class="tkt{" x" if x else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b>{DAY[g["date"]]}</b> {dm(g)}</span><span class="w"><time>{g["from"]}–{g["to"]}</time><strong>{ti(g)}</strong>{f'<small class="rl">{T[rule(g)]}</small>' if rule(g) else ''}</span></span><span class="s">{st(g)}<span class="j">{T["wait" if x else "join"]}</span></span></a></li>'
 late=lambda g:g['from']>='16:00'
+# 3: на телефоне видны три ближайшие игры с местами и одна заполненная, остальные под «Tüm program»
+_byt=sorted(G,key=lambda g:(g['date'],g['from']))
+VIS={id(g) for g in [g for g in _byt if g['free']][:3]+[g for g in _byt if not g['free']][:1]}
+HIDE=sum(1 for g in G if late(g) and id(g) not in VIS)
 def band(L):
     # с местами раньше полных, внутри дня и на телефоне
     L=sorted(L,key=lambda g:(g['free']==0,g['date'],g['from']));n={};o=''
@@ -40,8 +73,11 @@ def band(L):
     return o
 EVE,MOR=band([g for g in G if late(g)]),band([g for g in G if not late(g)])
 wknd=lambda g:g['date'] in days[:2]
-n0=next((g for g in G if g['free'] and (late(g) or wknd(g))),None) or next((g for g in G if g['free']),None)
-nx='' if not n0 else f'<a class="nx" href="{n0["url"]}"><span><small>{T["nxt"]}</small><b>{DAY[n0["date"]]} {n0["from"]}</b><span class="t">{dm(n0)} · {ti(n0)}</span></span><span class="j">{T["join"]}</span></a>'
+# 1: билет — ближайшая вечерняя ALL LEVELS с местами, иначе ближайшая с местами
+G1=sorted(G,key=lambda g:(g['date'],g['from']))
+n0=next((g for g in G1 if g['free'] and late(g) and 'ALL LEVELS' in g['title']),None);nk='nxt'
+if n0 is None: n0=next((g for g in G1 if g['free']),None);nk='nxt_any'
+nx='' if not n0 else f'<a class="nx" href="{n0["url"]}"><span><small>{T[nk]}</small><b>{DAY[n0["date"]]} {n0["from"]}</b><span class="t">{dm(n0)} · {ti(n0)}</span></span><span class="j">{T["join"]}</span></a>'
 near=''.join(f'<a href="{g["url"]}"><b>{DAY[g["date"]]} {g["from"]}</b><i>{re.sub("<[^>]+>","",st(g))}</i><span>{ti(g)}</span></a>' for g in sorted([g for g in G if 'ALL LEVELS' in g['title'] and g['free']],key=lambda g:(not late(g),g['date']))[:3])
 SL=['padel-rules-how-to-play','padel-vs-tennis','what-is-padel','padel-racket-ball-guide','kids-padel-antalya','indoor-padel-antalya','padel-lara-antalya','padel-belek','padel-kemer','padel-side','konyaalti-padel-kortlari','padel-in-turkey']
 stl=''.join(f'<li><a data-g="{s}"><span class="stp"><svg viewBox="0 6 140 158" style="background:{b}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{i}</svg></span><span>{T[f"g{n}"]}</span></a></li>' for n,((t,b,i),s) in enumerate(zip(stamps(),SL)))
@@ -89,12 +125,14 @@ R=dict(
  F_f2=im('f2','(max-width:600px) 170px,330px','','c_f2'),
  XT=XT,SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,
  HERO=hero.eve()+hero.eve(True),MAPW=wide(T['h1s'],T['h1b']),MAPT=tall(T['h1s'],T['h1b']),TUR='<svg class="tur" viewBox="0 0 330 200" aria-hidden="true">'+hero.turunc(6,14,1,0)+'</svg>',
- EVE=EVE,MOR=MOR,NX=nx,NEAR=near,MIN=MIN,STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
- LANGS=''.join(f'<a href="#top" lang="tr" aria-current="true">TR</a>' if l=='tr' else f'<a href="{live.rel("tr",l)}" lang="{l}" hreflang="{l}">{l.upper()}</a>' for l in LG),
+ EVE=EVE,MOR=MOR,MORE=f'{T["more"]} (+{HIDE})' if HIDE else '',NX=nx,NEAR=near,MIN=MIN,STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
+ LANGS=''.join(f'<a href="#top" lang="tr" aria-current="true">TR</a>' if l=='tr' else f'<a href="{live.rel("tr",l)}" lang="{l}" hreflang="{l}" aria-label="{LNT[l]}">{l.upper()}</a>' for l in LG),
+ HEADX=live.head_extra('tr',T['title'],T['meta'],T['h1']),MAPS=live.MAPS,CONTACT=live.contact_line(),WAU=WA,
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in live.LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url("tr")}">',
  AP=AP,PJ=json.dumps([[pp,c,T[f'm{m}']] for m,pp,c in PR],ensure_ascii=False),Q0=str(PR[0][1]),C0=str(PR[0][2]),
  TABS=''.join(f'<button aria-pressed="{"true" if i==0 else "false"}"><span>{T[k]}</span><b>{p}&nbsp;₺</b><small>{T["cw"]} {p*4}&nbsp;₺</small></button>' for i,(k,p) in enumerate((f'm{m}',pp) for m,pp,_ in PR)))
 for i in range(5): R[f'W{i}']=WA+quote(T[f'w{i}'])
+R['W4']=WA+quote(T['w4'].replace('{t}',T['m60']))
 h=open('src.html',encoding='utf8').read()
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)
 h=re.sub(r'\{\{(\w+)\}\}',lambda m:T[m[1]].replace(' ₺','&nbsp;₺'),h)
