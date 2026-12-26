@@ -131,7 +131,7 @@ PERIODS = {
 
 # корт и налог рядом с обеими ценами (CMO 27.12, условия Legal: «вчетвером», цена корта тем же размером, KDV)
 COURT_W = {"en": "court", "tr": "kort", "ru": "корт", "uk": "корт", "de": "Platz", "pl": "kort", "es": "pista", "fr": "terrain"}
-VAT = {"en": "VAT included", "tr": "KDV dahil", "ru": "С KDV", "uk": "З KDV", "de": "Inkl. MwSt.", "pl": "Z VAT",
+VAT = {"en": "VAT included", "tr": "KDV dahil", "ru": "С KDV", "uk": "З KDV", "de": "Inkl. MwSt", "pl": "Z VAT",
        "es": "IVA incluido", "fr": "TVA comprise"}
 
 

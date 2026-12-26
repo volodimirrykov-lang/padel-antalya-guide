@@ -77,3 +77,9 @@ def test_two_prices_day_big_evening_below(two, lang):
 
 def test_periods_cover_all_languages():
     assert set(live.PERIODS) == set(live.COURT_W) == set(live.VAT) == set(live.LG)
+
+
+def test_no_double_dot():
+    # Codex P3 27.12: «Inkl. MwSt..» — строка сама ставит точку после налога
+    import live
+    assert all(not v.endswith(".") for v in live.VAT.values())
