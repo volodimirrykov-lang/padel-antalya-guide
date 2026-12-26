@@ -64,9 +64,11 @@ def test_two_prices_day_big_evening_below(two, lang):
     day, rest = live.PERIODS[lang]
     # крупно и в калькуляторе — дневная, корт — дневной
     assert "data-q>551<" in h and "data-c>2204<" in h
-    assert f'<p class="pr2">{day}. {rest}: <b><span data-e>651</span>&nbsp;₺</b></p>' in h
+    k, vat = live.COURT_W[lang], live.VAT[lang]
+    assert (f'<p class="pr2" style="margin:0 0 14px">{day}: <b><span data-q>551</span>&nbsp;₺</b> ({k} <span data-c>2204</span>&nbsp;₺). '
+            f'{rest}: <b><span data-e>651</span>&nbsp;₺</b> ({k} <span data-ec>2604</span>&nbsp;₺). {vat}.</p>') in h
     js = json.loads(re.search(r"const P=(\[ ?\[.*?\]\])", h)[1])
-    assert [[r[0], r[1], r[3]] for r in js] == [[551, 2204, 651], [827, 3308, 978], [1103, 4412, 1303]]
+    assert [r[:2] + r[3:] for r in js] == [[551, 2204, 651, 2604], [827, 3308, 978, 3912], [1103, 4412, 1303, 5212]]
     assert "$('[data-e]'" in h  # при смене длительности вечерняя цена меняется
     # старой одной цены на главной не осталось
     for old in ("data-q>500<", ">500&nbsp;₺", " 2000 ₺", ">2000<"):
@@ -74,4 +76,10 @@ def test_two_prices_day_big_evening_below(two, lang):
 
 
 def test_periods_cover_all_languages():
-    assert set(live.PERIODS) == set(live.LG)
+    assert set(live.PERIODS) == set(live.COURT_W) == set(live.VAT) == set(live.LG)
+
+
+def test_no_double_dot():
+    # Codex P3 27.12: «Inkl. MwSt..» — строка сама ставит точку после налога
+    import live
+    assert all(not v.endswith(".") for v in live.VAT.values())
