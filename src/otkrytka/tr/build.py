@@ -46,6 +46,9 @@ G,GEN=live.games();days=sorted({g['date'] for g in G});col=[C['apr'],'#8FCDBF','
 DAY.clear();DAY.update(live.day_names(days,'tr',full=True))
 T['upd']=live.updated(GEN,'tr')
 T['foot']=re.sub(r'\d\d\.\d\d\.20\d\d',live.FACTS_CHECKED,T['foot'])
+# решение владельца 18.12 (261215-2102-9298de): турецкий текст оговорки не вычитан — рядом английская строка (Legal, Hub 26.12 17:47)
+sys.path.insert(0,str(__import__('pathlib').Path(__file__).resolve().parents[2]));from disclosure import DISCLOSURE as _DSC
+T['DISC_EN']=_DSC['en']
 PR=live.prices();LES=live.lesson_price()
 if LES: T['lq']=ocenka.N['lqx']['tr'].replace('{x}',str(LES))
 T['crt']=T['crt'].replace('2000',str(PR[0][2]))
