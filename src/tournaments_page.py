@@ -54,7 +54,7 @@ L10N = {
            "cta": "Ask about a tournament on WhatsApp",
            "wa_text": "Hi! I'm interested in a padel tournament in Antalya this week",
            "asof": "As of", "none": "No events scheduled for the next 7 days — new tournaments are announced weekly.",
-           "how": "How to join", "how_text": "Spots are limited and the number differs by event. Tap «Sign up» to register in the racket.id app, where free spots are live, or message the club on WhatsApp — staff speak English, Turkish, Russian and Ukrainian.",
+           "how": "How to join", "how_text": "Spots are limited and the number differs by event. Tap «Sign up» to register in the racket.id app, where free spots are live, or message the club on WhatsApp — staff speak Turkish, English, Russian and Ukrainian.",
            "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]},
     "tr": {"path": "tr/", "title": "Antalya padel turnuvaları bu hafta — canlı program",
            "desc": "Antalya'da bu haftaki padel turnuvaları, americano ve ranked oyunların canlı programı — V7 Padel Konyaaltı: günler, saatler ve kayıt durumu.",
@@ -76,7 +76,7 @@ L10N = {
            "cta": "Спросить про турнир в WhatsApp",
            "wa_text": "Здравствуйте! Интересует падел-турнир в Анталье на этой неделе",
            "asof": "Данные на", "none": "На ближайшие 7 дней событий не запланировано — новые турниры анонсируются еженедельно.",
-           "how": "Как участвовать", "how_text": "Мест немного, и у каждого события их число своё. Кнопка «Записаться» ведёт в приложение racket.id — там свободные места видны вживую. Или напишите клубу в WhatsApp — персонал говорит по-русски, по-английски и по-турецки.",
+           "how": "Как участвовать", "how_text": "Мест немного, и у каждого события их число своё. Кнопка «Записаться» ведёт в приложение racket.id — там свободные места видны вживую. Или напишите клубу в WhatsApp — персонал говорит по-турецки, по-английски, по-русски и по-украински.",
            "days": ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]},
     "uk": {"path": "uk/", "title": "Турніри з паделу в Анталії цього тижня — живий розклад",
            "desc": "Живий розклад падел-турнірів, американо та ranked-ігор в Анталії цього тижня — V7 Padel (Коньяалти): дні, час і статус запису.",
@@ -87,7 +87,7 @@ L10N = {
            "cta": "Запитати про турнір у WhatsApp",
            "wa_text": "Вітаю! Цікавить падел-турнір в Анталії цього тижня",
            "asof": "Дані станом на", "none": "На найближчі 7 днів подій не заплановано — нові турніри анонсуються щотижня.",
-           "how": "Як взяти участь", "how_text": "Місць небагато, і в кожної події їхня кількість своя. Кнопка «Записатися» веде в застосунок racket.id — там вільні місця видно наживо. Або напишіть клубу у WhatsApp — персонал говорить українською, англійською та турецькою.",
+           "how": "Як взяти участь", "how_text": "Місць небагато, і в кожної події їхня кількість своя. Кнопка «Записатися» веде в застосунок racket.id — там вільні місця видно наживо. Або напишіть клубу у WhatsApp — персонал говорить турецькою, англійською, російською та українською.",
            "days": ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота", "Неділя"]},
 }
 

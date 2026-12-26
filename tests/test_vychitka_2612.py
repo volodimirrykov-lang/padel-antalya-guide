@@ -36,3 +36,14 @@ def test_no_europe_and_no_editor_notes():
     for bad in ("European standards", "европейским меркам", "європейськими мірками", "Avrupa standartlarına",
                 "date in the footer", "дату в подвале", "sayfa altındaki tarihte", "booking fee", "Buchungsgebühr"):
         assert bad not in t, bad
+
+
+def test_staff_languages_four_in_words():
+    """Языки персонала: четыре словами, без немецкого и без кодов (Hub 26.12 19:09)."""
+    t = (ROOT / "src" / "topics.json").read_text(encoding="utf-8")
+    assert "TR/EN/RU/UA" not in t
+    for p in (ROOT / "docs").rglob("index.html"):
+        assert "TR/EN/RU/UA" not in p.read_text(encoding="utf-8"), p
+    tp = (ROOT / "src" / "tournaments_page.py").read_text(encoding="utf-8")
+    assert "по-турецки, по-английски, по-русски и по-украински" in tp
+    assert "турецькою, англійською, російською та українською" in tp
