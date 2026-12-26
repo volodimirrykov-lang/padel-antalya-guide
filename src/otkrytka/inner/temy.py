@@ -145,9 +145,9 @@ def render_inner(topic, lang='en'):
     svoi = ''.join(mr(*x) for x in links if not x[2]); angl = ''.join(mr(*x) for x in links if x[2])
     gd = (f'<section class="gd perf" style="--prev:{bg}"><div class="in"><div class="gt"><h2>{esc(b.NAV_UI[lang][0])}</h2><p class="see">{ui["see"].format(home=home)}</p></div><ul class="mrk">{svoi}</ul>'
           + (f'<h3>{esc(note[0].upper() + note[1:])}</h3><ul class="mrk">{angl}</ul>' if angl else '') + '</div></section>')
-    back = ob.oborot(lang, W('fh', lang), f'<p>{esc(W("fp", lang))}</p><a class="btn" href="{link}" rel="nofollow">{ob.WI}{esc(ui["wa"])}</a>', prev='tl')
+    back = ob.oborot(lang, W('fh', lang), f'<p>{esc(W("fp", lang))}</p><a class="btn" href="{link}" rel="nofollow">{ob.WI}{esc(ui["wa"])}</a>', prev='tl', zakryto=False)
     h = ob.stranica(lang, t['title'], t['desc'], adresa, hero, crumbs + (cennik(lang) if slug == PRICE else '') + qa + gd + back,
-                    unquote(link.split('text=', 1)[1]), aktiv=akt, css=CSS, head=head, data=False)
+                    unquote(link.split('text=', 1)[1]), aktiv=akt, css=CSS, head=head, data=False, zakryto=False)
     h = h.replace('</style></head><body>', '</style></head><body class="tm">', 1).replace('<footer><div class="in"><div>', f'<footer><div class="in"><div><p class="fc">{ui["footer"].replace("{d}", f'<span class="nw">{ob.live.FACTS_CHECKED}</span>')}</p>', 1)
     a, z = h.split('<style>', 1); h = a.replace('&#x27;', "'") + '<style>' + z   # апостроф в title и описаниях как на живых страницах
     assert 'class="tm"' in h and 'class="fc"' in h

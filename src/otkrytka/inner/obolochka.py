@@ -118,15 +118,15 @@ def oblozhka(lang, slovo, stroka='', bilet='', scena=None, szadi='', h1=''):
 # ---------- оборот открытки с адресом клуба
 def _pm(now): return f'<svg class="pm" viewBox="0 0 200 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="54" cy="55" r="46"/><circle cx="54" cy="55" r="31"/><path d="M104 32Q122 22 140 32T176 32T210 32M106 48Q124 38 142 48T178 48T210 48M106 64Q124 54 142 64T178 64T210 64M102 80Q120 70 138 80T174 80T210 80"/></g><path id="pmc" d="M54 55m-35.5 0a35.5 35.5 0 1 1 71 0a35.5 35.5 0 1 1 -71 0" fill="none"/><text font-family="Jost,sans-serif" font-weight="800" font-size="13" letter-spacing="2.2" fill="currentColor"><textPath href="#pmc">PADEL ANTALYA · ANTALYA ·</textPath></text><text x="54" y="59.5" text-anchor="middle" font-family="Jost,sans-serif" font-weight="800" font-size="13" fill="currentColor">{now:%d.%m.%y}</text></svg>'
 def marka(bg, inner): return f'<span class="stp"><svg viewBox="0 6 140 158" style="background:{bg}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{inner}</svg></span>'
-def adres(lang):
-    cn = live.closed_note(lang)
+def adres(lang, zakryto=True):
+    cn = live.closed_note(lang) if zakryto else ''  # на темах не показываем: их пишет только полная сборка (Hub 26.12 18:15)
     return f'<ul class="adr"><li>V7 Padel Antalya</li><li>{esc(live.CLUB["address"])}</li>' + (f'<li><b>{esc(cn)}</b></li>' if cn else '') + f'<li><a class="lk" href="{live.MAPS}">{esc(W("map_l", lang))}</a></li></ul>'
-def oborot(lang, zag, html, fon='sky', prev='paper', ident=''):
+def oborot(lang, zag, html, fon='sky', prev='paper', ident='', zakryto=True):
     """Карточка: слева заголовок и html, справа марка, штемпель и адрес клуба.
     fon: 'sky' голубой или 'beach' рисованный пляж сверху; prev: цвет предыдущего блока (paper/sky/tl/brick/sand)."""
     st = stamps()[10]
     return (f'<section class="back perf {fon}" style="--prev:var(--{prev})"{f" id={ident}" if ident else ""}>{plyazh() if fon == "beach" else ""}<div class="in"><div class="card"><div class="l"><h2>{esc(zag)}</h2>{html}</div>'
-            f'<div class="r"><div class="pst">{_pm(dt.datetime.now(tp.ANTALYA))}<div class="sw">{marka(st[1], st[2])}</div></div>{adres(lang)}</div></div></div></section>')
+            f'<div class="r"><div class="pst">{_pm(dt.datetime.now(tp.ANTALYA))}<div class="sw">{marka(st[1], st[2])}</div></div>{adres(lang, zakryto)}</div></div></div></section>')
 def raketka(x, y, ro, c, s=1): return f'<g transform="translate({x} {y}) rotate({ro}) scale({s})"><path d="M-3 18H3V42H-3Z" fill="{I}"/><path d="M0 -26C20 -26 23 -7 17 7C13 17 7 21 0 22C-7 21 -13 17 -17 7C-23 -7 -20 -26 0 -26Z" fill="{c}" stroke="{I}" stroke-width="3.5"/><g fill="{I}">' + ''.join(f'<circle cx="{a}" cy="{b}" r="2"/>' for a in (-8,0,8) for b in (-14,-6,2)) + '</g></g>'
 def plyazh():
     """Берег сверху: полотенца, зонты, ракетки (фон широких блоков)."""
@@ -160,12 +160,12 @@ def marki(lang, spisok, zag=None, ssylki=(), prev='sky'):
             + f'</div><ul class="stl" style="--k:{min(len(spisok), 4)}">{li}</ul></div></section>')
 
 # ---------- подвал и нижняя полоса
-def podval(lang, data=True):
+def podval(lang, data=True, zakryto=True):
     """data=False: без последней фразы с датой (на страницах тем дата уже стоит строкой выше)."""
     foot = re.sub(r'\d\d\.\d\d\.20\d\d', live.FACTS_CHECKED, W('foot', lang))  # дата сверки, не сборки (Hub 26.12 17:32)
     if not data: foot = foot.rsplit('. ', 1)[0] + '.'
     ct = ''.join(f'<span>{x}</span>' for x in live.contact_line().split(' · '))
-    cn = live.closed_note(lang)  # «1 января закрыто» с 28.12 по 01.01 (#41)
+    cn = live.closed_note(lang) if zakryto else ''  # «1 января закрыто» с 28.12 по 01.01 (#41); на темах — нет
     if cn: ct += f'<span><b>{esc(cn)}</b></span>'
     return f'<footer><div class="in"><div><p>{esc(foot, quote=False)}</p><p class="ct">{ct}</p></div><img src="{ap(lang)}v7-wordmark-light.svg" width="104" height="40" alt="V7 Padel"></div></footer>'
 def polosa(lang, wa_text, turniry=None, ceny=None):
@@ -184,8 +184,8 @@ def metka(html):
         return s + '<!-- pd-gate: allow публичный номер компании V7 -->'
     return '\n'.join(map(one, html.split('\n')))
 
-def stranica(lang, title, desc, adresa, hero, telo, wa_text, aktiv='', schema=None, css='', js='', head='', turniry=None, ceny=None, data=True):
+def stranica(lang, title, desc, adresa, hero, telo, wa_text, aktiv='', schema=None, css='', js='', head='', turniry=None, ceny=None, data=True, zakryto=True):
     """Вся страница. js: код без тега script. Возвращает html."""
     return metka(golova(lang, title, desc, adresa, schema, css, head)
-            + f'<header class="hero">\n{shapka(lang, adresa, aktiv)}\n{hero}\n</header>\n<main>\n{telo}\n</main>\n{podval(lang, data)}\n{polosa(lang, wa_text, turniry, ceny)}\n'
+            + f'<header class="hero">\n{shapka(lang, adresa, aktiv)}\n{hero}\n</header>\n<main>\n{telo}\n</main>\n{podval(lang, data, zakryto)}\n{polosa(lang, wa_text, turniry, ceny)}\n'
             + (f'<script id="js">{js}</script>' if js else '') + '</body></html>\n')

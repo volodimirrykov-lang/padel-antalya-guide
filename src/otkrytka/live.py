@@ -28,10 +28,13 @@ LG = ["en", "tr", "ru", "de", "es", "fr", "uk", "pl"]
 # Особые дни клуба V7 (Демид 26.12 17:46; «да» Hub 17:57): строка рядом с часами, видна с SHOW_FROM
 # по сам день включительно, потом исчезает при очередной пересборке (крон 7:05/12:05/17:05).
 # Только про V7; 31.12 — не писать, пока нет решения.
-CLOSED = {"2027-01-01": {"show_from": "2026-12-28", "text": {
-    "en": "Closed on 1 January.", "tr": "1 Ocak'ta kapalıyız.", "ru": "1 января клуб закрыт.",
-    "de": "Am 1. Januar geschlossen.", "es": "Cerrado el 1 de enero.", "fr": "Fermé le 1er janvier.",
-    "uk": "1 січня клуб зачинено.", "pl": "1 stycznia nieczynne."}}}
+def _closed():
+    """Особые дни — ОДНО место: src/clubs_data.json → V7 closed_days {дата: {show_from, text{язык}}} (Dev 26.12)."""
+    cd = json.loads((SRC / "clubs_data.json").read_text(encoding="utf-8"))
+    return next(c for c in cd["clubs"] if c.get("primary")).get("closed_days") or {}
+
+
+CLOSED = _closed()
 
 
 def closed_note(lang, today=None):
