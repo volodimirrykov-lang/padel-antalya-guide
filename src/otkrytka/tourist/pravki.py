@@ -46,7 +46,7 @@ kon=r('Konyaaltı','Konyaaltı','Коньяалты','Konyaaltı','Konyaaltı','
 # 5. Кто ведёт гид
 sub=r('padel guide by V7 Padel','V7 Padel’in şehir rehberi','гид клуба V7 Padel','Padel-Guide von V7 Padel','guía de pádel de V7 Padel','guide padel de V7 Padel','гід клубу V7 Padel','przewodnik klubu V7 Padel'),
 disc=r('This guide is run by V7 Padel Antalya, one of the clubs on the map. This is the club’s promotional material.',
- 'Bu rehberi, burada anlatılan kulüplerden biri olan V7 Padel Antalya hazırlıyor. Bu, kulübün tanıtım içeriğidir.',
+ 'Bu rehberi, burada anlatılan kulüplerden biri olan V7 Padel Antalya hazırlıyor. Bu içerik reklam niteliğindedir.',
  'Гид ведёт V7 Padel Antalya, один из клубов на карте. Это рекламный материал клуба.',
  'Diesen Guide betreibt V7 Padel Antalya, einer der Clubs auf der Karte. Dies ist Werbematerial des Clubs.',
  'Esta guía la hace V7 Padel Antalya, uno de los clubes del mapa. Es material publicitario del club.',

@@ -99,7 +99,7 @@ a_l2=r('A woman in white serves on an outdoor court','Açık kortta servis atan 
 # 6. нас четверо
 qh=r('There are four of us and none of us has played before','Dört kişiyiz, hiçbirimiz daha önce oynamadı','Нас четверо, никто не играл','Wir sind zu viert und haben noch nie gespielt','Somos cuatro y ninguno ha jugado nunca','Nous sommes quatre, aucun n’a jamais joué','Нас четверо, ніхто не грав','Jest nas czworo, nikt nie grał'),
 qp=r('Book a court for the four of you and, if you like, a coach for the first time. Say whether you need rackets.',
- 'Dördünüz için kort ayırtın, isterseniz ilk sefer için antrenör de. Raket lazımsa yazın.',
+ 'Dört kişilik kort ayırt, istersen ilk sefer için antrenör de. Raket lazımsa yaz.',
  'Забронируйте корт на четверых и, если хотите, возьмите тренера на первый раз. Напишите, нужны ли ракетки.',
  'Buchen Sie einen Platz für vier und auf Wunsch einen Trainer fürs erste Mal. Schreiben Sie, ob Sie Schläger brauchen.',
  'Reserva una pista para los cuatro y, si queréis, un entrenador para la primera vez. Dinos si necesitáis palas.',
@@ -135,7 +135,7 @@ mp=r('You can see available times on {mp} without signing in; to book there, you
 lpx=r('A 60-minute lesson is {x} ₺, court, rackets and balls included.','60 dakikalık ders {x} ₺; kort, raket ve toplar dahil.','Урок 60 минут стоит {x} ₺, корт, ракетки и мячи входят.','Eine 60-Minuten-Stunde kostet {x} ₺, Platz, Schläger und Bälle inklusive.','Una clase de 60 minutos cuesta {x} ₺, con pista, palas y pelotas incluidas.','Un cours de 60 minutes coûte {x} ₺, terrain, raquettes et balles compris.','Урок 60 хвилин коштує {x} ₺, корт, ракетки й м’ячі входять.','Lekcja 60 minut kosztuje {x} ₺, kort, rakiety i piłki w cenie.'),
 # 4: оговорка одной строкой (на первом экране остаётся)
 disc=r('Guide by V7 Padel Antalya, one of the clubs on the map. Club advertising.',
- 'Rehberi V7 Padel Antalya hazırlıyor. Kulübün tanıtım içeriğidir.',
+ 'Rehberi V7 Padel Antalya hazırlıyor. Bu içerik reklam niteliğindedir.',
  'Гид ведёт V7 Padel Antalya, один из клубов на карте. Реклама клуба.',
  'Guide von V7 Padel Antalya, einem der Clubs auf der Karte. Clubwerbung.',
  'Guía de V7 Padel Antalya, uno de los clubes del mapa. Publicidad del club.',

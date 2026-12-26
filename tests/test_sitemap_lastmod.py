@@ -1,0 +1,39 @@
+"""lastmod в sitemap меняется только при смене содержимого страницы (Hub 26.12)."""
+import importlib.util, json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT / "src"))
+spec = importlib.util.spec_from_file_location("build_lm", ROOT / "src" / "build.py")
+b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
+
+
+def test_lastmod_follows_content(tmp_path, monkeypatch):
+    monkeypatch.setattr(b, "DOCS", tmp_path)
+    monkeypatch.setattr(b, "LASTMOD_FILE", tmp_path / "lm.json")
+    (tmp_path / "a").mkdir()
+    page = tmp_path / "a" / "index.html"
+    u = "https://padelantalya.org/a/"
+    page.write_text("<p>текст</p><i>обновлено 26.12, 10:51 · 2026-12-26</i>")
+    assert b.honest_lastmod([u], today="2026-12-26")[u] == "2026-12-26"
+    # только штамп времени сменился — дата прежняя
+    page.write_text("<p>текст</p><i>обновлено 27.12, 07:05 · 2026-12-27</i>")
+    assert b.honest_lastmod([u], today="2026-12-27")[u] == "2026-12-26"
+    # сменился текст — новая дата
+    page.write_text("<p>другой текст</p><i>обновлено 28.12, 07:05 · 2026-12-28</i>")
+    assert b.honest_lastmod([u], today="2026-12-28")[u] == "2026-12-28"
+    assert json.loads((tmp_path / "lm.json").read_text())[u][1] == "2026-12-28"
+
+
+def test_sitemap_dates_not_all_today():
+    sm = (ROOT / "docs" / "sitemap.xml").read_text()
+    assert sm.count("<lastmod>") > 50
+    assert len(set(__import__("re").findall(r"<lastmod>([^<]+)", sm))) > 1
+
+
+def test_fingerprint_ignores_fonts_and_german_stamp():
+    a = '<style>@font-face{src:url(data:font/woff2;base64,AAAA+bb/1=)}</style><p>Stand: 26.12., 17:41</p><p>x</p>'
+    c = '<style>@font-face{src:url(data:font/woff2;base64,ZZZZ+qq/9=)}</style><p>Stand: 27.12., 07:05</p><p>x</p>'
+    assert b.page_fingerprint(a) == b.page_fingerprint(c)
+    assert b.page_fingerprint(a) != b.page_fingerprint(a.replace("<p>x</p>", "<p>y</p>"))

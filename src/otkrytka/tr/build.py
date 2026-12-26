@@ -34,7 +34,7 @@ T.update(fee='Katılım ücreti racket.id’de',nxt='Her seviyeye açık sırada
  a_t1='Mavi kortta vuruşa hazırlanan bir kadın, arkadan',c_t1='sıra bizde',
  a_f1='Maçtan sonra kort kenarında masada oturan iki kadın',c_f1='maç bitti, sohbet bitmedi')
 # Hub 26.12 09:40: шесть переделок — общие тексты из tourist/ocenka.py
-for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq','sar_t','sar_d','sar_b','sar_m','w6'): T[_k]=ocenka.N[_k]['tr']
+for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq','sar_t','sar_d','sar_b','sar_m','w6','m4p'): T[_k]=ocenka.N[_k]['tr']
 T['more']='Bu haftanın tüm oyunları';T['ppp']='İki noktada üstü kapalı ve açık kortlar.'
 for _k,_c in ocenka.CODES.items(): T[_k]=ocenka.code1(T[_k],_c)
 if not any(g['free'] and 'BEGINNER' in g['title'].upper() for g in __import__('live').games()[0]): T['tf']=T['tf0']
@@ -45,7 +45,7 @@ WA=live.WA+'?text='
 G,GEN=live.games();days=sorted({g['date'] for g in G});col=[C['apr'],'#8FCDBF','#F3C98B','#F2A58A','#BBDDE0']
 DAY.clear();DAY.update(live.day_names(days,'tr',full=True))
 T['upd']=live.updated(GEN,'tr')
-T['foot']=re.sub(r'\d\d\.\d\d\.20\d\d',dt.date.today().strftime('%d.%m.%Y'),T['foot'])
+T['foot']=re.sub(r'\d\d\.\d\d\.20\d\d',live.FACTS_CHECKED,T['foot'])
 PR=live.prices();LES=live.lesson_price()
 if LES: T['lq']=ocenka.N['lqx']['tr'].replace('{x}',str(LES))
 T['crt']=T['crt'].replace('2000',str(PR[0][2]))
@@ -121,7 +121,9 @@ logo=f'<svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true"><clipP
 WI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.100-.6.800-.8 1-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.200-.4.700-1.300v-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300c-.200.300-.9.900-.9 2.200s.9 2.500 1.100 2.700a10 10 0 0 0 3.800 3.400c1.400.6 2 .7 2.700.6.4-.1 1.300-.5 1.500-1.100s.2-1 .1-1.100-.200-.2-.5-.3Z"/></svg>'
 PM=f'<svg class="pm" viewBox="0 0 200 110" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="54" cy="55" r="46"/><circle cx="54" cy="55" r="31"/><path d="M104 32Q122 22 140 32T176 32T210 32M106 48Q124 38 142 48T178 48T210 48M106 64Q124 54 142 64T178 64T210 64M102 80Q120 70 138 80T174 80T210 80"/></g><path id="pmc" d="M54 55m-35.500 0a35.500 35.500 0 1 1 71 0a35.500 35.500 0 1 1 -71 0" fill="none"/><text font-family="Jost,sans-serif" font-weight="800" font-size="13" letter-spacing="2.200" fill="currentColor"><textPath href="#pmc">PADEL ANTALYA · ANTALYA ·</textPath></text><text x="54" y="59.5" text-anchor="middle" font-family="Jost,sans-serif" font-weight="800" font-size="13" fill="currentColor">25.12.26</text></svg>'
 (_,sb,si)=list(stamps())[3]
-MS=hero.minute()+[im('ball','(max-width:600px) 230px,320px',lazy=False,fig=False)]
+(_,_sb,_si)=list(stamps())[3]
+# Hub 26.12 17:32: в «Eli boş gel» рисунок ракетки, как на остальных языках; фото мячей — в «Dersler»
+MS=hero.minute()+[f'<svg viewBox="0 6 140 158" style="background:{_sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{_si}</svg>']
 MIN=''.join(f'<li><div class="stp">{s}</div><div class="mx"><span class="sec">{t}</span><h3>{T[f"m{n}"]}</h3><p>{T[f"m{n}p"]}</p></div></li>' for n,(s,t) in enumerate(zip(MS,('0:15','0:30','0:45','1:00')),1))
 def _g(m):
     u,own=live.guide_href(m[2],'tr')
@@ -140,7 +142,7 @@ R=dict(
  F_roof=im('roof','(max-width:820px) 52vw,640px','','ra'),
  F_sky=im('sky','(max-width:820px) 45vw,420px','','rb'),
  F_four=im('four','(max-width:600px) 230px,420px','fo','c_four'),
- F_l1=im('l1','(max-width:600px) 190px,360px','','c_l1'),
+ F_l1=im('ball','(max-width:600px) 190px,360px','','c_l1'),
  F_l2=im('l2','(max-width:600px) 180px,330px','','c_l2'),
  F_f1=im('f1','(max-width:600px) 240px,480px','','c_f1'),
  F_f2=im('f2','(max-width:600px) 170px,330px','','c_f2'),
