@@ -95,3 +95,22 @@ def test_no_turkish_suffix_after_year():
     # 2026'da, но 2027'de: суффикс зависит от числа, после подставляемого года его не пишем
     src = (ROOT / "src" / "topics.json").read_text(encoding="utf-8")
     assert not re.search(r"\{(price_)?year\}'", src)
+
+
+def test_home_descriptions_price_word_only_in_switch():
+    """Описания 8 главных «Открытки»: слово цены — только внутри [[…]], и только про V7, не рядом с Ларой (Hub 26.12 18:28)."""
+    import ast
+    word = re.compile(r"(price|fiyat|цен|цін|preis|precio|prix|cen[ay])", re.I)
+    src = (ROOT / "src" / "otkrytka" / "tourist" / "tr.py").read_text(encoding="utf-8")
+    line = next(l for l in src.splitlines() if l.startswith("meta=r("))
+    metas = list(ast.literal_eval(line[len("meta=r"):].rstrip(",")))
+    trs = (ROOT / "src" / "otkrytka" / "tr" / "tr.py").read_text(encoding="utf-8")
+    metas.append(re.search(r"meta='([^']*)'", trs).group(1))
+    for m in metas:
+        outside = re.sub(r"\[\[.*?\]\]", "", m)
+        assert not word.search(outside), m
+        inside = " ".join(re.findall(r"\[\[(.*?)\]\]", m))
+        assert inside and "V7" in inside and "Lara" not in inside, m
+    for p in [ROOT / "docs" / "index.html"] + [ROOT / "docs" / l / "index.html" for l in ("tr", "ru", "de", "es", "fr", "uk", "pl")]:
+        d = re.search(r'<meta name="description" content="([^"]*)"', p.read_text(encoding="utf-8")).group(1)
+        assert ("V7" in d and word.search(d)) == bool(build._NEW_PRICE) or not build._NEW_PRICE and not word.search(d), (p, d)

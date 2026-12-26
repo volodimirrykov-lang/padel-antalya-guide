@@ -366,10 +366,10 @@ def _location_node(c):
         if hm:
             node["openingHours"] = f"Mo-Su {hm.group(1)}-{hm.group(2)}"
     if c.get("primary") and c.get("closed_days"):
-        # особые дни (clubs_data closed_days: ["2027-01-01"]) — «закрыто» по schema.org: opens=closes=00:00
+        # особые дни (clubs_data closed_days: {"2027-01-01": {show_from, text}} — тексты строки берёт live.closed_note) — «закрыто» по schema.org: opens=closes=00:00
         node["specialOpeningHoursSpecification"] = [
             {"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"}
-            for d in c["closed_days"]]
+            for d in sorted(c["closed_days"])]
     if c.get("primary"):
         node["priceRange"] = "₺₺"
         node["additionalType"] = "https://schema.org/SportsClub"
@@ -551,16 +551,16 @@ def _two_price_table(pr, ui, lang):
     day, eve, pp, terms = PRICE_PERIODS.get(lang, PRICE_PERIODS["en"])
     court = PRICE_COURT.get(lang, PRICE_COURT["en"])
     # крупно — с человека, ниже — корт (владелец 25.12 20:57)
-    cell = lambda k: (f'<td style="padding:7px 6px"><strong>{pr[k + "_pp"]} TL {pp}</strong>'
-                      f'<br><span style="color:#555">{pr[k]} TL {court}</span></td>')
-    rows = "".join(f'<tr><td style="padding:7px 6px">{label}</td>{cell(k + "_day")}{cell(k)}</tr>'
+    cell = lambda k: (f'<td><strong>{pr[k + "_pp"]} TL {pp}</strong>'
+                      f'<br><span>{pr[k]} TL {court}</span></td>')
+    rows = "".join(f'<tr><td>{label}</td>{cell(k + "_day")}{cell(k)}</tr>'
                    for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")))
-    return (f'<h2 style="margin-top:6px">{ui["cap"]}</h2>'
-            f'<table style="width:100%;border-collapse:collapse;margin:10px 0 6px">'
-            f'<thead><tr style="text-align:left;border-bottom:2px solid #ddd">'
-            f'<th style="padding:8px 6px">{ui["dur"]}</th><th style="padding:8px 6px;white-space:normal">{day}</th>'
-            f'<th style="padding:8px 6px;white-space:normal">{eve}</th></tr></thead><tbody>' + rows +
-            f'</tbody></table><p style="color:#555;font-size:14px">{terms.format(d=pr["valid_from"])} {ui["note"]}</p>')
+    return (f'<h2>{ui["cap"]}</h2>'
+            f'<table>'
+            f'<thead><tr>'
+            f'<th>{ui["dur"]}</th><th>{day}</th>'
+            f'<th>{eve}</th></tr></thead><tbody>' + rows +
+            f'</tbody></table><p>{terms.format(d=pr["valid_from"])} {ui["note"]}</p>')
 
 
 def price_table(lang):
@@ -575,99 +575,37 @@ def price_table(lang):
         return _two_price_table(pr, ui, lang)
     rows = ""
     for label, k in zip(ui["rows"], ("court_60", "court_90", "court_120")):
-        rows += (f'<tr><td style="padding:7px 6px">{label}</td>'
-                 f'<td style="padding:7px 6px"><strong>{pr[k + "_pp"]} TL</strong></td>'
-                 f'<td style="padding:7px 6px">{pr[k]} TL</td></tr>')
-    return (f'<h2 style="margin-top:6px">{ui["cap"]}</h2>'
-            f'<table style="width:100%;border-collapse:collapse;margin:10px 0 6px">'
-            f'<thead><tr style="text-align:left;border-bottom:2px solid #ddd">'
-            f'<th style="padding:8px 6px">{ui["dur"]}</th><th style="padding:8px 6px">{ui["pp"]}</th>'
-            f'<th style="padding:8px 6px">{ui["court"]}</th></tr></thead><tbody>' + rows +
-            f'</tbody></table><p style="color:#555;font-size:14px">{ui["note"]}</p>')
+        rows += (f'<tr><td>{label}</td>'
+                 f'<td><strong>{pr[k + "_pp"]} TL</strong></td>'
+                 f'<td>{pr[k]} TL</td></tr>')
+    return (f'<h2>{ui["cap"]}</h2>'
+            f'<table>'
+            f'<thead><tr>'
+            f'<th>{ui["dur"]}</th><th>{ui["pp"]}</th>'
+            f'<th>{ui["court"]}</th></tr></thead><tbody>' + rows +
+            f'</tbody></table><p>{ui["note"]}</p>')
+
+
+def topic_facts(topic, lang="en"):
+    """Тексты темы на языке lang с подставленными фактами из registry."""
+    t = topic if lang == "en" else topic[lang]
+    return {**t, "intro": _fill_facts(t["intro"]),
+            # страница цен: описание для Google с суммой с человека из реестра (владелец 25.12 20:57)
+            "desc": (topic["slug"] == "padel-court-prices-antalya" and per_person.desc(
+                lang, next(c for c in CLUBS if c.get("primary")).get("pricing"))) or t["desc"],
+            "faqs": [[_fill_facts(q), _fill_facts(a)] for q, a in t["faqs"]]}
 
 
 def render_topic(topic, lang="en"):
-    """Topic-страница (FAQPage schema). lang="en" — корень /slug/, иначе /<lang>/<slug>/ c hreflang-связкой всех вариантов."""
+    """Topic-страница (FAQPage schema). lang="en" — корень /slug/, иначе /<lang>/<slug>/ c hreflang-связкой всех вариантов.
+    Вид — «Открытка» (src/otkrytka/inner/temy.py), тексты и факты — отсюда."""
+    sys.path[:0] = [p for p in [str(Path(__file__).parent / "otkrytka" / "inner")] if p not in sys.path]
+    import temy  # здесь, а не сверху: temy сам берёт тексты из build
     slug = topic["slug"]
-    t = topic if lang == "en" else topic[lang]
-    t = {**t, "intro": _fill_facts(t["intro"]),
-         # страница цен: описание для Google с суммой с человека из реестра (владелец 25.12 20:57)
-         "desc": (slug == "padel-court-prices-antalya" and per_person.desc(
-             lang, next(c for c in CLUBS if c.get("primary")).get("pricing"))) or t["desc"],
-         "faqs": [[_fill_facts(q), _fill_facts(a)] for q, a in t["faqs"]]}
-    ui = TOPIC_UI[lang]
-    canonical = f"{BASE}/{slug}/" if lang == "en" else f"{BASE}/{lang}/{slug}/"
-    variants = [("en", f"{BASE}/{slug}/")] + [(L, f"{BASE}/{L}/{slug}/") for L in TOPIC_LANGS if L in topic]
-    hreflang = "".join(f'<link rel="alternate" hreflang="{L}" href="{u}">' for L, u in variants)
-    hreflang += f'<link rel="alternate" hreflang="x-default" href="{BASE}/{slug}/">'
-    faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
-                  "mainEntity": [{"@type": "Question", "name": q,
-                                  "acceptedAnswer": {"@type": "Answer", "text": a}}
-                                 for q, a in t["faqs"]]}
-    # entity-нода V7 только на КОНВЕРСИОННЫХ страницах (V7-специфичный wa_code),
-    # не на нейтральных гайдах (HUB-GUIDE) — там single-business schema = ложный сигнал
-    v7_schema = ""
-    if topic.get("wa_code", "HUB-GUIDE") != "HUB-GUIDE":
-        v7_node = {"@context": "https://schema.org", **_location_node(next(c for c in CLUBS if c.get("primary")))}
-        v7_schema = f'\n<script type="application/ld+json">{json.dumps(v7_node, ensure_ascii=False)}</script>'
-    faq_html = "".join(
-        f'<details class="card"><summary><strong>{esc(q)}</strong></summary>'
-        f'<p style="margin-top:8px">{esc(a)}</p></details>'
-        for q, a in t["faqs"])
-    lang_switch = " · ".join(f'<a href="{u}">{L.upper()}</a>' for L, u in variants if L != lang)
-    see_full = ui["see"].format(home=f"{BASE}{ui['back_url']}")
-    # перелинковка topic↔topic: полная сетка, чтобы краулер доходил до любой страницы за 2 клика от главной
-    _rel = topic_links(lang, exclude_slug=slug)
-    topic_nav_related = (
-        f'<h2 style="margin-top:34px">{esc(NAV_UI.get(lang, NAV_UI["en"])[0])}</h2>'
-        f'<ul style="padding-left:20px;margin:10px 0 0">'
-        + "".join(f'<li style="margin:7px 0"><a href="{u}">{esc(label)}</a></li>' for u, label, _ in _rel)
-        + "</ul>") if _rel else ""
-    html = f"""<!DOCTYPE html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(t['title'])}</title>
-<meta name="description" content="{esc(t['desc'])}">
-<link rel="canonical" href="{canonical}">
-{hreflang}
-<meta property="og:title" content="{esc(t['title'])}">
-<meta property="og:type" content="article">
-<meta property="og:url" content="{canonical}">
-<meta property="og:image" content="https://padelantalya.org/og-banner.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:description" content="{esc(t['desc'])}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://padelantalya.org/og-banner.png">
-<meta name="robots" content="index,follow">
-<script type="application/ld+json">{json.dumps(faq_schema, ensure_ascii=False)}</script>{v7_schema}
-<style>{CSS}
-details summary{{cursor:pointer;font-size:15px}}details{{padding:14px 18px}}</style>
-</head>
-<body>
-<header><div class="wrap">
-  {disclosure_html(lang)}
-  <h1>{esc(t['h1'])}</h1>
-  <p>{esc(t['intro'])}</p>
-  <div class="langs"><a href="{BASE}{ui['back_url']}">{ui['back']}</a> · {lang_switch}</div>
-</div></header>
-<main class="wrap">
-{price_table(lang) if slug == "padel-court-prices-antalya" else ""}
-<p style="margin:4px 0 14px"><a href="{wa_link(lang, topic.get('wa_code', 'HUB-GUIDE'))}" rel="nofollow" style="display:inline-block;background:#0aBaB5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">{ui['wa']}</a></p>
-{faq_html}
-{topic_nav_related}
-<p style="color:#5b6b78;font-size:13px;margin-top:20px">{see_full}</p>
-</main>
-<footer class="wrap">{ui['footer'].replace('{d}', DATE)}</footer>
-</body>
-</html>
-"""
     d = (DOCS / slug) if lang == "en" else (DOCS / lang / slug)
     d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(html)
-    return canonical
+    (d / "index.html").write_text(temy.render_inner(topic, lang), encoding="utf-8")
+    return f"{BASE}/{slug}/" if lang == "en" else f"{BASE}/{lang}/{slug}/"
 
 
 
@@ -678,7 +616,7 @@ LASTMOD_FILE = Path(__file__).parent / "sitemap_lastmod.json"
 # Codex 26.12 (#126670): вшитые шрифты пересобираются при каждой сборке (TTFont пишет время) — не содержимое;
 # немецкий штамп «Stand: 26.12., 17:41» — с точкой после месяца.
 _VOLATILE = re.compile(r"data:[\w.+/-]*(?:;[\w.+-]+=[^;,\s]*)*;base64,[A-Za-z0-9+/=]+"
-                       r"|20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d\.?,? \d\d:\d\d\b|_20\d\d-\d\d-\d\d")
+                       r"|20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d\.?,? \d\d:\d\d\b|\b\d\d\.\d\d\.\d\d\b|_20\d\d-\d\d-\d\d")  # + штемпель внутренних «26.12.26» (Codex #126726)
 
 
 def page_fingerprint(html):
@@ -715,18 +653,20 @@ def main():
     urls = []
     for code, path, native in LANGS:
         urls.append(render(code, path, native))
-    subprocess.run([sys.executable, str(Path(__file__).parent / "otkrytka" / "build_home.py"), str(DOCS), "--release"],
-                   check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
     # topic-страницы под discovery-запросы (ChatGPT/Bing gap)
     try:
         topics = load_topics()
-        for tp in topics:
-            urls.append(render_topic(tp))
-            for L in TOPIC_LANGS:
-                if L in tp:
-                    urls.append(render_topic(tp, lang=L))
     except FileNotFoundError:
-        pass
+        topics = []
+    # сборка тем вне try: без temy.css/obolochka.css/рисунка — падение, а не 12 адресов в карте вместо 104 (CTO 26.12)
+    for tp in topics:
+        urls.append(render_topic(tp))
+        for L in TOPIC_LANGS:
+            if L in tp:
+                urls.append(render_topic(tp, lang=L))
+    # главные — после тем: рукописный шрифт в docs/otk урезается до знаков всех собранных страниц
+    subprocess.run([sys.executable, str(Path(__file__).parent / "otkrytka" / "build_home.py"), str(DOCS), "--release"],
+                   check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
     # автостраница турниров (src/tournaments_page.py, крон 3р/день) — в sitemap и llms.txt,
     # чтобы Google и AI-краулеры её находили; сама страница здесь НЕ собирается
     urls += [f"{BASE}/{p}tournaments-antalya-this-week/" for p in ("", "tr/", "ru/", "uk/")]

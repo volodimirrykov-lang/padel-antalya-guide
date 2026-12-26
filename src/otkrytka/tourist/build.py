@@ -17,6 +17,8 @@ for i,d in enumerate(days): T[f'd{i}']={l:live.day_names([d],l)[d] for l in live
 T['upd']={l:live.updated(GEN,l) for l in live.LG}
 TODAY=dt.date.today().strftime('%d.%m.%Y')
 for l in live.LG: T['foot'][l]=re.sub(r'\d\d\.\d\d\.20\d\d',live.FACTS_CHECKED,T['foot'][l])
+# «цены» в описании — в [[…]], появляются только с новой ценой (Hub 26.12 18:28), как в заголовках тем
+for l in live.LG: T['meta'][l]=live._gb.with_year(T['meta'][l])
 for l in live.LG:
     if live.closed_note(l): T['hrs'][l]+='. '+live.closed_note(l)  # textContent при смене языка — без тегов
 PR=live.prices();LES=live.lesson_price()
@@ -24,7 +26,7 @@ ocenka.apply(T,LES)
 def st(g,full=True):
     if g['free']==0: return f'<span class="st" data-i="full">{RU("full")}</span>'
     if not re.search(r'\d',g['label']): return f'<span class="f" data-i="some">{RU("some")}</span>'
-    return f'<span class="f" data-n="{g["free"]}">{RU("free").replace("{n}",str(g["free"]))}</span>'
+    return f'<span class="f" data-n="{g["free"]}">{RU("free1") if g["free"]==1 else RU("free").replace("{n}",str(g["free"]))}</span>'
 def im(k,sizes,cls='',st='',cap='',lazy=True,fig=True):
     b,s=[Image.open(f'img/{k}{n}.webp').size for n in('','-s')]
     al=f'alt="{RU("a_"+k)}" data-a="a_{k}"' if 'a_'+k in T else 'alt="V7 Padel Antalya"'

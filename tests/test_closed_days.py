@@ -22,3 +22,20 @@ def test_jsonld_special_hours():
     assert n["openingHours"] == "Mo-Su 08:00-23:30"
     assert n["specialOpeningHoursSpecification"] == [{"@type": "OpeningHoursSpecification", "validFrom": "2027-01-01",
                                                      "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00"}]
+
+
+def test_closed_line_not_on_topic_pages(monkeypatch):
+    """Строка «закрыто» — на главных и турнирах; на темах нет: их пишет только полная сборка (Hub 26.12 18:15)."""
+    sys.path.insert(0, str(ROOT / "src" / "otkrytka" / "inner"))
+    import obolochka as ob
+    monkeypatch.setenv("OTK_TODAY", "2026-12-30")
+    assert "Closed on 1 January." in ob.podval("en")
+    assert "Closed on 1 January." not in ob.podval("en", data=False, zakryto=False)
+    assert "Closed on 1 January." not in ob.adres("en", zakryto=False)
+    src = (ROOT / "src" / "otkrytka" / "inner" / "temy.py").read_text()
+    assert src.count("zakryto=False") >= 2
+
+
+def test_closed_days_one_place():
+    v7 = next(c for c in json.loads((ROOT / "src" / "clubs_data.json").read_text())["clubs"] if c.get("primary"))
+    assert live.CLOSED == v7["closed_days"] and "2027-01-01" in live.CLOSED

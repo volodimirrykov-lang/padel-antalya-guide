@@ -27,12 +27,9 @@ import datetime as dt
 import json
 import re
 import sys
-import urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build import CSS, esc  # тот же стиль, что у всего сайта
-from disclosure import disclosure_html  # sezon-3m-06 Э5
 
 BASE = "https://padelantalya.org"
 DOCS = Path(__file__).parent.parent / "docs"
@@ -40,7 +37,6 @@ SNAP = Path.home() / "projects" / "v7padel-site" / "data" / "tournaments" / "sna
 CLUBS = json.load(open(Path(__file__).parent / "clubs_data.json"))
 CLUBS = CLUBS.get("clubs") or CLUBS
 V7 = next(c for c in (CLUBS if isinstance(CLUBS, list) else CLUBS.values()) if c.get("primary"))
-WA_PHONE = V7.get("phone", "").replace(" ", "").replace("+", "")
 ANTALYA = dt.timezone(dt.timedelta(hours=3))
 MAX_SNAPSHOT_AGE_H = 6
 SLUG = "tournaments-antalya-this-week"
@@ -58,7 +54,7 @@ L10N = {
            "cta": "Ask about a tournament on WhatsApp",
            "wa_text": "Hi! I'm interested in a padel tournament in Antalya this week",
            "asof": "As of", "none": "No events scheduled for the next 7 days — new tournaments are announced weekly.",
-           "how": "How to join", "how_text": "Spots are limited and the number differs by event. Tap «Sign up» to register in the racket.id app, where free spots are live, or message the club on WhatsApp — staff speak English, Turkish, Russian and Ukrainian.",
+           "how": "How to join", "how_text": "Spots are limited and the number differs by event. Tap «Sign up» to register in the racket.id app, where free spots are live, or message the club on WhatsApp — staff speak Turkish, English, Russian and Ukrainian.",
            "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]},
     "tr": {"path": "tr/", "title": "Antalya padel turnuvaları bu hafta — canlı program",
            "desc": "Antalya'da bu haftaki padel turnuvaları, americano ve ranked oyunların canlı programı — V7 Padel Konyaaltı: günler, saatler ve kayıt durumu.",
@@ -80,7 +76,7 @@ L10N = {
            "cta": "Спросить про турнир в WhatsApp",
            "wa_text": "Здравствуйте! Интересует падел-турнир в Анталье на этой неделе",
            "asof": "Данные на", "none": "На ближайшие 7 дней событий не запланировано — новые турниры анонсируются еженедельно.",
-           "how": "Как участвовать", "how_text": "Мест немного, и у каждого события их число своё. Кнопка «Записаться» ведёт в приложение racket.id — там свободные места видны вживую. Или напишите клубу в WhatsApp — персонал говорит по-русски, по-английски и по-турецки.",
+           "how": "Как участвовать", "how_text": "Мест немного, и у каждого события их число своё. Кнопка «Записаться» ведёт в приложение racket.id — там свободные места видны вживую. Или напишите клубу в WhatsApp — персонал говорит по-турецки, по-английски, по-русски и по-украински.",
            "days": ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]},
     "uk": {"path": "uk/", "title": "Турніри з паделу в Анталії цього тижня — живий розклад",
            "desc": "Живий розклад падел-турнірів, американо та ranked-ігор в Анталії цього тижня — V7 Padel (Коньяалти): дні, час і статус запису.",
@@ -91,7 +87,7 @@ L10N = {
            "cta": "Запитати про турнір у WhatsApp",
            "wa_text": "Вітаю! Цікавить падел-турнір в Анталії цього тижня",
            "asof": "Дані станом на", "none": "На найближчі 7 днів подій не заплановано — нові турніри анонсуються щотижня.",
-           "how": "Як взяти участь", "how_text": "Місць небагато, і в кожної події їхня кількість своя. Кнопка «Записатися» веде в застосунок racket.id — там вільні місця видно наживо. Або напишіть клубу у WhatsApp — персонал говорить українською, англійською та турецькою.",
+           "how": "Як взяти участь", "how_text": "Місць небагато, і в кожної події їхня кількість своя. Кнопка «Записатися» веде в застосунок racket.id — там вільні місця видно наживо. Або напишіть клубу у WhatsApp — персонал говорить турецькою, англійською, російською та українською.",
            "days": ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота", "Неділя"]},
 }
 
@@ -135,72 +131,11 @@ def event_schema(events):
     return {"@context": "https://schema.org", "@graph": nodes}
 
 
-BTN = ("display:inline-block;padding:8px 14px;border-radius:8px;text-decoration:none;"
-       "font-weight:700;font-size:14px")
-
-
-def _buttons(t, e, wa):
-    """«Записаться» (или «Лист ожидания», если мест нет) — на страницу события racket.id; WhatsApp вторым."""
-    out = '<span style="display:flex;gap:8px;flex-wrap:wrap">'
-    if e["link"]:
-        label = t["waitlist"] if e["full"] else t["signup"]
-        out += (f'<a href="{esc(e["link"])}" rel="nofollow" style="{BTN};background:#0aBaB5;color:#fff">'
-                f'{esc(label)}</a>')
-    out += (f'<a href="{wa}" rel="nofollow" style="{BTN};border:1px solid #0aBaB5;color:#0a7a77">'
-            f'{esc(t["wa_short"])}</a></span>')
-    return out
-
-
 def render(lang, events, gen):
-    t = L10N[lang]
-    now = dt.datetime.now(ANTALYA)
-    url = f"{BASE}/{t['path']}{SLUG}/"
-    hreflang = "".join(
-        f'<link rel="alternate" hreflang="{L}" href="{BASE}/{v["path"]}{SLUG}/">'
-        for L, v in L10N.items()) + f'<link rel="alternate" hreflang="x-default" href="{BASE}/{SLUG}/">'
-    wa = f"https://wa.me/{WA_PHONE}?text={urllib.parse.quote(t['wa_text'] + ' [HUB-TURNUVA]')}"
-    rows = ""
-    day = None
-    for e in events:
-        dlabel = f"{t['days'][e['start'].weekday()]} {e['start'].strftime('%d.%m')}"
-        if dlabel != day:
-            rows += f'<h2 style="margin:26px 0 6px">{esc(dlabel)}</h2>'
-            day = dlabel
-        status = status_text(e, t)
-        badge = ("background:#fde8e8;color:#8a1f1f" if e["full"]
-                 else "background:#e7f6ef;color:#116149")
-        rows += (f'<div class="card" style="display:flex;justify-content:space-between;'
-                 f'gap:12px;align-items:center;flex-wrap:wrap">'
-                 f'<div><strong>{esc(e["title"])}</strong><br>'
-                 f'<span style="color:#555">{e["start"].strftime("%H:%M")}'
-                 + (f'–{esc(e["end"])}' if e["end"] else "") + "</span></div>"
-                 f'<span style="{badge};padding:5px 12px;border-radius:14px;'
-                 f'font-size:13px;font-weight:700">{esc(status)}</span>'
-                 + _buttons(t, e, wa) + '</div>')
-    if not events:
-        rows = f'<p>{esc(t["none"])}</p>'
-    schema = json.dumps(event_schema(events), ensure_ascii=False)
-    lang_switch = " · ".join(f'<a href="{BASE}/{v["path"]}{SLUG}/">{L.upper()}</a>'
-                             for L, v in L10N.items() if L != lang)
-    return url, f"""<!DOCTYPE html>
-<html lang="{lang}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(t['title'])}</title>
-<meta name="description" content="{esc(t['desc'])}">
-<link rel="canonical" href="{url}">{hreflang}
-<script type="application/ld+json">{schema}</script>
-<style>{CSS}</style></head><body>
-<main style="max-width:760px;margin:0 auto;padding:24px 18px">
-{disclosure_html(lang)}
-<p style="font-size:13px"><a href="{BASE}/{t['path'] or ''}">← padelantalya.org</a> · {lang_switch}</p>
-<h1>{esc(t['h1'])}</h1>
-<p style="color:#555;font-size:14px">{t['asof']}: {now.strftime('%d.%m.%Y %H:%M')} (UTC+3)</p>
-<p>{esc(t['intro'])}</p>
-{rows}
-<h2 style="margin-top:30px">{esc(t['how'])}</h2>
-<p>{esc(t['how_text'])}</p>
-<p style="margin:4px 0 14px"><a href="{wa}" rel="nofollow" style="display:inline-block;background:#0aBaB5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700">{esc(t['cta'])}</a></p>
-</main></body></html>"""
+    """(адрес, html). Вид — «Открытка» (src/otkrytka/inner/turniry.py), тексты и события — отсюда."""
+    sys.path[:0] = [p for p in [str(Path(__file__).parent / "otkrytka" / "inner")] if p not in sys.path]
+    import turniry  # здесь, а не сверху: turniry сам берёт тексты отсюда
+    return turniry.render(lang, events, gen)
 
 
 def status_text(e, t):

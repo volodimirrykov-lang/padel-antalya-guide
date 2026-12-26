@@ -66,9 +66,21 @@
     65000,
     109000
    ],
-   "closed_days": [
-    "2027-01-01"
-   ]
+   "closed_days": {
+    "2027-01-01": {
+     "show_from": "2026-12-28",
+     "text": {
+      "en": "Closed on 1 January.",
+      "tr": "1 Ocak'ta kapalıyız.",
+      "ru": "1 января клуб закрыт.",
+      "de": "Am 1. Januar geschlossen.",
+      "es": "Cerrado el 1 de enero.",
+      "fr": "Fermé le 1er janvier.",
+      "uk": "1 січня клуб зачинено.",
+      "pl": "1 stycznia nieczynne."
+     }
+    }
+   }
   },
   {
    "name": "Lara Padel Club",

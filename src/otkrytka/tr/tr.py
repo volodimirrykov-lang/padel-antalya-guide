@@ -1,7 +1,7 @@
 """Тексты турецкой главной. Обращение «sen» везде. Остальные языки живут на туристической странице d/56."""
 T=dict(
 title='Antalya’da padel 2027: kulüpler, kortlar, turnuvalar',  # predvypusk п.159
-meta='Antalya’da padel 2027: Konyaaltı ve Lara’daki kulüpler, bu haftanın akşam ve hafta sonu oyunları, ilk ders; ekibin yoksa oyuna nasıl katılırsın.',
+meta='Antalya’da padel 2027: Konyaaltı ve Lara’daki kulüpler, bu haftanın akşam ve hafta sonu oyunları, ilk ders; ekibin yoksa oyuna nasıl katılırsın.[[ V7’de kort fiyatları.]]',
 sub='şehrin padel rehberi',tour='Turnuvalar',first='İlk kez',price='Fiyat',clubs='Kulüpler',les='Dersler',gds='Rehber',
 city_='Antalya’da padel',h1='İş çıkışı kortta buluşalım',
 lead='Bilgisayarı kapat, gel. Nerede oynanır, kort kaç para, yanında kimse yoksa oyuna nasıl girersin: hepsi burada.',

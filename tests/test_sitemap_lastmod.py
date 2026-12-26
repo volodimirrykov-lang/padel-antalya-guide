@@ -26,10 +26,14 @@ def test_lastmod_follows_content(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "lm.json").read_text())[u][1] == "2026-12-28"
 
 
-def test_sitemap_dates_not_all_today():
+def test_sitemap_dates_match_store():
+    """Дата каждой страницы в sitemap — из хранилища отпечатков, а не день сборки (одинаковые даты допустимы,
+    если страницы правда менялись в один день — например, выпуск нового вида всех внутренних)."""
+    import re
     sm = (ROOT / "docs" / "sitemap.xml").read_text()
-    assert sm.count("<lastmod>") > 50
-    assert len(set(__import__("re").findall(r"<lastmod>([^<]+)", sm))) > 1
+    store = json.loads((ROOT / "src" / "sitemap_lastmod.json").read_text())
+    pairs = re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", sm)
+    assert len(pairs) > 50 and all(store[u][1] == d for u, d in pairs)
 
 
 def test_fingerprint_ignores_fonts_and_german_stamp():
@@ -37,3 +41,20 @@ def test_fingerprint_ignores_fonts_and_german_stamp():
     c = '<style>@font-face{src:url(data:font/woff2;base64,ZZZZ+qq/9=)}</style><p>Stand: 27.12., 07:05</p><p>x</p>'
     assert b.page_fingerprint(a) == b.page_fingerprint(c)
     assert b.page_fingerprint(a) != b.page_fingerprint(a.replace("<p>x</p>", "<p>y</p>"))
+
+
+def test_fingerprint_ignores_postmark_date():
+    """Штемпель внутренних страниц — дата сборки «26.12.26» (Codex #126726)."""
+    a = '<svg class="pm"><text>26.12.26</text></svg><p>текст</p>'
+    assert b.page_fingerprint(a) == b.page_fingerprint(a.replace("26.12.26", "27.12.26"))
+
+
+def test_inner_facts_date_is_checked_date_not_build_date():
+    """«Факты проверены» на страницах тем — дата сверки (live.FACTS_CHECKED), не день сборки."""
+    import re
+    sys.path.insert(0, str(ROOT / "src" / "otkrytka"))
+    import live
+    for p in (ROOT / "docs").rglob("index.html"):
+        m = re.search(r'<p class="fc">.*?<span class="nw">([^<]+)</span>', p.read_text(encoding="utf-8"))
+        if m:
+            assert m.group(1) == live.FACTS_CHECKED, p
