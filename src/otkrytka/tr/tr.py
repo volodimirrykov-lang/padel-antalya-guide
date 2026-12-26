@@ -36,7 +36,7 @@ foot='Bu rehberi V7 Padel Antalya ekibi hazırlıyor. Kendi kulübümüzü “bi
 w0='Merhaba! Antalya’da padel oynamak istiyorum.',w1='Merhaba! Tek başımayım, açık oyuna katılmak istiyorum. Seviyem: ',w2='Merhaba! Padel dersi almak istiyorum. Bana uyan gün ve saat: ',w3='Merhaba! Kort ayırtmak istiyorum. Gün ve saat: ',w4='Merhaba! Hiç padel oynamadım, ilk dersimi ayarlamak istiyorum. Bana uyan gün ve saat: ',
 a_s1='Kırmızı tişörtlü, sırt çantalı bir kadın gülümseyerek kortlara yürüyor',a_s2='Akşam ışıklarında topu karşılayan bir oyuncu',a_s3='Kortta raketleriyle poz veren iki kadın',
 a_t1='Akşam file başında toplanan oyuncular',a_t2='Projektörlerin altında raketinde top sektiren bir adam',a_t3='Kort kenarında raketiyle oturan, açık renk kapüşonlu bir kadın',
-a_ball='Top sepetinden top alan bir el',a_one='Raketleriyle yan yana duran altı oyuncu',a_club='V7 Padel Antalya’nın girişi',a_roof='Çatı altındaki kortta smaç vuran oyuncu ve partneri',a_sky='Açık kortta raketini kaldırmış, topu bekleyen beyaz elbiseli bir oyuncu',
+a_ball='Top sepetinden top alan bir el',a_one='Kortta raketleriyle yan yana iki kadın',a_club='V7 Padel Antalya’nın girişi',a_roof='Çatı altındaki kortta smaç vuran oyuncu ve partneri',a_sky='Açık kortta raketini kaldırmış, topu bekleyen beyaz elbiseli bir oyuncu',
 a_four='File önünde beşlik çakan dört oyuncu',a_l1='Gülümseyerek servisi bekleyen mavi gözlüklü kadın',a_l2='Topu karşılamaya hazır, siyah şapkalı bir adam',a_f1='Akşam kort kenarında şezlonglarda sohbet eden arkadaşlar',a_f2='Kahve masasında gülümseyen bir kadın')
 DAY={'2026-12-26':'Cumartesi','2026-12-27':'Pazar','2026-12-28':'Pazartesi','2026-12-29':'Salı','2026-12-30':'Çarşamba'}
 LG=['en','tr','ru','de','es','fr','uk','pl']
