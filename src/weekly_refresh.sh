@@ -4,6 +4,8 @@
 # Freshness-сигнал для LLM/поисковиков: страницы всегда «этой недели».
 # Cron: вторник 09:00 местного (после понедельничного прогона ai-visibility трекера).
 set -e
+# у cron PATH=/usr/bin:/bin — без этого хук молча пропускает gitleaks и pd-gate
+export PATH="$HOME/bin:/usr/local/bin:$PATH"
 cd "$(dirname "$0")"
 
 python3 sync_registry.py
@@ -17,11 +19,11 @@ python3 build.py
 cd ..
 if ! git diff --quiet docs/ src/; then
     git add -A
-    # --no-verify обходит хук SSoT из ~/bin (пока он считает цену реестра хардкодом); проверки гида
-    # гоняем явно — номера и суммы, при ошибке set -e останавливает выкладку (Codex 25.12, #12)
+    # Хуки коммита работают (27.12: --no-verify снят — хук SSoT больше не путает цену реестра с хардкодом;
+    # проверено на пересборке турниров и недельной). Проверки гида гоняем и явно: понятная ошибка до коммита.
     python3 src/check_phones.py --staged
     python3 src/check_prices.py --staged
-    git commit --no-verify -q -m "weekly refresh: registry-sync + rebuild (lastmod $TODAY)"
+    git commit -q -m "weekly refresh: registry-sync + rebuild (lastmod $TODAY)"
     git push -q
     # IndexNow: уведомить Bing обо ВСЕХ URL сайта (было 4 захардкоженных — остальные
     # 37 страниц сигнала не получали; 25.07 выяснилось, что Google их вообще не знал)
