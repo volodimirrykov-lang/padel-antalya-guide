@@ -93,3 +93,27 @@ def rel(src, dst):
     """Ссылка между главными по относительному пути: работает и на проверочном адресе."""
     up = "" if src == "en" else "../"
     return up + PREFIX[dst] if PREFIX[dst] or up else "./"
+
+
+import build as _gb  # noqa: E402  разметка клубов и og — та же, что у действующей главной (правка 9)
+CLUB = next(c for c in _gb.CLUBS if c.get("primary"))
+MAPS = "https://www.google.com/maps/search/?api=1&query=" + __import__("urllib.parse").parse.quote_plus("V7 Padel Antalya, " + CLUB["address"])  # точной ссылки на карточку ещё нет (факт у клуба)
+
+
+def head_extra(lang, title, desc, h1):
+    """og и JSON-LD (Article + ItemList клубов) как на действующей главной гида."""
+    from html import escape as e
+    u = page_url(lang)
+    og = (f'<meta property="og:title" content="{e(title)}"><meta property="og:type" content="website"><meta property="og:url" content="{u}">'
+          '<meta property="og:image" content="https://padelantalya.org/og-banner.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+          f'<meta property="og:description" content="{e(desc)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://padelantalya.org/og-banner.png">')
+    return og + _gb.schema_jsonld({"h1": h1}).replace("\n", "")
+
+
+def contact_line():
+    """Подвал (правка 4): адрес, телефон ссылкой tel:, Instagram — из clubs_data, как в гиде."""
+    tel = "+" + WA_PHONE
+    ph = re.sub(r"(\+90) (\d{3}) (\d{3}) (\d{2})(\d{2})", r"\1 \2 \3 \4 \5", CLUB["phone"])
+    ig = CLUB["instagram"]
+    return (f'V7 Padel Antalya · {CLUB["address"]} · <a href="tel:{tel}">{ph}</a> · '
+            f'<a href="https://www.instagram.com/{ig}/">@{ig}</a>')

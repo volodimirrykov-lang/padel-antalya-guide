@@ -5,6 +5,8 @@ LANG,OUT,AP=sys.argv[1],sys.argv[2],sys.argv[3]  # язык, файл, путь 
 from urllib.parse import quote
 from map import *
 from tr import T,LG,DAY
+import pravki
+pravki.apply(T)
 from ph import P as PH
 from PIL import Image
 RU=lambda k:T[k][LANG]
@@ -29,12 +31,26 @@ def im(k,sizes,cls='',st='',cap='',lazy=True,fig=True):
     if not fig: return i
     return f'<figure class="print {cls}" style="{st}">{i}'+(f'<figcaption data-i="{cap}">{RU(cap)}</figcaption>' if cap else '')+'</figure>'
 tk=near=nx=''
-f0=next((i for i,g in enumerate(G) if g['free']),0);G and G.insert(0,G.pop(f0))  # первым ближайший турнир с местами
+# 3: сначала игры с местами строго по времени, потом заполненные строго по времени
+G=[g for g in G if g['free']]+[g for g in G if not g['free']]
+VIS={id(g) for g in [g for g in G if g['free']][:3]+[g for g in G if not g['free']][:1]}  # на телефоне: три с местами и одна заполненная
+HID=len(G)-len(VIS)
+def rule(t):
+    t=t.upper()
+    if 'MEXICANO' in t: return 'r_mex'
+    if 'PAIR AMERICANO' in t: return 'r_pair'
+    if 'RANKED' in t and '1100+' in t: return 'r_rk2'
+    if 'RANKED' in t and 'TO 1100' in t: return 'r_rk1'
+    if 'LADY' in t: return 'r_lady'
+    if 'ALL LEVELS' in t: return 'r_all'
+# 1: в билет первого экрана — ближайшая ALL LEVELS с местами, иначе ближайшая с местами
+NX=next((g for g in G if g['free'] and 'ALL LEVELS' in g['title']),None);NXK='nxt'
+if NX is None: NX=next((g for g in G if g['free']),None);NXK='nxt_any'
 for g in G:
     i=days.index(g['date']);x=g['free']==0;k='wait' if x else 'join';dm='.'.join(g['date'].split('-')[:0:-1]);ti=g['title'].replace("'",'’')
-    tk+=f'<li><a class="tkt{" x" if x else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b data-i="d{i}">{RU(f"d{i}")}</b>{dm}</span><span class="w"><time>{g["from"]}–{g["to"]}</time><strong>{ti}</strong></span></span><span class="s">{st(g)}<span class="j" data-i="{k}">{RU(k)}</span></span></a></li>'
-    if not x and not nx:
-        nx=f'<a class="nx" href="{g["url"]}"><span><small data-i="nxt">{RU("nxt")}</small><b><span data-i="d{i}">{RU(f"d{i}")}</span> {dm}, {g["from"]}</b><span class="t">{ti}</span></span><span class="j" data-i="join">{RU("join")}</span></a>'
+    tk+=f'<li{" class=m" if id(g) in VIS else ""}><a class="tkt{" x" if x else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b data-i="d{i}">{RU(f"d{i}")}</b>{dm}</span><span class="w"><time>{g["from"]}–{g["to"]}</time><strong>{ti}</strong>{f'<small class="rl" data-i="{rule(ti)}">{RU(rule(ti))}</small>' if rule(ti) else ''}</span></span><span class="s">{st(g)}<span class="j" data-i="{k}">{RU(k)}</span></span></a></li>'
+    if g is NX:
+        nx=f'<a class="nx" href="{g["url"]}"><span><small data-i="{NXK}">{RU(NXK)}</small><b><span data-i="d{i}">{RU(f"d{i}")}</span> {dm}, {g["from"]}</b><span class="t">{ti}</span></span><span class="j" data-i="join">{RU("join")}</span></a>'
     if 'ALL LEVELS' in g['title'] and g['free'] and near.count('<a')<3:
         near+=f'<a href="{g["url"]}"><b><span data-i="d{i}">{RU(f"d{i}")}</span> {g["from"]}</b><span>{ti}</span>{st(g).replace("span","i").replace(chr(34)+"f"+chr(34),chr(34)*2)}</a>'
 SL=['padel-rules-how-to-play','padel-vs-tennis','what-is-padel','padel-racket-ball-guide','kids-padel-antalya','indoor-padel-antalya','padel-lara-antalya','padel-belek','padel-kemer','padel-side','konyaalti-padel-kortlari','padel-in-turkey']
@@ -88,13 +104,15 @@ PHS=dict(
  F_f1=im('f1','(max-width:600px) 330px,500px','','','c_cof'),
  F_f2=im('f2','(max-width:600px) 280px,440px','','','c_ev'))
 R=dict(**PHS,XT=XT,PGS='{}',SLA='[]',SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,MAPW=wide(RU('h1s'),RU('h1b')),MAPT=tall(RU('h1s'),RU('h1b')),TK=tk,NX=nx,NEAR=near,STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=fin(),
- LANGS=''.join(f'<a href="{live.rel(LANG,l)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==LANG else '')+f'>{l.upper()}</a>' for l in LG),
+ LANGS=''.join(f'<a href="{live.rel(LANG,l)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==LANG else '')+f' aria-label="{pravki.LN[l]}">{l.upper()}</a>' for l in LG),
+ HEADX=live.head_extra(LANG,RU('title'),RU('meta'),RU('h1')),MORE=f'{RU("more")} (+{HID})',MAPS=live.MAPS,CONTACT=live.contact_line(),
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url(LANG)}">',
  AP=AP,LG1=LANG,WAJ=json.dumps(WA),PJ=json.dumps([[pp,c,f'm{m}'] for m,pp,c in PR]),Q0=str(PR[0][1]),C0=str(PR[0][2]),
  CRT=RU('crt').replace('{x}',str(PR[0][2])).replace('{l}',RU('m60')).replace(' ₺','&nbsp;₺'),
  TABS=''.join(f'<button aria-pressed="{"true" if i==0 else "false"}"><span data-i="{k}">{RU(k)}</span><b>{p}&nbsp;₺</b><small><span data-i="cw">{RU("cw")}</span> {p*4}&nbsp;₺</small></button>' for i,(k,p) in enumerate((f'm{m}',pp) for m,pp,_ in PR)),
  JSON=json.dumps({k:[v[LANG]] for k,v in T.items()},ensure_ascii=False,separators=(',',':')).replace('</','<\\/'),LGS=json.dumps([LANG]))
 for i in range(4): R[f'W{i}']=WA+quote(RU(f'w{i}'))
+R['W4']=WA+quote(RU('w4').replace('{t}',RU('m60')))
 h=open('src.html',encoding='utf8').read()
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)
 h=re.sub(r'\{\{(\w+)\}\}',lambda m:RU(m[1]),h)

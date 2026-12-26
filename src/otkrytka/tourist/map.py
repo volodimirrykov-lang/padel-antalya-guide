@@ -63,7 +63,7 @@ def tall(s1,s2):
     o+=cloud(560,52,.5,C['cream'],.95)+cloud(716,120,.36,C['cream'],.9)+birds(400,50,.6,C['td'])
     o+=ball(566,204,104,C['coral'],C['cream'],8,'sun')+stip('<circle cx="566" cy="204" r="104" fill="FILL"/>','brick','dn',.8)
     o+='<g class="tt">'+SC(48,124,100,s1,C['brick'],'h1s')+TW(38,300,206,704,s2,C['td'],'h1b')+'</g>'
-    o+='<g transform="translate(650 74) rotate(7) scale(1.12)"><path d="M-66 -46H66V46H-66Z" fill="#0b3a42" opacity=".22" transform="translate(5 7)"/><path d="M-66 -46H66V46H-66Z" fill="#FFFDF6" stroke="#FFFDF6" stroke-width="7" stroke-dasharray="0.1 11" stroke-linecap="round"/><path d="M-57 -37H57V37H-57Z" fill="'+C['td']+'"/><text x="0" y="15.5" text-anchor="middle" font-family="Jost,sans-serif" font-weight="800" font-size="43" letter-spacing="0" fill="'+C['apr']+'">2027</text></g>'
+    o+='<g transform="translate(650 132) rotate(7) scale(1.12)"><path d="M-66 -46H66V46H-66Z" fill="#0b3a42" opacity=".22" transform="translate(5 7)"/><path d="M-66 -46H66V46H-66Z" fill="#FFFDF6" stroke="#FFFDF6" stroke-width="7" stroke-dasharray="0.1 11" stroke-linecap="round"/><path d="M-57 -37H57V37H-57Z" fill="'+C['td']+'"/><text x="0" y="15.5" text-anchor="middle" font-family="Jost,sans-serif" font-weight="800" font-size="43" letter-spacing="0" fill="'+C['apr']+'">2027</text></g>'
     o+=ridge([(330,360),(400,322),(470,344),(540,300),(610,338),(690,304),(800,340)],420,G1,G2,31)
     o+=ridge([(-40,330),(30,276),(78,300),(150,230),(216,290),(268,262),(340,330),(420,310),(500,370)],430,G1,G2,4,snow=C['cream'],snowy=268)
     o+=ridge([(-40,390),(40,340),(110,392),(190,350),(290,410)],470,G3,'#1D7472',22)
@@ -83,6 +83,6 @@ def tall(s1,s2):
     o+=pl(236,640,60,6,.36,5)
     o+=parasol(300,650,.36,C['coral'],C['cream'])+court_ic(150,622,.62,'rrro')+court_ic(452,650,.56,'oop')
     o+=boat(170,860,.62,sail2=C['apr'])
-    return f'<svg class="mt" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{o}</svg>'
+    return f'<svg class="mt" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{o}</svg>'
 if __name__=='__main__':
     open('tmp/m.html','w').write('<base href="../"><style>body{margin:0}.mw{width:1440px;display:block}.mt{width:585px}</style><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Jost:wght@500;600;800&display=swap" rel="stylesheet">'+DEFS+wide('Падел в','АНТАЛЬЕ')+tall('Падел в','АНТАЛЬЕ'))
