@@ -9,6 +9,7 @@
 body{font:500 18px/1.42 Jost,"Trebuchet MS",sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
 a{color:inherit}img,svg{display:block}ul{list-style:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px;box-shadow:0 0 0 3px var(--cream)}
+.nx:focus-visible,.tkt:focus-visible,.pst:focus-visible{outline:3px solid var(--ink);outline-offset:-8px;box-shadow:none}
 p{text-wrap:pretty}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 section{position:relative;scroll-margin-top:8px}
 .in{max-width:calc(1320px + 2*var(--m));margin:0 auto;padding:0 var(--m);position:relative}
@@ -46,7 +47,7 @@ h3{font-weight:800;line-height:1.08;letter-spacing:-.01em}
 .dt{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;margin:-8px;border-radius:50%;background:#E5FF2B;border:3px solid var(--td)}
 .dt span{position:absolute;left:50%;top:13px;transform:translateX(-50%);font-style:normal;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
 .rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.rn{display:none}.rope path{fill:none;stroke:var(--td);stroke-width:2.5;stroke-dasharray:2 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sch{position:absolute;right:14px;bottom:14px;color:var(--cream);font-size:14px;font-weight:600;line-height:1.2}
+.sch{position:absolute;right:14px;bottom:14px;color:var(--ink);background:var(--cream);padding:3px 7px;border-radius:4px;font-size:14px;font-weight:600;line-height:1.2}
 .nx{--w:128px;display:grid;grid-template-columns:1fr var(--w);background:var(--apr);border-radius:7px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.15;margin-bottom:14px;-webkit-mask:radial-gradient(circle at calc(100% - var(--w)) 0,#0000 7px,#000 7.6px) 0 0/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--w)) 100%,#0000 7px,#000 7.6px) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle at calc(100% - var(--w)) 0,#0000 7px,#000 7.6px) 0 0/100% 51% no-repeat,radial-gradient(circle at calc(100% - var(--w)) 100%,#0000 7px,#000 7.6px) 0 100%/100% 51% no-repeat}
 .nx>span:first-child{padding:8px 8px 9px 14px;align-self:center}.nx small{display:block;font-size:14px}.nx b{font-weight:800;font-size:20px;letter-spacing:-.01em;white-space:nowrap;margin-right:8px}.nx .t{white-space:nowrap}
 .nx .j{display:grid;place-items:center;padding:4px 9px;font-weight:800;font-size:15px;text-align:center;background:var(--td);color:var(--cream);transition:background .2s}.nx:hover .j{background:var(--brick)}
@@ -287,7 +288,7 @@ footer .ct{margin-top:6px}footer .ct a{color:inherit;text-underline-offset:4px;w
 <div class="tabs" role="group" aria-label="60, 90, 120">{{TABS}}</div><p class="n">{{pn}}</p><div class="act"><a class="btn w4" href="{{W4}}" data-u="{{WAU}}" data-t="{{w4}}">{{WI}}{{book}}</a><a class="lk" data-g="padel-court-prices-antalya">{{pl}}</a></div></div>
 <div class="cw"><div class="ctp"><div class="ctb"><div class="ctz">{{COURT}}<div class="q"><div class="me"><b><span data-q>{{Q0}}</span> ₺</b><span>{{you}}</span></div><div><b><span data-q>{{Q0}}</span> ₺</b><span>{{opp}}</span></div><div><b><span data-q>{{Q0}}</span> ₺</b><span>{{mate}}</span></div><div><b><span data-q>{{Q0}}</span> ₺</b><span>{{opp}}</span></div></div><div class="net"><span><span data-c>{{C0}}</span> ₺</span><small>{{cw}}</small></div></div></div></div>{{F_four}}</div></div></section>
 
-<section class="cl perf" id="c"><div class="in"><div class="ch"><h2>{{ch}}</h2><p class="hand">{{cs}}</p></div><div class="cg">
+<section class="cl perf" id="c"><div class="in"><div class="ch"><h2>{{ch}}</h2><p class="hand">{{cs}}</p><p class="cn">{{cn}}</p></div><div class="cg">
 <div class="sheet"><div class="fold"><div>{{MAPW}}{{MAPT}}
 <svg class="rope rw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 49L45.6 55M67 50L52.5 60M68 50L64.6 68"/></svg><svg class="rope rn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 44L55 50M72 45L62 59.5M78 45L77 71"/></svg>
 <div class="cre"></div>
@@ -304,7 +305,7 @@ footer .ct{margin-top:6px}footer .ct a{color:inherit;text-underline-offset:4px;w
 <span class="sch">{{sch}}</span></div></div></div>
 <article class="v7" id="c1"><div class="im">{{F_club}}</div><div class="tx"><span class="own"><img src="{{AP}}v7-mark.svg" alt="">{{own}}</span><h3>V7 Padel Antalya</h3><p>{{v7}}</p><p class="h">{{hrs}}</p><p class="ad">Hürriyet Caddesi No: 51, {{kon}}. <a href="{{MAPS}}">{{map_l}}</a></p><a class="btn" href="{{W3}}">{{WI}}{{book}}</a></div></article>
 <div class="two"><article class="oc" id="c2">{{ICL}}<div><h3>Lara Padel Club</h3><p><b>{{lad}}</b></p><p>{{lap}}</p><a class="lk" href="https://www.instagram.com/larapadel_club/">@larapadel_club</a></div></article>
-<article class="oc" id="c3">{{ICP}}<div><h3>Padel Park</h3><p><b>{{ppd}}</b></p><p>{{ppp}}</p><a class="lk" href="https://padelpark.tr">padelpark.tr</a></div></article></div></div>
+<article class="oc" id="c3">{{ICP}}<div><h3>Padel Park</h3><p><b>{{ppd}}</b></p><p>{{ppp}}</p><a class="lk" href="https://booking.padelpark.tr">booking.padelpark.tr</a></div></article></div></div>
 <div class="ros"><div class="hh"><div><span class="own"><img src="{{AP}}v7-mark.svg" alt="">V7 Padel Antalya</span><h3>{{rh}}</h3></div>{{CI}}</div>
 {{F_roof}}{{F_sky}}</div></div></section>
 

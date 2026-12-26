@@ -20,8 +20,9 @@ def _pravki():
 pravki=_pravki()
 LNT=dict(en='İngilizce',tr='Türkçe',ru='Rusça',de='Almanca',es='İspanyolca',fr='Fransızca',uk='Ukraynaca',pl='Lehçe')  # без кириллицы на турецкой странице
 for _k,_v in pravki.N.items():
-    if not _k.startswith('a_') and _k not in ('lead','c_co','pst1'): T[_k]=_v['tr']  # вводный текст 57 остаётся свой (Hub: турецкий текст и блок «Hiç oynamadın mı?» не трогать)
-T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',nxt_any='Boş yeri olan ilk oyun',
+    if not _k.startswith('a_') and _k not in ('lead','c_co','pst1','sh','fp'): T[_k]=_v['tr']  # вводный текст 57 остаётся свой (Hub: турецкий текст и блок «Hiç oynamadın mı?» не трогать)
+T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='İlk dersini planla',eve='Öğleden sonra ve akşam',free='{n} kişilik yer var',
+ m3p='Topu yere sektir, bel hizasında ya da daha aşağıda vur. Sayılar tenisteki gibi.',sch='Ölçeksiz kroki',mg='Diğer konular:',nxt_any='Boş yeri olan ilk oyun',
  m4p='Raket ve top kulüpte kiralanır. Spor ayakkabını giy, gel.',ppp='Üç noktada üstü kapalı ve açık kortlar.',
  # 26.12: кадры заменены (Hub 08:11) — подписи под новые снимки
  a_s1='Açık kortta oynayan iki kadın, uzaktan',a_s3='Açık kortta topa vuran beyazlı bir kadın',
@@ -85,7 +86,7 @@ XT=''.join(f'<a data-g="{s}">{T[f"x{n}"]}</a>' for n,s in enumerate(['best-padel
 def ic(bg,inner): return f'<svg viewBox="0 0 220 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="220" height="190" fill="{bg}"/>{inner}</svg>'
 ICL=ic(C['apr'],f'<circle cx="146" cy="72" r="38" fill="{C["coral"]}"/><path d="M0 104H220V190H0Z" fill="{C["sea"]}"/>'+waves(0,220,108,140,C['tl'],5,10,.8,.5)+f'<path d="M0 146Q110 124 220 140V190H0Z" fill="{C["sand"]}"/>'+palm(48,156,104,16,.6,C['teal'],C['td'],C['brick'],3)+court_ic(98,144,.72,'oop'))
 ICP=ic(C['tl'],f'<circle cx="160" cy="44" r="22" fill="{C["cream"]}"/>'+ridge([(-20,110),(30,70),(66,96),(112,52),(150,92),(190,64),(240,104)],130,'#35908A','#1D7472',5)+f'<path d="M0 118Q110 96 220 118V190H0Z" fill="{C["sand"]}"/>'+court_ic(30,126,.6,'ro')+court_ic(96,140,.6,'ro')+court_ic(160,122,.6,'ro')+palm(200,176,66,-8,.4,C['teal'],C['td'],C['brick'],8))
-CI=f'<svg viewBox="0 0 300 206" role="img" aria-label="3 + 1"><path d="M6 66L107 16L208 66" fill="none" stroke="{C["brick"]}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 60V48M57 60V36M82 60V24M107 60V14M132 60V24M157 60V36M182 60V48" stroke="{C["brick"]}" stroke-width="3"/><path d="M10 66H204" stroke="{C["brick"]}" stroke-width="5"/>'+ball(262,38,24,C["coral"],C["cream"],3)+''.join(f'<path d="M262 6V-2" transform="rotate({a} 262 38)" stroke="{C["coral"]}" stroke-width="5" stroke-linecap="round"/>' for a in(-135,-90,-45,45,90,135,180))+f'<g transform="translate(14 78)">{court_ic(0,2,1.98,"rrr",0)}</g>{court_ic(236,80,1.98,"o",0)}<g font-family="Jost,sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="{C["ink"]}"><text x="107" y="203">3</text><text x="262" y="203">1</text></g></svg>'
+CI=f'<svg viewBox="0 0 300 206" role="img" aria-label="{T['sca']}"><path d="M6 66L107 16L208 66" fill="none" stroke="{C["brick"]}" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 60V48M57 60V36M82 60V24M107 60V14M132 60V24M157 60V36M182 60V48" stroke="{C["brick"]}" stroke-width="3"/><path d="M10 66H204" stroke="{C["brick"]}" stroke-width="5"/>'+ball(262,38,24,C["coral"],C["cream"],3)+''.join(f'<path d="M262 6V-2" transform="rotate({a} 262 38)" stroke="{C["coral"]}" stroke-width="5" stroke-linecap="round"/>' for a in(-135,-90,-45,45,90,135,180))+f'<g transform="translate(14 78)">{court_ic(0,2,1.98,"rrr",0)}</g>{court_ic(236,80,1.98,"o",0)}<g font-family="Jost,sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="{C["ink"]}"><text x="107" y="203">3</text><text x="262" y="203">1</text></g></svg>'
 # корт сверху на пляже
 def ctop():
     W,H=900,600;x0,x1,y0,y1=130,770,112,488;m=(x0+x1)/2;ym=(y0+y1)/2;s=164/2
@@ -107,6 +108,11 @@ PM=f'<svg class="pm" viewBox="0 0 200 110" aria-hidden="true"><g fill="none" str
 (_,sb,si)=list(stamps())[3]
 MS=hero.minute()+[im('ball','(max-width:600px) 230px,320px',lazy=False,fig=False)]
 MIN=''.join(f'<li><div class="stp">{s}</div><div class="mx"><span class="sec">{t}</span><h3>{T[f"m{n}"]}</h3><p>{T[f"m{n}p"]}</p></div></li>' for n,(s,t) in enumerate(zip(MS,('0:15','0:30','0:45','1:00')),1))
+def _g(m):
+    u,own=live.guide_href(m[2],'tr')
+    a=m[1]
+    if not own: a=a.replace(' class="',' class="en ') if ' class="' in a else a+' class="en"'
+    return f'<a{a} href="{u}"'+('' if own else ' hreflang="en"')
 R=dict(
  F_s1=im('s1','(max-width:600px) 190px,(max-width:1100px) 36vw,430px','s1','c_s1',False),
  F_s2=im('s2','(max-width:600px) 150px,(max-width:1100px) 23vw,300px','s2','c_s2',False),
@@ -136,11 +142,6 @@ R['W4']=WA+quote(T['w4'].replace('{t}',T['m60']))
 h=open('src.html',encoding='utf8').read()
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)
 h=re.sub(r'\{\{(\w+)\}\}',lambda m:T[m[1]].replace(' ₺','&nbsp;₺'),h)
-def _g(m):
-    u,own=live.guide_href(m[2],'tr')
-    a=m[1]
-    if not own: a=a.replace(' class="',' class="en ') if ' class="' in a else a+' class="en"'
-    return f'<a{a} href="{u}"'+('' if own else ' hreflang="en"')
 h=re.sub(r'<a((?: class="[^"]*")?(?: style="[^"]*")?) data-g="([\w-]+)"',_g,h)
 h=re.sub(r'/\*[^*]*\*/\n?','',h)
 assert 'data-g=' not in h and '{{' not in h

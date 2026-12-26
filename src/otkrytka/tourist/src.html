@@ -9,6 +9,7 @@
 body{font:500 18px/1.42 Jost,"Trebuchet MS",sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}
 a{color:inherit}img,svg{display:block}ul{list-style:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px;box-shadow:0 0 0 3px var(--cream)}
+.nx:focus-visible,.tkt:focus-visible,.pst:focus-visible{outline:3px solid var(--ink);outline-offset:-8px;box-shadow:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 section{position:relative;scroll-margin-top:8px}
 .in{max-width:calc(1320px + 2*var(--m));margin:0 auto;padding:0 var(--m);position:relative}
@@ -56,7 +57,7 @@ h3{font-weight:800;line-height:1.08;letter-spacing:-.01em}
 .dt{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;margin:-8px;border-radius:50%;background:#E5FF2B;border:3px solid var(--td)}
 .dt span{position:absolute;left:50%;top:13px;transform:translateX(-50%);font-style:normal;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap}
 .rope{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.rn{display:none}.rope path{fill:none;stroke:var(--td);stroke-width:2.5;stroke-dasharray:2 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sch{position:absolute;right:14px;bottom:14px;color:var(--cream);font-size:14px;font-weight:600;line-height:1.2}
+.sch{position:absolute;right:14px;bottom:14px;color:var(--ink);background:var(--cream);padding:3px 7px;border-radius:4px;font-size:14px;font-weight:600;line-height:1.2}
 .lead{position:relative;z-index:6;margin:-46px 34px -30px 26px;background:var(--cream);padding:19px 22px 20px;box-shadow:0 14px 24px -12px #3a1d0c99;transform:rotate(-1.2deg);background-image:repeating-linear-gradient(115deg,var(--coral) 0 12px,var(--cream) 12px 22px,var(--teal) 22px 34px,var(--cream) 34px 44px);background-size:100% 8px;background-repeat:no-repeat}
 .lead p{font-size:clamp(18px,1.5vw,21px);line-height:1.28;font-weight:600;margin:4px 0 12px;text-wrap:pretty}.lead .btn{min-height:48px}.cta{display:flex;flex-wrap:wrap;gap:12px}
 /* почтовая марка с ценой */
@@ -208,6 +209,7 @@ footer .in{display:flex;align-items:center;gap:20px 34px}footer p{font-size:15px
  .lang a{min-width:42px}
 }
 @media (min-width:601px){.lead .disc,.lead .jl{max-width:calc(100% - 150px)}}
+@media (min-width:601px) and (max-width:1100px){.tk .hd h2{max-width:calc(41vw - 30px)}}
 @media (max-width:600px){
  body{font-size:17px}
  .top{flex-direction:column;align-items:stretch;gap:0;padding-top:9px;padding-bottom:4px}.logo{font-size:20px;gap:9px}.logo small{display:inline;margin:0 0 0 7px;font-size:14px}.logo svg{width:32px;height:32px}
@@ -276,10 +278,10 @@ footer .in{display:flex;align-items:center;gap:20px 34px}footer p{font-size:15px
 <div class="card"><div class="l"><h2 data-i="sk">{{sk}}</h2><p class="hand want" data-i="sh">{{sh}}</p><p class="hand dlg" data-i="sq">{{sq}}</p><p class="hand dlg" data-i="sa">{{sa}}</p><div class="act"><a class="btn" data-w="w1" href="{{W1}}">{{WI}}<span data-i="sb">{{sb}}</span></a><a class="lk" data-g="padel-antalya-open-play" data-i="sl">{{sl}}</a></div></div>
 <div class="rr"><div class="stm">{{PM}}<div class="sp">{{SPI}}</div></div><p class="near" data-i="sn">{{sn}}</p><div class="adr">{{NEAR}}</div></div></div></div></div></section>
 
-<section class="cl perf" id="c"><div class="in"><h2 data-i="ch">{{ch}}</h2><a class="lk cx" data-g="best-padel-antalya" data-i="x0">{{x0}}</a><div class="cg">
+<section class="cl perf" id="c"><div class="in"><h2 data-i="ch">{{ch}}</h2><p class="cn" data-i="cn">{{cn}}</p><a class="lk cx" data-g="best-padel-antalya" data-i="x0">{{x0}}</a><div class="cg">
 <article class="v7" id="c1"><div class="im">{{F_club}}</div><div class="tx"><span class="own"><img src="{{AP}}v7-mark.svg" alt=""><span data-i="own">{{own}}</span></span><h3>V7 Padel Antalya</h3><p data-i="v7">{{v7}}</p><p class="h" data-i="hrs">{{hrs}}</p><p class="ad">Hürriyet Caddesi No: 51, <span data-i="kon">{{kon}}</span>. <a href="{{MAPS}}" data-i="map_l">{{map_l}}</a></p><a class="btn" data-w="w3" href="{{W3}}">{{WI}}<span data-i="book">{{book}}</span></a></div></article>
 <article class="oc" id="c2">{{ICL}}<div><h3>Lara Padel Club</h3><p><b data-i="lad">{{lad}}</b></p><p data-i="lap">{{lap}}</p><a class="lk" href="https://www.instagram.com/larapadel_club/">@larapadel_club</a></div></article>
-<article class="oc" id="c3">{{ICP}}<div><h3>Padel Park</h3><p><b data-i="ppd">{{ppd}}</b></p><p data-i="ppp">{{ppp}}</p><a class="lk" href="https://padelpark.tr">padelpark.tr</a></div></article></div>
+<article class="oc" id="c3">{{ICP}}<div><h3>Padel Park</h3><p><b data-i="ppd">{{ppd}}</b></p><p data-i="ppp">{{ppp}}</p><a class="lk" href="https://booking.padelpark.tr">booking.padelpark.tr</a></div></article></div>
 <div class="ros"><div class="hh"><div><h3><small>V7 Padel Antalya</small><span data-i="rh">{{rh}}</span></h3></div>{{CI}}</div>
 {{F_roof}}{{F_sky}}</div></div></section>
 
