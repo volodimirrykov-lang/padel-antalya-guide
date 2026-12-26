@@ -19,14 +19,15 @@ j_p=r('Book a court','Kort ayırt','Снять корт','Platz buchen','Reserva
 j_u=r('First lesson','İlk ders','Первый урок','Erste Stunde','Primera clase','Premier cours','Перший урок','Pierwsza lekcja'),
 j_o=r('I’m on my own','Tek başımayım','Я один','Ich bin allein','Vengo solo','Je suis seul','Я сам','Jestem sam'),
 # 2. Турниры
-tp=r('All games are at V7 Padel Antalya, Konyaaltı. Entry is priced separately from court hire: see the sign-up page on racket.id. Sign up on racket.id, questions on WhatsApp.',
- 'Tüm oyunlar Konyaaltı’nda, V7 Padel Antalya’da. Katılım ücreti kort fiyatından ayrıdır, racket.id kayıt sayfasında yazar. Kayıt racket.id’de, sorular WhatsApp’ta.',
- 'Все игры проходят в V7 Padel Antalya, Коньяалты. Участие стоит отдельно от корта: цена на странице записи racket.id. Запись в racket.id, вопросы в WhatsApp.',
- 'Alle Spiele finden bei V7 Padel Antalya in Konyaaltı statt. Die Teilnahme kostet extra, nicht im Platzpreis: Der Preis steht auf der Anmeldeseite von racket.id. Anmeldung über racket.id, Fragen per WhatsApp.',
- 'Todos los partidos son en V7 Padel Antalya, Konyaaltı. La inscripción se paga aparte de la pista: el precio está en la página de inscripción de racket.id. Inscripción en racket.id, dudas por WhatsApp.',
- 'Toutes les parties ont lieu chez V7 Padel Antalya, à Konyaaltı. La participation se paie à part du terrain : le prix figure sur la page d’inscription racket.id. Inscription sur racket.id, questions sur WhatsApp.',
- 'Усі ігри проходять у V7 Padel Antalya, Коньяалти. Участь оплачується окремо від корту: ціна на сторінці запису racket.id. Запис у racket.id, питання у WhatsApp.',
- 'Wszystkie gry odbywają się w V7 Padel Antalya w Konyaaltı. Udział płaci się osobno, poza ceną kortu: cena jest na stronie zapisów racket.id. Zapisy w racket.id, pytania na WhatsAppie.'),
+tp=r('All games are at V7 Padel Antalya, Konyaaltı. Sign-up and entry price are on racket.id, separate from court hire. Questions? WhatsApp us.',
+ 'Tüm oyunlar Konyaaltı’nda, V7 Padel Antalya’da. Kayıt ve katılım ücreti racket.id’de, kort fiyatından ayrı. Sorular WhatsApp’ta.',
+ 'Все игры в V7 Padel Antalya, Коньяалты. Запись и цена участия на racket.id, это отдельно от корта. Вопросы в WhatsApp.',
+ 'Alle Spiele bei V7 Padel Antalya, Konyaaltı. Anmeldung und Teilnahmepreis auf racket.id, getrennt vom Platzpreis. Fragen per WhatsApp.',
+ 'Todos los partidos, en V7 Padel Antalya, Konyaaltı. Inscripción y precio en racket.id, aparte de la pista. Dudas por WhatsApp.',
+ 'Toutes les parties ont lieu chez V7 Padel Antalya, à Konyaaltı. Inscription et prix sur racket.id, à part du terrain. Questions sur WhatsApp.',
+ 'Усі ігри у V7 Padel Antalya, Коньяалти. Запис і ціна участі на racket.id, це окремо від корту. Питання у WhatsApp.',
+ 'Wszystkie gry w V7 Padel Antalya, Konyaaltı. Zapisy i cena udziału na racket.id, osobno od kortu. Pytania na WhatsAppie.'),
+
 more=r('Full schedule','Tüm program','Всё расписание','Ganzer Plan','Todo el calendario','Tout le programme','Увесь розклад','Cały plan'),
 # 3. Строка правила под названием турнира
 r_mex=r('all levels, partners rotate, fine to come alone','her seviye, eşler değişir, tek gelebilirsin','любой уровень, партнёры меняются, можно одному',
