@@ -135,7 +135,7 @@ def two_line(lang):
     if not eve:
         return ""
     day, rest = PERIODS[lang]
-    return f'<p class="pr2">{day}. {rest}: <b><span data-e>{eve[0][1]}</span>&nbsp;₺</b></p>'
+    return f'<p class="pr2" style="margin:0 0 14px">{day}. {rest}: <b><span data-e>{eve[0][1]}</span>&nbsp;₺</b></p>'
 
 
 def two_js(idx):
