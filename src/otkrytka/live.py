@@ -131,24 +131,35 @@ PERIODS = {
 }
 
 
+# корт и налог рядом с обеими ценами (CMO 27.12, условия Legal: «вчетвером», цена корта тем же размером, KDV)
+COURT_W = {"en": "court", "tr": "kort", "ru": "корт", "uk": "корт", "de": "Platz", "pl": "kort", "es": "pista", "fr": "terrain"}
+VAT = {"en": "VAT included", "tr": "KDV dahil", "ru": "С KDV", "uk": "З KDV", "de": "Inkl. MwSt", "pl": "Z VAT",
+       "es": "IVA incluido", "fr": "TVA comprise"}
+
+
 def two_line(lang):
-    """Строка под крупной ценой при двух ценах; одна цена — пустая строка (страница как раньше)."""
+    """Строка под крупной ценой при двух ценах: обе цены с человека и корт; одна цена — пусто (страница как раньше).
+    data-q/data-c — те же метки, что у крупной цены: их обновляет общий JS при смене длительности."""
     eve = prices_eve()
     if not eve:
         return ""
+    (_, dp, dc), (_, ep, ec) = prices()[0], eve[0]
     day, rest = PERIODS[lang]
-    return f'<p class="pr2">{day}. {rest}: <b><span data-e>{eve[0][1]}</span>&nbsp;₺</b></p>'
+    k = COURT_W[lang]
+    return (f'<p class="pr2" style="margin:0 0 14px">{day}: <b><span data-q>{dp}</span>&nbsp;₺</b> ({k} <span data-c>{dc}</span>&nbsp;₺). '
+            f'{rest}: <b><span data-e>{ep}</span>&nbsp;₺</b> ({k} <span data-ec>{ec}</span>&nbsp;₺). {VAT[lang]}.</p>')
 
 
 def two_js(idx):
-    """Кусок JS: при смене длительности обновить вечернюю цену; одна цена — пусто."""
-    return f";$('[data-e]',e=>e.textContent=P[{idx}][3])" if prices_eve() else ""
+    """Кусок JS: при смене длительности обновить вечернюю цену и корт; одна цена — пусто."""
+    return (f";$('[data-e]',e=>e.textContent=P[{idx}][3]);$('[data-ec]',e=>e.textContent=P[{idx}][4])"
+            if prices_eve() else "")
 
 
 def pj_rows():
-    """Строки для калькулятора: [минуты, с человека, корт] + вечерняя с человека при двух ценах."""
+    """Строки калькулятора: (минуты, с человека, корт, вечер с человека, вечер корт); при одной цене два последних None."""
     eve = prices_eve()
-    return [(m, pp, c, eve[i][1] if eve else None) for i, (m, pp, c) in enumerate(prices())]
+    return [(m, pp, c, *(eve[i][1:] if eve else (None, None))) for i, (m, pp, c) in enumerate(prices())]
 
 
 def lesson_price():

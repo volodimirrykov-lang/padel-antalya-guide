@@ -31,7 +31,7 @@ m1p=r('Four players, one net. The court is smaller than a tennis court, with gla
  'Cuatro jugadores, una red. La pista es más pequeña que la de tenis, rodeada de cristal y malla.',
  'Quatre joueurs, un filet. Le terrain est plus petit qu’un court de tennis, entouré de verre et de grillage.',
  'Четверо гравців, одна сітка. Корт менший за тенісний, довкола скло й сітка.',
- 'Czterech graczy, jedna siatka. Kort jest mniejszy niż tenisowy, dookoła szkło i siatka.'),
+ 'Czterech graczy, jedna siatka. Kort jest mniejszy niż tenisowy, dookoła szkło i metalowe ogrodzenie.'),
 m2=r('The glass is in play','Cam da oyunda','Стекло в игре','Das Glas spielt mit','El cristal también juega','La vitre est en jeu','Скло в грі','Szyba też gra'),
 m2p=r('The ball may hit the ground and then the glass. Hit it before it bounces twice.',
  'Top önce yere, sonra cama çarpabilir. İkinci kez yere düşmeden vur.',

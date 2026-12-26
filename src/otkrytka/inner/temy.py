@@ -38,9 +38,9 @@ TEMY = {
  'english-speaking-padel-coach-antalya': (_w('COACH|ANTRENÖR|ТРЕНЕР|ТРЕНЕР||'), 'lesson', 'gold', 'u', {1: ('korzina','c_co'), 2: ('m2','m3'), 3: ('racket','g3')}),
 }
 # в некоторых переводах вопросов больше или меньше, чем в английском
-INACHE = {('best-padel-antalya','de'): {1: ('roof','rh'), 6: ('karta','x0')}, ('best-padel-antalya','pl'): {1: ('roof','rh'), 6: ('karta','x0')},
+INACHE = {('best-padel-antalya','de'): {1: ('roof','rh'), 6: ('karta','x0')},
           ('what-is-padel','tr'): {1: ('m0','m1'), 2: ('s1','g1'), 5: ('s11','g11')}}
-SHIRE = {('best-padel-antalya', l) for l in ('en','tr','ru','uk')}   # вопрос 2: список клубов по районам, карточка во всю ширину
+SHIRE = {('best-padel-antalya', l) for l in ('en','tr','ru','uk','pl')}   # вопрос 2: список клубов по районам, карточка во всю ширину
 FILL = ['var(--apr)', 'var(--tl)', '#F2A58A', '#F3C98B', '#BBDDE0', '#F6B26B', '#A9D3C2']
 FON = [('var(--paper)', 'paper'), ('var(--sky)', 'sky'), ('#F6DFB9', 'sand2')]
 CSS = (HERE/'temy.css').read_text(encoding='utf-8')
