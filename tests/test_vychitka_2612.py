@@ -60,3 +60,15 @@ def test_coach_languages_and_lesson_price():
     coach = next(x for x in T["topics"] if x["slug"] == "english-speaking-padel-coach-antalya")
     assert "(и русским)" not in coach["ru"]["h1"] and "по-русски" not in coach["ru"]["desc"]
     assert "coaches in English and Turkish" in coach["faqs"][0][1]
+
+
+def test_topic_titles_short():
+    """Hub 26.12: title тем не длиннее 65 знаков (год подставлен)."""
+    T = json.loads((ROOT / "src" / "topics.json").read_text(encoding="utf-8"))["topics"]
+    long = []
+    for t in T:
+        for l, x in [("en", t)] + [(k, v) for k, v in t.items() if isinstance(v, dict) and "title" in v]:
+            s = re.sub(r"\[\[.*?\]\]", "", x["title"]).replace("{year}", "2027")   # [[…]] — до включения цен скрыто
+            if len(s) > 65:
+                long.append((t["slug"], l, len(s)))
+    assert long == []

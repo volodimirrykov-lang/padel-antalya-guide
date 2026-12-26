@@ -81,7 +81,7 @@ def _speed(out, pages):
         for fn in ("jost-latin", "jost-latin-ext", "jost-cyrillic"):
             f = _TT(str(out / "otk" / d / f"{fn}.woff2"))
             cmap = f.getBestCmap()
-            mine = [ord(c) for c in big if ord(c) in cmap]
+            mine = [ord(c) for c in sorted(big) if ord(c) in cmap]  # sorted: один и тот же шрифт при каждой сборке
             if not mine:
                 continue
             f = _inst.instantiateVariableFont(f, {"wght": 800})
@@ -141,7 +141,7 @@ def build(out, noindex=False, release=False):
             cwd = HERE / "tourist"
         dst.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(cmd, cwd=cwd, check=True, env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin", "OTK_FACES": os.environ.get("OTK_FACES", ""),
-                                                               "OTK_SNAP": os.environ.get("OTK_SNAP", ""), "OTK_TODAY": os.environ.get("OTK_TODAY", "")})
+                                                               "OTK_SNAP": os.environ.get("OTK_SNAP", ""), "OTK_PRICING": os.environ.get("OTK_PRICING", ""), "OTK_TODAY": os.environ.get("OTK_TODAY", "")})
         pages.append(dst)
     if not noindex:  # выпуск: как на действующей главной (predvypusk п.129)
         for p in pages:

@@ -87,15 +87,66 @@ def updated(gen, lang):
     return _UPD[lang].format(d=gen.strftime("%d.%m"), t=gen.strftime("%H:%M"))
 
 
-def prices():
-    """[(минуты, с человека, корт)] из clubs_data.pricing; нет цен — исключение, страницу не собираем."""
+def _pricing():
+    if os.environ.get("OTK_PRICING"):  # только тесты: подменённые цены, как OTK_SNAP для игр
+        return json.loads(Path(os.environ["OTK_PRICING"]).read_text(encoding="utf-8"))
     clubs = json.loads((SRC / "clubs_data.json").read_text(encoding="utf-8"))
     clubs = clubs.get("clubs", clubs) if isinstance(clubs, dict) else clubs
-    pr = next(c for c in clubs if c.get("primary"))["pricing"]
-    rows = [(m, pr[f"court_{m}_pp"], pr[f"court_{m}"]) for m in (60, 90, 120)]
+    return next(c for c in clubs if c.get("primary"))["pricing"]
+
+
+def _rows(pr, s=""):
+    rows = [(m, pr[f"court_{m}{s}_pp"], pr[f"court_{m}{s}"]) for m in (60, 90, 120)]
     for m, pp, court in rows:
-        assert pp * 4 == court, (m, pp, court)  # цена с человека — ровно корт на четверых
+        assert pp * 4 == court, (m, s, pp, court)  # цена с человека — ровно корт на четверых
     return rows
+
+
+def prices():
+    """[(минуты, с человека, корт)] из clubs_data.pricing; нет цен — исключение, страницу не собираем.
+    При двух ценах (будни до 17:00 и остальное время) — дневная: она крупно, вечерняя строкой ниже (two_line)."""
+    pr = _pricing()
+    return _rows(pr, "_day") if court_prices.two_prices(pr) else _rows(pr)
+
+
+def prices_eve():
+    """Цена с 17:00, в выходные и праздники [(минуты, с человека, корт)]; одна цена в данных — None."""
+    pr = _pricing()
+    return _rows(pr) if court_prices.two_prices(pr) else None
+
+
+# Подписи двух цен на главной: (крупная цена, строка ниже). Слова — как в таблице цен гида (build.PRICE_PERIODS)
+# и в per_person.LINE_TWO; es/fr — из LINE_TWO, ждут сверки CMO.
+PERIODS = {
+    "en": ("Weekdays before 17:00", "From 17:00, at weekends and on public holidays"),
+    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde"),
+    "ru": ("Будни до 17:00", "С 17:00, в выходные и праздники"),
+    "uk": ("Будні до 17:00", "З 17:00, у вихідні та свята"),
+    "de": ("Mo–Fr vor 17:00 Uhr", "Ab 17:00 Uhr, am Wochenende und an Feiertagen"),
+    "pl": ("Dni robocze do 17:00", "Od 17:00, w weekendy i święta"),
+    "es": ("De lunes a viernes antes de las 17:00", "A partir de las 17:00, fines de semana y festivos"),
+    "fr": ("En semaine avant 17\u00a0h", "À partir de 17\u00a0h, le week-end et les jours fériés"),
+}
+
+
+def two_line(lang):
+    """Строка под крупной ценой при двух ценах; одна цена — пустая строка (страница как раньше)."""
+    eve = prices_eve()
+    if not eve:
+        return ""
+    day, rest = PERIODS[lang]
+    return f'<p class="pr2">{day}. {rest}: <b><span data-e>{eve[0][1]}</span>&nbsp;₺</b></p>'
+
+
+def two_js(idx):
+    """Кусок JS: при смене длительности обновить вечернюю цену; одна цена — пусто."""
+    return f";$('[data-e]',e=>e.textContent=P[{idx}][3])" if prices_eve() else ""
+
+
+def pj_rows():
+    """Строки для калькулятора: [минуты, с человека, корт] + вечерняя с человека при двух ценах."""
+    eve = prices_eve()
+    return [(m, pp, c, eve[i][1] if eve else None) for i, (m, pp, c) in enumerate(prices())]
 
 
 def lesson_price():
@@ -122,6 +173,7 @@ def rel(src, dst):
     return up + PREFIX[dst] if PREFIX[dst] or up else "./"
 
 
+import court_prices  # noqa: E402  две цены корта: условие то же, что в темах гида
 import build as _gb  # noqa: E402  разметка клубов и og — та же, что у действующей главной (правка 9)
 CLUB = next(c for c in _gb.CLUBS if c.get("primary"))
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + __import__("urllib.parse").parse.quote_plus("V7 Padel Antalya, " + CLUB["address"])  # точной ссылки на карточку ещё нет (факт у клуба)

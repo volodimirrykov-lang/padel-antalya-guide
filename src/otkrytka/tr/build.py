@@ -154,7 +154,7 @@ R=dict(
  LANGS=''.join(f'<a href="#top" lang="tr" aria-current="true">TR</a>' if l=='tr' else f'<a href="{live.rel("tr",l)}" lang="{l}" hreflang="{l}" aria-label="{LNT[l]}">{l.upper()}</a>' for l in LG),
  HEADX=live.head_extra('tr',T['title'],T['meta'],T['h1']),MAPS=live.MAPS,CONTACT=live.contact_line(),WAU=WA,
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in live.LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url("tr")}">',
- AP=AP,PJ=json.dumps([[pp,c,T[f'm{m}']] for m,pp,c in PR],ensure_ascii=False).replace('[[','[ ['),Q0=str(PR[0][1]),C0=str(PR[0][2]),
+ AP=AP,PR2=live.two_line('tr'),PR2JS=live.two_js('i'),PJ=json.dumps([[pp,c,T[f'm{m}']]+([e] if e else []) for m,pp,c,e in live.pj_rows()],ensure_ascii=False).replace('[[','[ ['),Q0=str(PR[0][1]),C0=str(PR[0][2]),
  TABS=''.join(f'<button aria-pressed="{"true" if i==0 else "false"}"><span>{T[k]}</span><b>{p}&nbsp;₺</b><small>{T["cw"]} {p*4}&nbsp;₺</small></button>' for i,(k,p) in enumerate((f'm{m}',pp) for m,pp,_ in PR)))
 for i in range(7): R[f'W{i}']=WA+quote(T[f'w{i}'])
 R['W4']=WA+quote(T['w4'].replace('{t}',T['m60']))
