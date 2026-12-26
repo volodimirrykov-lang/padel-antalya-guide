@@ -42,3 +42,22 @@ def test_open_signup_closed_after_deadline():
     assert tp.status_text(ev[0], tp.L10N["ru"]) == "запись закрыта"
     ev = [e for e in _events((2027, 1, 7)) if e["title"].startswith("V7 Antalya Open")]
     assert all(not e["closed"] and e["link"] for e in ev)
+
+
+def test_home_games_skip_closed():
+    # главные берут игры через live.games(): после закрытия записи Open там не должно быть вовсе (Codex P2 27.12)
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "otkrytka"))
+    import live
+    real = live.tp.load_events
+    for day, want in (((2027, 1, 7), 4), ((2027, 1, 8), 0)):
+        evs = _events(day)
+        live.tp.load_events = lambda evs=evs: (evs, dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc), 0)
+        _D.now_value = dt.datetime(*day, 12, tzinfo=tp.ANTALYA)
+        live_real = live.dt.datetime
+        live.dt.datetime = _D
+        try:
+            got = [g for g in live.games(days=5)[0] if g["title"].startswith("V7 Antalya Open")]
+        finally:
+            live.dt.datetime = live_real
+            live.tp.load_events = real
+        assert len(got) == want, (day, got)
