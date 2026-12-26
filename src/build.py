@@ -665,6 +665,44 @@ details summary{{cursor:pointer;font-size:15px}}details{{padding:14px 18px}}</st
     return canonical
 
 
+
+# Честные даты в sitemap (Hub 26.12 17:13, 17:32): lastmod меняется, только когда меняется
+# содержимое страницы. Сравниваем отпечаток HTML без штампов времени (даты, «обновлено 26.12, 10:51»)
+# с прошлым; хранилище — src/sitemap_lastmod.json {url: [отпечаток, дата]}.
+LASTMOD_FILE = Path(__file__).parent / "sitemap_lastmod.json"
+_VOLATILE = re.compile(r"20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d,? \d\d:\d\d\b|_20\d\d-\d\d-\d\d")
+
+
+def page_fingerprint(html):
+    import hashlib
+    return hashlib.sha256(_VOLATILE.sub("", html).encode("utf-8")).hexdigest()[:16]
+
+
+def url_file(u):
+    rel = u.split("padelantalya.org/", 1)[1]
+    return DOCS / rel / "index.html" if rel else DOCS / "index.html"
+
+
+def honest_lastmod(urls, today=None):
+    today = today or DATE
+    try:
+        store = json.loads(LASTMOD_FILE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        store = {}
+    out = {}
+    for u in urls:
+        f = url_file(u)
+        fp = page_fingerprint(f.read_text(encoding="utf-8")) if f.exists() else ""
+        old = store.get(u)
+        if old and old[0] == fp:
+            out[u] = old[1]
+        else:
+            out[u] = today
+            store[u] = [fp, today]
+    LASTMOD_FILE.write_text(json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
+
 def main():
     urls = []
     for code, path, native in LANGS:
@@ -735,8 +773,9 @@ def main():
     # sitemap
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    lm = honest_lastmod(urls)
     for u in urls:
-        sm.append(f'<url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>')
+        sm.append(f'<url><loc>{u}</loc><lastmod>{lm[u]}</lastmod></url>')
     sm.append('</urlset>')
     (DOCS / "sitemap.xml").write_text("\n".join(sm) + "\n")
     print(f"Built {len(urls)} pages + sitemap:")

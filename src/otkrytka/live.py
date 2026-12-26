@@ -18,6 +18,9 @@ import tournaments_page as tp  # noqa: E402
 DOCS = SRC.parent / "docs"
 # крупные лица в кадре: по умолчанию не ставим, пока нет согласия (Настя); OTK_FACES=1 — включить
 FACES = os.environ.get("OTK_FACES") == "1"
+# дата, когда факты главных (часы, корты, адреса, ссылки клубов) правда сверяли с источниками:
+# предвыпускная проверка 26.12.2026 (Hub). Менять ТОЛЬКО после новой сверки, не днём сборки (Hub 26.12 17:32).
+FACTS_CHECKED = "26.12.2026"
 from build import WA_PHONE  # noqa: E402  телефон клуба — один источник с гидом
 WA = f"https://wa.me/{WA_PHONE}"
 LG = ["en", "tr", "ru", "de", "es", "fr", "uk", "pl"]
