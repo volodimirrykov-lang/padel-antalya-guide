@@ -80,9 +80,11 @@ def test_prices_come_from_registry(site, lang):
 def test_no_large_faces_by_default(site):
     for lang in live.LG:
         h = _page(site, lang)
-        assert 'class="noface"' in h
         ph = live.SRC / "otkrytka" / ("tr" if lang == "tr" else "tourist") / "photos.json"
-        for p in json.loads(ph.read_text(encoding="utf-8")):
+        rows = json.loads(ph.read_text(encoding="utf-8"))
+        # 26.12: кадры с лицами заменены (Hub 08:11) — заглушка нужна, только если такой кадр остался
+        assert ('class="noface"' in h) == any(p["лицо_крупно"] for p in rows), lang
+        for p in rows:
             if p["лицо_крупно"]:
                 assert f'img/{p["id"]}.webp"' not in h, (lang, p["id"])
 
