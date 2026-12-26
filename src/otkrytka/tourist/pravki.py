@@ -30,13 +30,13 @@ tp=r('All games are at V7 Padel Antalya, Konyaaltı. Sign up on racket.id; tourn
 
 more=r('Full schedule','Tüm program','Всё расписание','Ganzer Plan','Todo el calendario','Tout le programme','Увесь розклад','Cały plan'),
 # 3. Строка правила под названием турнира
-r_mex=r('all levels, partners rotate, fine to come alone','her seviyeye açık, partnerler değişir, tek gelebilirsin','любой уровень, партнёры меняются, можно одному',
+r_mex=r('all levels, partners rotate, fine to come alone','her seviyeye açık, partnerler değişir, tek gelebilirsiniz','любой уровень, партнёры меняются, можно одному',
  'alle Niveaus, wechselnde Partner, auch allein','todos los niveles, cambias de pareja, puedes venir solo','tous niveaux, partenaires qui tournent, on peut venir seul',
  'будь-який рівень, партнери змінюються, можна самому','każdy poziom, partnerzy się zmieniają, można przyjść samemu'),
 r_all=r('all levels','her seviyeye açık','любой уровень','alle Niveaus','todos los niveles','tous niveaux','будь-який рівень','każdy poziom'),
 r_rk1=r('racket.id rating up to 1100','racket.id puanı 1100’e kadar','рейтинг racket.id до 1100','racket.id-Rating bis 1100','puntuación racket.id hasta 1100','niveau racket.id jusqu’à 1100','рейтинг racket.id до 1100','rating racket.id do 1100'),
 r_rk2=r('racket.id rating 1100 and up','racket.id puanı 1100 ve üstü','рейтинг racket.id от 1100','racket.id-Rating ab 1100','puntuación racket.id desde 1100','niveau racket.id à partir de 1100','рейтинг racket.id від 1100','rating racket.id od 1100'),
-r_pair=r('fixed pairs; no partner? Message us first','sabit çiftler; partnerin yoksa önce bize yaz','постоянные пары; нет партнёра? Сначала напишите нам',
+r_pair=r('fixed pairs; no partner? Message us first','sabit çiftler; partneriniz yoksa önce bize yazın','постоянные пары; нет партнёра? Сначала напишите нам',
  'feste Paare; ohne Partner? Schreiben Sie uns vorher','parejas fijas; ¿sin pareja? Escríbenos antes','paires fixes ; pas de partenaire ? Écrivez-nous d’abord',
  'постійні пари; немає партнера? Спершу напишіть нам','stałe pary; nie masz partnera? Najpierw napisz do nas'),
 r_lady=r('women’s game','kadınlar için','женская игра','Spiel für Frauen','partido femenino','partie féminine','жіноча гра','gra dla kobiet'),
@@ -56,7 +56,7 @@ disc=r('This guide is run by V7 Padel Antalya, one of the clubs on the map. This
 # 6. Цена корта
 pst1=r('court at V7, 60 minutes','V7’de kort, 60 dakika','корт в V7 на 60 минут','Platz bei V7, 60 Minuten','pista en V7, 60 minutos','terrain chez V7, 60 minutes','корт у V7 на 60 хвилин','kort w V7, 60 minut'),
 pn=r('This is the court price at V7 Padel Antalya, split between four. Rackets and balls can be rented at the club. Please cancel at least 24 hours ahead.',
- 'Bu, V7 Padel Antalya’nın kort fiyatı; dörde bölünür. Raket ve top kulüpte kiralanır. İptal için en az 24 saat önce haber ver.',
+ 'Bu, V7 Padel Antalya’nın kort fiyatı; dörde bölünür. Raket ve top kulüpte kiralanır. İptal için en az 24 saat önce haber verin.',
  'Это цена корта в V7 Padel Antalya, она делится на четверых. Ракетки и мячи можно взять напрокат в клубе. Бронь отменяйте не позже чем за 24 часа.',
  'Das ist der Platzpreis bei V7 Padel Antalya, geteilt durch vier. Schläger und Bälle kann man im Club leihen. Bitte mindestens 24 Stunden vorher stornieren.',
  'Es el precio de la pista en V7 Padel Antalya, a dividir entre cuatro. Palas y pelotas se alquilan en el club. Cancela con al menos 24 horas de antelación.',
@@ -83,7 +83,7 @@ a_l2=r('A player hits the ball in evening light','Akşam ışığında topa vura
 c_co=r('balls ready','toplar hazır','мячи готовы','Bälle bereit','bolas listas','balles prêtes','м’ячі готові','piłki gotowe'),
 # 7. Уроки: о детях и о цене урока (цену не пишем)
 lp=r('Coaches for any level, from the very first ball. Coming <a data-g="kids-padel-antalya">with a child</a>? We offer one-to-one lessons; just tell us your child’s age. Court, rackets and balls are included in the lesson price; we’ll tell you the price on WhatsApp.',
- 'İlk vuruştan smaca, her seviyeye antrenör var. <a data-g="kids-padel-antalya">Çocuğunla</a> mı geleceksin? Birebir ders var, çocuğunun yaşını yaz. Kort, raket ve top ders ücretine dahil; fiyatı WhatsApp’tan söyleriz.',
+ 'İlk vuruştan smaca, her seviyeye antrenör var. <a data-g="kids-padel-antalya">Çocuğunuzla</a> mı geleceksiniz? Birebir ders var, çocuğunuzun yaşını yazın. Kort, raket ve top ders ücretine dahil; fiyatı WhatsApp’tan söyleriz.',
  'Тренеры для любого уровня, с самого первого мяча. Хотите прийти <a data-g="kids-padel-antalya">с ребёнком</a>? Есть индивидуальные уроки, напишите, сколько ребёнку лет. Корт, ракетки и мячи входят в цену урока, саму цену назовём в WhatsApp.',
  'Trainer für jedes Niveau, vom allerersten Ball an. Sie kommen <a data-g="kids-padel-antalya">mit Kind</a>? Es gibt Einzelstunden; nennen Sie uns einfach das Alter Ihres Kindes. Platz, Schläger und Bälle sind im Trainingspreis enthalten; den Preis nennen wir Ihnen per WhatsApp.',
  'Entrenadores para cualquier nivel, desde la primera bola. ¿Vienes <a data-g="kids-padel-antalya">con un niño</a>? Hay clases individuales, dinos la edad. El precio de la clase incluye la pista, las palas y las pelotas; te lo damos por WhatsApp.',
@@ -93,7 +93,7 @@ lp=r('Coaches for any level, from the very first ball. Coming <a data-g="kids-pa
 # 8. Приехали один: без «миксера», новичкам можно, сообщение без «Мой уровень:»
 sh=r('Looking for three to play padel','Padel için üç kişi arıyorum','Ищу троих на падел','Suche drei Leute für Padel','Busco tres para jugar al pádel','Je cherche trois joueurs de padel','Шукаю трьох на падел','Szukam trojga do padla'),
 sa=r('– Join an open game: groups of four are matched by level. Beginners are welcome too.',
- 'Olsun, sen yine gel. Açık oyunlarda dörtlüler seviyeye göre kurulur. Yeni başlayanlar da gelebilir.',
+ 'Olsun, siz yine gelin. Açık oyunlarda dörtlüler seviyeye göre kurulur. Yeni başlayanlar da gelebilir.',
  '– Приходите в открытую игру: четвёрку собирают по уровню. Новичкам тоже можно.',
  '– Spielen Sie bei einem offenen Spiel mit: Wir stellen die Vierergruppen nach Niveau zusammen. Auch Anfänger sind willkommen.',
  '– Ven a un partido abierto: los grupos de cuatro se forman por nivel. Los principiantes también pueden venir.',

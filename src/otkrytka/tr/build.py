@@ -20,10 +20,10 @@ def _pravki(name='pravki'):
 pravki=_pravki();ocenka=_pravki('ocenka')
 LNT=dict(en='İngilizce',tr='Türkçe',ru='Rusça',de='Almanca',es='İspanyolca',fr='Fransızca',uk='Ukraynaca',pl='Lehçe')  # без кириллицы на турецкой странице
 for _k,_v in pravki.N.items():
-    if not _k.startswith('a_') and _k not in ('lead','c_co','pst1','sh','fp'): T[_k]=_v['tr']  # вводный текст 57 остаётся свой (Hub: турецкий текст и блок «Hiç oynamadın mı?» не трогать)
-T.update(fee='Katılım ücreti racket.id’de',nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='İlk dersini planla',eve='Öğleden sonra ve akşam',free='{n} kişilik yer var',
- m3p='Topu yere sektir, bel hizasında ya da daha aşağıda vur. Sayılar tenisteki gibi.',sch='Ölçeksiz kroki',mg='Diğer konular:',nxt_any='Boş yeri olan ilk oyun',
- m4p='Raket ve top kulüpte kiralanır. Spor ayakkabını giy, gel.',ppp='Üç noktada üstü kapalı ve açık kortlar.',
+    if not _k.startswith('a_') and _k not in ('lead','c_co','pst1','sh','fp'): T[_k]=_v['tr']  # вводный текст 57 остаётся свой (Hub: турецкий текст и блок «Hiç oynamadınız mı?» не трогать)
+T.update(fee='Katılım ücreti racket.id’de',nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='İlk dersi planla',eve='Öğleden sonra ve akşam',free='{n} kişilik yer var',
+ m3p='Topu yere sektirin, bel hizasında ya da daha aşağıda vurun. Sayılar tenisteki gibi.',sch='Ölçeksiz kroki',mg='Diğer konular:',nxt_any='Boş yeri olan ilk oyun',
+ m4p='Raket ve top kulüpte kiralanır. Spor ayakkabınızı giyin, gelin.',ppp='Üç noktada üstü kapalı ve açık kortlar.',
  # 26.12: кадры заменены (Hub 08:11) — подписи под новые снимки
  a_s1='Açık kortta oynayan iki kadın, uzaktan',a_s3='Açık kortta topa vuran beyazlı bir kadın',
  a_t2='Tente altındaki kortta topa vuran bir adam',a_t3='Cam duvarın önünde topa uzanan bir oyuncu',
