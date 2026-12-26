@@ -8,6 +8,9 @@
 Автор: CMO. Запуск: cd src && python3 build.py
 """
 import json
+import os
+import subprocess
+import sys
 import re
 from pathlib import Path
 
@@ -442,12 +445,8 @@ def render(code, path, native):
 </body>
 </html>
 """
-    if path:
-        d = DOCS / path
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(html)
-    else:
-        (DOCS / "index.html").write_text(html)
+    # 8 главных теперь собирает «Открытка» (src/otkrytka/build_home.py --release, predvypusk п.155):
+    # старый шаблон главной здесь не пишется, иначе любой запуск ради статьи вернул бы старую главную
     return canonical
 
 
@@ -670,6 +669,8 @@ def main():
     urls = []
     for code, path, native in LANGS:
         urls.append(render(code, path, native))
+    subprocess.run([sys.executable, str(Path(__file__).parent / "otkrytka" / "build_home.py"), str(DOCS), "--release"],
+                   check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
     # topic-страницы под discovery-запросы (ChatGPT/Bing gap)
     try:
         topics = load_topics()

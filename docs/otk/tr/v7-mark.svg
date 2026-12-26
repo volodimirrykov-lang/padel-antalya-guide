@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!--
+  V7PADEL mark — light-background variant.
+  .fil0 (dark #303030) is the small "v" inner detail.
+  .fil1 (lime #E5FF2B) is the main "7" body.
+  Use this version on white / cream / light backgrounds.
+  For dark backgrounds, use v7-mark-dark.svg (inverted "v" to cream).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="74mm" height="74mm" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 7400 7400"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+ xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil0 {fill:#303030;fill-rule:nonzero}
+    .fil1 {fill:#E5FF2B;fill-rule:nonzero}
+   ]]>
+  </style>
+ </defs>
+ <g id="Layer_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g id="_1444653974336">
+   <path class="fil0" d="M3540.11 2461.64c61.35,0 101.17,64.52 73.67,119.39l-559.14 1114.32 -543.25 1086.37c-30.35,60.77 -117.06,60.77 -147.41,0l-543.18 -1086.37 -557.26 -1114.45c-27.37,-54.8 12.45,-119.26 73.73,-119.26l947.14 0c61.87,0 101.69,65.63 73.09,120.49l-373.22 716.6c-16.53,29.63 -24.57,57.65 -23.99,82.75 1.43,54.79 33.27,80.73 93.77,80.73 43.19,0 88.39,-16.08 135.15,-48.05 46.69,-31.91 82.04,-69.91 106.81,-115.43l410.76 -792.67c14.14,-27.3 42.35,-44.42 73.15,-44.42 0,0 760.18,0 760.18,0z"/>
+   <path class="fil1" d="M134.36 32.67c-76.39,0 -126.07,80.41 -91.89,148.83l590.4 1180.73c17.44,34.82 53.04,56.81 91.96,56.81l991.49 0 2932.34 0c143.06,0 274.19,-79.64 340.01,-206.55l400.71 -772.11c24.77,-45.59 62.26,-85.86 109.02,-117.7 46.69,-31.97 89.75,-48.06 132.94,-48.06 60.5,0 92.35,28.15 93.71,82.82 0.65,25.09 -7.46,53.24 -23.93,82.94l-595.13 1148.76c-1.24,3.05 1.49,5.64 0,8.69l-1650.12 3300.24 -504.02 1007.96c-14.46,28.99 -14.46,63.1 0.07,92.09l657.25 1312.44c37.88,75.68 145.92,75.68 183.79,0l1775.15 -3545.95 1789.42 -3583.18c34.17,-68.41 -15.5,-148.76 -91.9,-148.76l-3565.66 0c0,0 -3565.61,0 -3565.61,0z"/>
+  </g>
+ </g>
+</svg>
