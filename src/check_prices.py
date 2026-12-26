@@ -29,6 +29,8 @@ AMOUNT = re.compile(
     rf"|(?<![A-Za-z]){_CUR}\s?({_NUM})(?:{_RANGE}({_NUM}))?)(?![\d])"
 )
 _TAG = re.compile(r"<[^>]{0,400}>")
+# вшитые шрифты и картинки (data:…;base64,…): в base64 встречается «…8tL6…» — это не сумма (Hub 26.12)
+_DATA_URI = re.compile(r"data:[\w.+/-]*(?:;[\w.+-]+=[^;,\s]*)*;base64,[A-Za-z0-9+/=\s]+")
 _LD = re.compile(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', re.S | re.I)
 _LD_PRICE = ("price", "lowPrice", "highPrice", "minPrice", "maxPrice")
 
@@ -71,6 +73,7 @@ def _ld_amounts(text):
 
 def amounts(text):
     """[(число, как написано)] — суммы в лирах, включая оба края диапазона и JSON-LD."""
+    text = _DATA_URI.sub(" ", text)
     out = _ld_amounts(text)
     plain = _TAG.sub(" ", normalize(text))
     plain = re.sub(r"[ \t]{2,}", " ", plain)
@@ -145,6 +148,10 @@ def selftest():
     # не суммы
     assert foreign("рейтинг 1100+, 2026-12-18, €8,500, 4 courts, HTML, try {, 2 try, TLD", ok) == []
     assert foreign("2000 TLX", ok) == []
+    # вшитый шрифт: «8 tL6» внутри base64 — не сумма; сумма рядом со шрифтом ловится
+    font = "@font-face{src:url(data:font/woff2;base64,d09GMgABAAAAA 8tL6+tL6/9 tL6Qx==) format('woff2')}"
+    assert foreign(font, ok) == [] and foreign(font + " было 1800 TL", ok) == ["1800 TL"]
+    assert foreign("<img src=\"data:image/png;base64,iVBOR 1800tL6w==\">", ok) == []
     assert checked("docs/ru/x/index.html") and checked("src/topics.json") and checked("docs/llms.txt")
     assert not checked("docs/sitemap.xml") and not checked("src/build.py")
     pr = {"court_60": 2000, "court_60_pp": 500, "court_90": 3000, "valid_from": "01.01.2027"}
