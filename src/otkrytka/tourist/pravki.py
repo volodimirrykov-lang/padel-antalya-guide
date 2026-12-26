@@ -23,15 +23,15 @@ tp=r('All games are at V7 Padel Antalya, Konyaaltı. Sign-up and entry price are
  'Tüm oyunlar Konyaaltı’nda, V7 Padel Antalya’da. Kayıt racket.id’de; turnuvaların kendi katılım ücreti var, tutarı orada yazar. Sorular WhatsApp’ta.',
  'Все игры в V7 Padel Antalya, Коньяалты. Запись и цена участия на racket.id, это отдельно от корта. Вопросы в WhatsApp.',
  'Alle Spiele bei V7 Padel Antalya, Konyaaltı. Anmeldung und Teilnahmepreis auf racket.id, getrennt vom Platzpreis. Fragen per WhatsApp.',
- 'Todos los partidos se juegan en V7 Padel Antalya, Konyaaltı. Inscripción en racket.id; cada torneo tiene su propio precio, indicado allí. Dudas por WhatsApp. Dudas por WhatsApp.',
- 'Toutes les parties ont lieu chez V7 Padel Antalya, à Konyaaltı. Inscription sur racket.id ; les tournois ont leur propre tarif, indiqué sur place. Des questions ? Écrivez-nous sur WhatsApp. (вместо «sur place» лучше «sur la page du tournoi»)',
+ 'Todos los partidos se juegan en V7 Padel Antalya, Konyaaltı. Inscripción en racket.id; cada torneo tiene su propio precio, indicado allí. Dudas por WhatsApp.',
+ 'Toutes les parties ont lieu chez V7 Padel Antalya, à Konyaaltı. Inscription sur racket.id ; les tournois ont leur propre tarif, indiqué sur la page du tournoi. Des questions ? Écrivez-nous sur WhatsApp.',
  'Усі ігри у V7 Padel Antalya, Коньяалти. Запис і ціна участі на racket.id, це окремо від корту. Питання у WhatsApp.',
  'Wszystkie gry w V7 Padel Antalya, Konyaaltı. Zapisy i cena udziału na racket.id, osobno od kortu. Pytania na WhatsAppie.'),
 
 more=r('Full schedule','Tüm program','Всё расписание','Ganzer Plan','Todo el calendario','Tout le programme','Увесь розклад','Cały plan'),
 # 3. Строка правила под названием турнира
 r_mex=r('all levels, partners rotate, fine to come alone','her seviyeye açık, partnerler değişir, tek gelebilirsin','любой уровень, партнёры меняются, можно одному',
- 'alle Niveaus, Partner wechseln, auch allein','todos los niveles, cambias de pareja, puedes venir solo','tous niveaux, partenaires qui tournent, on peut venir seul',
+ 'alle Niveaus, wechselnde Partner, auch allein','todos los niveles, cambias de pareja, puedes venir solo','tous niveaux, partenaires qui tournent, on peut venir seul',
  'будь-який рівень, партнери змінюються, можна самому','każdy poziom, partnerzy się zmieniają, można przyjść samemu'),
 r_all=r('all levels','her seviyeye açık','любой уровень','alle Niveaus','todos los niveles','tous niveaux','будь-який рівень','każdy poziom'),
 r_rk1=r('racket.id rating up to 1100','racket.id puanı 1100’e kadar','рейтинг racket.id до 1100','racket.id-Rating bis 1100','ranking racket.id hasta 1100','classement racket.id jusqu’à 1100','рейтинг racket.id до 1100','ranking racket.id do 1100'),
