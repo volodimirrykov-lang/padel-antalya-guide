@@ -133,6 +133,11 @@ def build(out, noindex=False):
         subprocess.run(cmd, cwd=cwd, check=True, env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin", "OTK_FACES": os.environ.get("OTK_FACES", ""),
                                                                "OTK_SNAP": os.environ.get("OTK_SNAP", "")})
         pages.append(dst)
+    if not noindex:  # выпуск: как на действующей главной (predvypusk п.129)
+        for p in pages:
+            h = p.read_text(encoding="utf-8")
+            if 'name="robots"' not in h:
+                p.write_text(h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="index,follow">', 1), encoding="utf-8")
     if noindex:  # проверочный адрес: поиск не должен видеть каркас
         for p in pages:
             h = p.read_text(encoding="utf-8")
