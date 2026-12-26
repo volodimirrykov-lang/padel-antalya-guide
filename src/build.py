@@ -656,13 +656,14 @@ def main():
     # topic-страницы под discovery-запросы (ChatGPT/Bing gap)
     try:
         topics = load_topics()
-        for tp in topics:
-            urls.append(render_topic(tp))
-            for L in TOPIC_LANGS:
-                if L in tp:
-                    urls.append(render_topic(tp, lang=L))
     except FileNotFoundError:
-        pass
+        topics = []
+    # сборка тем вне try: без temy.css/obolochka.css/рисунка — падение, а не 12 адресов в карте вместо 104 (CTO 26.12)
+    for tp in topics:
+        urls.append(render_topic(tp))
+        for L in TOPIC_LANGS:
+            if L in tp:
+                urls.append(render_topic(tp, lang=L))
     # главные — после тем: рукописный шрифт в docs/otk урезается до знаков всех собранных страниц
     subprocess.run([sys.executable, str(Path(__file__).parent / "otkrytka" / "build_home.py"), str(DOCS), "--release"],
                    check=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
