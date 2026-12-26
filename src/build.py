@@ -706,7 +706,9 @@ def main():
                 + (f" Instagram @{c['instagram']}." if c.get('instagram') else "")
                 + " Staff languages: TR / EN / RU / UA.")
         else:
-            parts = [f"courts {c['courts']}"] if c.get("courts") else []
+            # Codex 26.12 (шина 125778): «courts courts at 2 locations» — не повторять слово
+            cs = str(c.get("courts") or "")
+            parts = [cs if cs.startswith("courts") else f"courts {cs}"] if cs else []
             for key, label in (("hours", "hours"), ("booking", "booking"), ("phone", "phone"), ("website", "website")):
                 if c.get(key):
                     parts.append(f"{label} {c[key]}")
