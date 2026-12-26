@@ -73,7 +73,7 @@ def test_prices_come_from_registry(site, lang):
     h = _page(site, lang)
     (_, pp60, c60), *_ = live.prices()
     assert f"data-q>{pp60}<" in h and f"data-c>{c60}<" in h
-    js = re.search(r"const P=(\[\[.*?\]\])", h)[1]
+    js = re.search(r"const P=(\[ ?\[.*?\]\])", h)[1]
     assert [r[:2] for r in json.loads(js)] == [[pp, c] for _, pp, c in live.prices()]
 
 
