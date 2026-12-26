@@ -32,7 +32,9 @@ def test_tournament_signup_is_racket_id():
     """Турниры (в т.ч. Mexicano) записываются в racket.id, не через Matchpoint (Events 26.12 09:15)."""
     bad = re.compile(r"(?:Mexicano|tournament|turnuva|турнир|турнір|Turnier|turniej)[^\"]{0,400}Matchpoint", re.I)
     t = (SRC / "topics.json").read_text(encoding="utf-8")
-    assert not [m[0][:80] for m in bad.finditer(t)]
+    # исключение одно: V7 Antalya Open 9–10.01.2027 записывается в MatchPoint (Events 27.12) — фраза о нём в том же предложении
+    open_ok = lambda m: "V7 Antalya Open" in t[max(0, m.start() - 300):m.start()] and "2027" in t[max(0, m.start() - 300):m.start()]
+    assert not [m[0][:80] for m in bad.finditer(t) if not open_ok(m)]
 
 
 def test_tr_tennis_first_try_not_below_court_share():
