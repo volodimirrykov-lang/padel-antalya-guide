@@ -6,7 +6,7 @@ from tr import r
 
 MP='https://v7padel-tur.matchpoint.com.es/Booking/Grid.aspx'
 GRV='https://www.google.com/maps/place/?q=place_id:ChIJU1L3fHCTwxQR-gNscCuNfOg'  # карточка V7 в Google (тот же place_id, что у сторожа отзывов)
-CODES=dict(w0='HUB-GUIDE',w1='HUB-GUIDE',w2='HUB-DERS',w3='HUB-KORT',w4='HUB-KORT',w5='HUB-DERS')
+CODES=dict(w0='HUB-GUIDE',w1='HUB-GUIDE',w2='HUB-DERS',w3='HUB-KORT',w4='HUB-KORT',w5='HUB-DERS',w6='HUB-GUIDE')
 
 N=dict(
 # 1. первый экран: одна фраза о паделе, цена ровной строкой
@@ -145,6 +145,15 @@ disc=r('Guide by V7 Padel Antalya, one of the clubs on the map. Club advertising
 # Arena (Düzağaç): Research 26.12 09:42 — Google «закрыто навсегда»; у Padel Park оставляем Lara и Efeler
 ppd=r('Lara, Efeler','Lara, Efeler','Лара, Эфелер','Lara, Efeler','Lara, Efeler','Lara, Efeler','Лара, Ефелер','Lara, Efeler'),
 ppp=r('Covered and outdoor courts in two places.','İki noktada üstü kapalı ve açık kortlar.','Корты под крышей и открытые, в двух местах.','Überdachte und offene Plätze an zwei Orten.','Pistas techadas y al aire libre en dos sitios.','Terrains couverts et extérieurs à deux adresses.','Корти під дахом і відкриті, у двох місцях.','Korty zadaszone i odkryte w dwóch miejscach.'),
+# V7 Padel Sarısu (Hub 26.12 11:20, 11:26; слово владельца 11:19). Без даты, цены, числа кортов, брони,
+# улицы и ссылки на карту: адрес в договоре и в Google расходится. Тексты TR/EN/RU/UK — CMO 11:24, остальные — мои.
+# В JSON-LD и llms.txt действующим клубом не называть.
+sar_t=r('Opening soon, on the grounds of 4x4 Privé','Yakında açılış, 4x4 Privé alanında','Скоро открытие, на территории 4x4 Privé','Bald Eröffnung, auf dem Gelände von 4x4 Privé','Abre pronto, en el recinto de 4x4 Privé','Ouverture prochaine, dans l’enceinte du 4x4 Privé','Скоро відкриття, на території 4x4 Privé','Wkrótce otwarcie, na terenie 4x4 Privé'),
+sar_d=r('V7 Padel’s second club in Antalya is coming soon.','V7 Padel’in Antalya’daki ikinci kulübü çok yakında.','Второй клуб V7 Padel в Анталье скоро откроется.','Der zweite Club von V7 Padel in Antalya eröffnet bald.','El segundo club de V7 Padel en Antalya abrirá pronto.','Le deuxième club de V7 Padel à Antalya ouvre bientôt.','Другий клуб V7 Padel в Анталії скоро відкриється.','Drugi klub V7 Padel w Antalyi wkrótce zostanie otwarty.'),
+sar_b=r('Ask about the opening','Açılışı öğren','Узнать об открытии','Nach der Eröffnung fragen','Preguntar por la apertura','Se renseigner sur l’ouverture','Дізнатися про відкриття','Zapytaj o otwarcie'),
+sar_m=r('soon','yakında','скоро','bald','pronto','bientôt','скоро','wkrótce'),
+w6=r('Hello! I’d like to hear when V7 Padel Sarısu opens.','Merhaba! V7 Padel Sarısu açılınca haber almak istiyorum.','Здравствуйте! Хочу узнать об открытии V7 Padel Sarısu.','Hallo! Ich möchte erfahren, wann V7 Padel Sarısu eröffnet.','¡Hola! Quiero saber cuándo abre V7 Padel Sarısu.','Bonjour ! J’aimerais savoir quand ouvre V7 Padel Sarısu.','Вітаю! Хочу дізнатися про відкриття V7 Padel Sarısu.','Dzień dobry! Chcę wiedzieć, kiedy otwiera się V7 Padel Sarısu.'),
+
 )
 YS=['english-speaking-padel-coach-antalya','padel-court-booking-antalya','padel-antalya-tourists','padel-sarisu-antalya']
 

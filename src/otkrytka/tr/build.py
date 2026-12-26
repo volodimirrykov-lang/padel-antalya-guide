@@ -34,7 +34,7 @@ T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='�
  a_t1='Mavi kortta vuruşa hazırlanan bir kadın, arkadan',c_t1='sıra bizde',
  a_f1='Maçtan sonra kort kenarında masada oturan iki kadın',c_f1='maç bitti, sohbet bitmedi')
 # Hub 26.12 09:40: шесть переделок — общие тексты из tourist/ocenka.py
-for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq'): T[_k]=ocenka.N[_k]['tr']
+for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq','sar_t','sar_d','sar_b','sar_m','w6'): T[_k]=ocenka.N[_k]['tr']
 T['more']='Bu haftanın tüm oyunları';T['ppp']='İki noktada üstü kapalı ve açık kortlar.'
 for _k,_c in ocenka.CODES.items(): T[_k]=ocenka.code1(T[_k],_c)
 if not any(g['free'] and 'BEGINNER' in g['title'].upper() for g in __import__('live').games()[0]): T['tf']=T['tf0']
@@ -150,7 +150,7 @@ R=dict(
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in live.LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url("tr")}">',
  AP=AP,PJ=json.dumps([[pp,c,T[f'm{m}']] for m,pp,c in PR],ensure_ascii=False),Q0=str(PR[0][1]),C0=str(PR[0][2]),
  TABS=''.join(f'<button aria-pressed="{"true" if i==0 else "false"}"><span>{T[k]}</span><b>{p}&nbsp;₺</b><small>{T["cw"]} {p*4}&nbsp;₺</small></button>' for i,(k,p) in enumerate((f'm{m}',pp) for m,pp,_ in PR)))
-for i in range(6): R[f'W{i}']=WA+quote(T[f'w{i}'])
+for i in range(7): R[f'W{i}']=WA+quote(T[f'w{i}'])
 R['W4']=WA+quote(T['w4'].replace('{t}',T['m60']))
 h=open('src.html',encoding='utf8').read()
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)

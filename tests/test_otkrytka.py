@@ -117,3 +117,20 @@ def test_release_skips_stale_snapshot_and_guards_docs(tmp_path):
     assert not (tmp_path / "rel" / "index.html").exists()
     r = subprocess.run([sys.executable, bh, str(live.DOCS)], env=env, capture_output=True, text=True)
     assert r.returncode != 0 and "--release" in r.stderr
+
+
+@pytest.mark.parametrize("lang", live.LG)
+def test_sarisu_card_is_announcement_only(site, lang):
+    """Sarısu (Hub 26.12): скоро открытие, без даты, цены, числа кортов, брони и карты; в JSON-LD нет."""
+    h = _page(site, lang)
+    m = re.search(r'<article class="sr" id="c4">(.*?)</article>', h, re.S)
+    assert m, "нет карточки Sarısu"
+    card = m.group(1)
+    assert "instagram.com/v7padel_sarisu" in card
+    assert "HUB-GUIDE" in card and "wa.me/" in card
+    text = re.sub(r"<svg.*?</svg>|<[^>]+>", " ", card)
+    assert not re.search(r"\d{1,2}[.:]\d{2}|₺|TL|\b20\d\d\b", text), text
+    assert not re.search(r"maps\.|booking", card)
+    assert 'href="#c4"' in h
+    for ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+        assert "Sar" not in ld

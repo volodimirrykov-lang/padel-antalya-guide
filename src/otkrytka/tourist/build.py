@@ -132,7 +132,7 @@ R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA
  CRT=RU('crt').replace('{x}',str(PR[0][2])).replace('{l}',RU('m60')).replace(' ₺','&nbsp;₺'),
  TABS=''.join(f'<button aria-pressed="{"true" if i==0 else "false"}"><span data-i="{k}">{RU(k)}</span><b>{p}&nbsp;₺</b><small><span data-i="cw">{RU("cw")}</span> {p*4}&nbsp;₺</small></button>' for i,(k,p) in enumerate((f'm{m}',pp) for m,pp,_ in PR)),
  JSON=json.dumps({k:[v[LANG]] for k,v in T.items()},ensure_ascii=False,separators=(',',':')).replace('</','<\\/'),LGS=json.dumps([LANG]))
-for i in (0,1,2,3,5): R[f'W{i}']=WA+quote(RU(f'w{i}'))
+for i in (0,1,2,3,5,6): R[f'W{i}']=WA+quote(RU(f'w{i}'))
 R['W4']=WA+quote(RU('w4').replace('{t}',RU('m60')))
 h=open('src.html',encoding='utf8').read()
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)
