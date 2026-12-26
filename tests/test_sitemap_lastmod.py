@@ -3,6 +3,8 @@ import importlib.util, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT / "src"))
 spec = importlib.util.spec_from_file_location("build_lm", ROOT / "src" / "build.py")
 b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
 
