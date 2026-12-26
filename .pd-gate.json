@@ -144,6 +144,24 @@
     "phone"
    ],
    "reason": "Публичный телефон клуба V7 Padel Antalya из clubs_data.json (primary, ← registry) в ответе про open-игры темы «что такое падел», не персональные данные; как записи выше. Любой другой номер отклоняет src/check_phones.py. Growth 26.12, PR про прокат ракеток"
+  },
+  {
+   "paths": [
+    "docs/de/padel-court-booking-antalya/index.html",
+    "docs/indoor-padel-antalya/index.html",
+    "docs/padel-court-booking-antalya/index.html",
+    "docs/pl/padel-court-booking-antalya/index.html",
+    "docs/ru/indoor-padel-antalya/index.html",
+    "docs/ru/padel-court-booking-antalya/index.html",
+    "docs/tr/indoor-padel-antalya/index.html",
+    "docs/tr/padel-court-booking-antalya/index.html",
+    "docs/uk/indoor-padel-antalya/index.html",
+    "docs/uk/padel-court-booking-antalya/index.html"
+   ],
+   "kinds": [
+    "phone"
+   ],
+   "reason": "Публичный телефон клуба V7 Padel Antalya (clubs_data.json primary, ← registry) в разметке SportsActivityLocation тем «бронь корта» и «крытые корты», не ПД. Строки изменились из-за точки клуба по карточке Google (Hub 26.12 10:35). Любой другой номер отклоняет src/check_phones.py. Growth 26.12, PR #38"
   }
  ]
 }
