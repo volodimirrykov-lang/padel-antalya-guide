@@ -103,3 +103,17 @@ def test_preview_is_noindex(site, tmp_path):
     for lang in live.LG:
         h = (tmp_path / "p" / live.PREFIX[lang] / "index.html").read_text(encoding="utf-8")
         assert '<meta name="robots" content="noindex,nofollow">' in h
+
+
+def test_release_skips_stale_snapshot_and_guards_docs(tmp_path):
+    """predvypusk п.154: снимок старше 6 ч — главные не перезаписываются; в docs/ — только --release."""
+    snap = tmp_path / "old.json"
+    old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=live.tp.MAX_SNAPSHOT_AGE_H + 1)
+    snap.write_text(json.dumps({"generated_at": old.isoformat(), "tournaments": []}))
+    env = dict(os.environ, OTK_SNAP=str(snap), PYTHONDONTWRITEBYTECODE="1", OTK_FACES="")
+    bh = str(ROOT / "src" / "otkrytka" / "build_home.py")
+    r = subprocess.run([sys.executable, bh, str(tmp_path / "rel"), "--release"], env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and "не перезаписываю" in r.stdout
+    assert not (tmp_path / "rel" / "index.html").exists()
+    r = subprocess.run([sys.executable, bh, str(live.DOCS)], env=env, capture_output=True, text=True)
+    assert r.returncode != 0 and "--release" in r.stderr
