@@ -7,7 +7,10 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 SRC = Path(__file__).resolve().parent.parent / "src"
 WRONG = re.compile(r"equipment loan|ball loan with court|ekipman ödünç|kort kiralamayla birlikte raket"
                    r"|базовое снаряжение|ракетку и мячи вместе с арендой|базовий інвентар|разом з орендою корту"
-                   r"|Leihausrüstung|podstawowy sprzęt|heavy rain|şiddetli yağmur|сильный дождь|сильний дощ", re.I)
+                   r"|Leihausrüstung|podstawowy sprzęt|heavy rain|şiddetli yağmur|сильный дождь|сильний дощ"
+                   r"|rackets and balls (?:are|can be) provided|raket ve top kulüpte mevcut"
+                   r"|available at the club|im Club verfügbar|dostępne w klubie|Ракетки и мячи есть в клубе|м'ячі є в клубі"
+                   r"|выдают ракетки|ракетки и мячи выдают|видають ракетки|м'ячі видають", re.I)
 
 
 def test_no_racket_in_court_price_anywhere():
