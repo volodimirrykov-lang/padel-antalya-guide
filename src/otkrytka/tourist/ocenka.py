@@ -1,0 +1,162 @@
+"""Шесть переделок по оценке новичков (Hub 26.12 09:40, файл ocenka-1-10.md).
+Порядок столбцов как в tr.py: en tr ru de es fr uk pl.
+Коды в сообщениях WhatsApp — те же, что на нынешнем гиде (wazzup_intake ловит [КОД], канон CMO/config/intake-phrases.json):
+HUB-GUIDE общий, HUB-KORT корт, HUB-DERS урок, HUB-TURNUVA турниры. Новых кодов и служб нет."""
+from tr import r
+
+MP='https://v7padel-tur.matchpoint.com.es/Booking/Grid.aspx'
+CODES=dict(w0='HUB-GUIDE',w1='HUB-GUIDE',w2='HUB-DERS',w3='HUB-KORT',w4='HUB-KORT',w5='HUB-DERS')
+
+N=dict(
+# 1. первый экран: одна фраза о паделе, цена ровной строкой
+l1=r('Padel: two against two on a small glass-walled court.',
+ 'Padel: camla çevrili küçük kortta ikiye iki oyun.',
+ 'Падел: двое на двое на небольшом корте со стеклянными стенами.',
+ 'Padel: zwei gegen zwei auf einem kleinen Platz mit Glaswänden.',
+ 'Pádel: dos contra dos en una pista pequeña con paredes de cristal.',
+ 'Le padel\xa0: deux contre deux sur un petit terrain aux murs de verre.',
+ 'Падел: двоє на двоє на невеликому корті зі скляними стінами.',
+ 'Padel: dwóch na dwóch na małym korcie ze szklanymi ścianami.'),
+pq=r('per person, 60 minutes, four players','kişi başı, 60 dakika, dört kişi','с человека, 60 минут, вчетвером','pro Person, 60 Minuten, zu viert','por persona, 60 minutos, cuatro jugadores','par personne, 60 minutes, à quatre','з людини, 60 хвилин, учотирьох','od osoby, 60 minut, we czwórkę'),
+j_4=r('We are four','Dört kişiyiz','Нас четверо','Wir sind zu viert','Somos cuatro','Nous sommes quatre','Нас четверо','Jest nas czworo'),
+# 2. падел за минуту
+mh=r('Never played?','Hiç oynamadın mı?','Ни разу не играли?','Noch nie gespielt?','¿Nunca has jugado?','Jamais joué\xa0?','Жодного разу не грали?','Nigdy nie grałeś?'),
+ms=r('Padel in a minute','Padel, bir dakikada','Падел за минуту','Padel in einer Minute','El pádel en un minuto','Le padel en une minute','Падел за хвилину','Padel w minutę'),
+m1=r('Two against two','İkiye iki','Двое на двое','Zwei gegen zwei','Dos contra dos','Deux contre deux','Двоє на двоє','Dwóch na dwóch'),
+m1p=r('Four players, one net. The court is smaller than a tennis court, with glass and mesh around it.',
+ 'Dört kişi, bir file. Kort tenis kortundan küçük, etrafı cam ve tel.',
+ 'Четыре игрока, одна сетка. Корт меньше теннисного, вокруг стекло и сетка.',
+ 'Vier Spieler, ein Netz. Der Platz ist kleiner als ein Tennisplatz, rundum Glas und Gitter.',
+ 'Cuatro jugadores, una red. La pista es más pequeña que la de tenis, rodeada de cristal y malla.',
+ 'Quatre joueurs, un filet. Le terrain est plus petit qu’un court de tennis, entouré de verre et de grillage.',
+ 'Четверо гравців, одна сітка. Корт менший за тенісний, довкола скло й сітка.',
+ 'Czterech graczy, jedna siatka. Kort jest mniejszy niż tenisowy, dookoła szkło i siatka.'),
+m2=r('The glass is in play','Cam da oyunda','Стекло в игре','Das Glas spielt mit','El cristal también juega','La vitre est en jeu','Скло в грі','Szyba też gra'),
+m2p=r('The ball may hit the ground and then the glass. Hit it before it bounces twice.',
+ 'Top önce yere, sonra cama çarpabilir. İkinci kez yere düşmeden vur.',
+ 'Мяч может удариться о пол, потом о стекло. Отбейте, пока он не упал второй раз.',
+ 'Der Ball darf erst den Boden, dann das Glas treffen. Schlagen Sie, bevor er zweimal aufspringt.',
+ 'La bola puede botar en el suelo y luego tocar el cristal. Golpéala antes del segundo bote.',
+ 'La balle peut toucher le sol puis la vitre. Frappez avant le deuxième rebond.',
+ 'М’яч може вдаритися об підлогу, потім об скло. Відбийте, поки він не впав удруге.',
+ 'Piłka może odbić się od ziemi, a potem od szyby. Uderz, zanim odbije się drugi raz.'),
+m3=r('Serve underarm','Servis alttan','Подача снизу','Aufschlag von unten','Saque por abajo','Service à la cuillère','Подача знизу','Serwis od dołu'),
+m3p=r('Bounce the ball and hit it at waist height or lower. Scoring is as in tennis.',
+ 'Topu yere sektir, bel hizasında ya da daha aşağıda vur. Sayılar tenisteki gibi.',
+ 'Отбейте мяч от пола и ударьте на уровне пояса или ниже. Счёт как в теннисе.',
+ 'Ball aufprallen lassen, auf Hüfthöhe oder tiefer schlagen. Gezählt wird wie im Tennis.',
+ 'Bota la bola y golpéala a la altura de la cintura o más abajo. Se cuenta como en el tenis.',
+ 'Faites rebondir la balle et frappez à hauteur de taille ou plus bas. On compte comme au tennis.',
+ 'Відбийте м’яч від підлоги й ударте на рівні пояса або нижче. Рахунок як у тенісі.',
+ 'Odbij piłkę od ziemi i uderz na wysokości pasa lub niżej. Liczy się jak w tenisie.'),
+m4=r('Come empty-handed','Eli boş gel','Приходите налегке','Ohne Ausrüstung kommen','Ven sin nada','Venez les mains vides','Приходьте без нічого','Przyjdź z pustymi rękami'),
+m4p=r('Rackets and balls can be rented at the club. Just wear sports shoes.',
+ 'Raket ve top kulüpte kiralanır. Spor ayakkabını giy, gel.',
+ 'Ракетки и мячи можно взять напрокат в клубе. Нужна только спортивная обувь.',
+ 'Schläger und Bälle kann man im Club leihen. Nur Sportschuhe mitbringen.',
+ 'Palas y pelotas se alquilan en el club. Solo trae calzado deportivo.',
+ 'Raquettes et balles se louent au club. Prévoyez juste des chaussures de sport.',
+ 'Ракетки й м’ячі можна взяти напрокат у клубі. Потрібне лише спортивне взуття.',
+ 'Rakiety i piłki wypożyczysz w klubie. Wystarczą buty sportowe.'),
+mb=r('Plan my first lesson','İlk dersini planla','Записаться на первый урок','Erste Stunde planen','Reservar mi primera clase','Planifier mon premier cours','Записатися на перший урок','Zaplanuj pierwszą lekcję'),
+mc=r('Coaches speak English, Russian, Ukrainian, German and Turkish.',
+ 'Antrenörler Türkçe, İngilizce, Rusça, Ukraynaca ve Almanca konuşur.',
+ 'Тренеры говорят по-русски, по-украински, по-английски, по-немецки и по-турецки.',
+ 'Die Trainer sprechen Deutsch, Englisch, Russisch, Ukrainisch und Türkisch.',
+ 'Los entrenadores hablan inglés, ruso, ucraniano, alemán y turco.',
+ 'Les coachs parlent anglais, russe, ukrainien, allemand et turc.',
+ 'Тренери говорять українською, англійською, російською, німецькою й турецькою.',
+ 'Trenerzy mówią po angielsku, rosyjsku, ukraińsku, niemiecku i turecku.'),
+y0=r('Coach who speaks English','İngilizce konuşan antrenör','Тренер на английском','Trainer auf Englisch','Entrenador en inglés','Coach anglophone','Тренер англійською','Trener po angielsku'),
+y1=r('How to book a court','Kort nasıl ayırtılır','Как забронировать корт','So buchen Sie einen Platz','Cómo reservar pista','Réserver un terrain','Як забронювати корт','Jak zarezerwować kort'),
+y2=r('Padel for visitors','Turistler için padel','Падел для приезжих','Padel für Urlauber','Pádel para visitantes','Le padel pour les visiteurs','Падел для туристів','Padel dla przyjezdnych'),
+y3=r('Sarısu','Sarısu','Сарысу','Sarısu','Sarısu','Sarısu','Сарису','Sarısu'),
+# 3. игры
+more=r('All games this week','Bu haftanın tüm oyunları','Все игры недели','Alle Spiele der Woche','Todos los partidos de la semana','Toutes les parties de la semaine','Усі ігри тижня','Wszystkie gry tygodnia'),
+tf=r('Never played? Start with a trial lesson or a beginners’ tournament.',
+ 'Hiç oynamadın mı? Deneme dersiyle ya da yeni başlayanlar turnuvasıyla başla.',
+ 'Ни разу не играли? Начните с пробного занятия или турнира для новичков.',
+ 'Noch nie gespielt? Beginnen Sie mit einer Probestunde oder einem Anfängerturnier.',
+ '¿Nunca has jugado? Empieza con una clase de prueba o un torneo para principiantes.',
+ 'Jamais joué\xa0? Commencez par un cours d’essai ou un tournoi débutants.',
+ 'Жодного разу не грали? Почніть із пробного заняття або турніру для новачків.',
+ 'Nigdy nie grałeś? Zacznij od lekcji próbnej albo turnieju dla początkujących.'),
+gm=r('All levels, partners rotate, fine to come alone','Her seviye, eşler değişir, tek gelebilirsin','Все уровни, партнёры меняются, можно одному','Alle Niveaus, Partner wechseln, allein kommen geht','Todos los niveles, se cambia de pareja, puedes venir solo','Tous niveaux, partenaires tournants, on peut venir seul','Усі рівні, партнери змінюються, можна самому','Wszystkie poziomy, partnerzy się zmieniają, można przyjść samemu'),
+ga=r('All levels','Her seviyeye açık','Все уровни','Alle Niveaus','Todos los niveles','Tous niveaux','Усі рівні','Wszystkie poziomy'),
+lq=r('A coach’s price we’ll tell you on WhatsApp.','Antrenör ücretini WhatsApp’tan söyleriz.','Цену тренера скажем в WhatsApp.','Den Trainerpreis nennen wir per WhatsApp.','El precio del entrenador te lo decimos por WhatsApp.','Le prix du coach, on vous le dit sur WhatsApp.','Ціну тренера скажемо у WhatsApp.','Cenę trenera podamy na WhatsAppie.'),
+lqx=r('Coach for 60 minutes: {x} ₺.','Antrenör, 60 dakika: {x} ₺.','Тренер на 60 минут: {x} ₺.','Trainer für 60 Minuten: {x} ₺.','Entrenador 60 minutos: {x} ₺.','Coach pour 60 minutes : {x} ₺.','Тренер на 60 хвилин: {x} ₺.','Trener na 60 minut: {x} ₺.'),
+# 6. нас четверо
+qh=r('We are four, none of us has played','Dört kişiyiz, hiçbirimiz oynamadı','Нас четверо, никто не играл','Wir sind zu viert, keiner hat gespielt','Somos cuatro y nadie ha jugado','Nous sommes quatre, aucun n’a joué','Нас четверо, ніхто не грав','Jest nas czworo, nikt nie grał'),
+qp=r('Book a court for the four of you and, if you like, a coach for the first time. Say whether you need rackets.',
+ 'Dördünüz için kort ayırtın, isterseniz ilk sefer için antrenör de. Raket lazım mı, yazın.',
+ 'Снимите корт на четверых и, если хотите, тренера на первый раз. Напишите, нужны ли ракетки.',
+ 'Buchen Sie einen Platz für vier und auf Wunsch einen Trainer fürs erste Mal. Schreiben Sie, ob Sie Schläger brauchen.',
+ 'Reserva una pista para los cuatro y, si quieres, un entrenador para la primera vez. Dinos si necesitáis palas.',
+ 'Réservez un terrain pour quatre et, si vous voulez, un coach pour la première fois. Dites si vous avez besoin de raquettes.',
+ 'Візьміть корт на чотирьох і, якщо хочете, тренера на перший раз. Напишіть, чи потрібні ракетки.',
+ 'Zarezerwuj kort dla czworga i, jeśli chcesz, trenera na pierwszy raz. Napisz, czy potrzebujecie rakiet.'),
+w4=r('Hello! We’d like to book a court at V7 Padel Antalya. [HUB-KORT] Length: {t}. Day and time: . How many of us: . Rackets needed: yes/no. Coach for the first time: yes/no.',
+ 'Merhaba! V7 Padel Antalya’da kort ayırtmak istiyoruz. [HUB-KORT] Süre: {t}. Gün ve saat: . Kaç kişiyiz: . Raket lazım mı: evet/hayır. İlk sefer için antrenör: evet/hayır.',
+ 'Здравствуйте! Хотим забронировать корт в V7 Padel Antalya. [HUB-KORT] Время игры: {t}. День и час: . Сколько нас: . Нужны ракетки: да/нет. Тренер на первый раз: да/нет.',
+ 'Hallo! Wir möchten einen Platz bei V7 Padel Antalya buchen. [HUB-KORT] Dauer: {t}. Tag und Uhrzeit: . Wie viele wir sind: . Schläger nötig: ja/nein. Trainer fürs erste Mal: ja/nein.',
+ '¡Hola! Queremos reservar una pista en V7 Padel Antalya. [HUB-KORT] Duración: {t}. Día y hora: . Cuántos somos: . Necesitamos palas: sí/no. Entrenador la primera vez: sí/no.',
+ 'Bonjour\xa0! Nous voudrions réserver un terrain chez V7 Padel Antalya. [HUB-KORT] Durée\xa0: {t}. Jour et heure\xa0: . Nombre de joueurs\xa0: . Raquettes\xa0: oui/non. Coach pour la première fois\xa0: oui/non.',
+ 'Вітаю! Хочемо забронювати корт у V7 Padel Antalya. [HUB-KORT] Час гри: {t}. День і година: . Скільки нас: . Потрібні ракетки: так/ні. Тренер на перший раз: так/ні.',
+ 'Dzień dobry! Chcemy zarezerwować kort w V7 Padel Antalya. [HUB-KORT] Czas gry: {t}. Dzień i godzina: . Ile nas jest: . Potrzebne rakiety: tak/nie. Trener na pierwszy raz: tak/nie.'),
+w5=r('Hello! I’ve never played padel and would like a first lesson. [HUB-DERS] Day and time: . My language: ',
+ 'Merhaba! Hiç padel oynamadım, ilk dersimi ayarlamak istiyorum. [HUB-DERS] Gün ve saat: ',
+ 'Здравствуйте! Я ни разу не играл(а) в падел, хочу первый урок. [HUB-DERS] День и время: . Удобный язык: ',
+ 'Hallo! Ich habe noch nie Padel gespielt und möchte eine erste Stunde. [HUB-DERS] Tag und Uhrzeit: . Meine Sprache: ',
+ '¡Hola! Nunca he jugado al pádel y quiero una primera clase. [HUB-DERS] Día y hora: . Mi idioma: ',
+ 'Bonjour\xa0! Je n’ai jamais joué au padel et je voudrais un premier cours. [HUB-DERS] Jour et heure\xa0: . Ma langue\xa0: ',
+ 'Вітаю! Я жодного разу не грав(ла) у падел, хочу перший урок. [HUB-DERS] День і час: . Зручна мова: ',
+ 'Dzień dobry! Nigdy nie grałem w padla, chcę pierwszą lekcję. [HUB-DERS] Dzień i godzina: . Mój język: '),
+mp=r('Free hours are visible in the {mp} app without signing in; to book there, create an account.',
+ 'Boş saatler {mp} uygulamasında giriş yapmadan görünür; oradan ayırtmak için hesap aç.',
+ 'Свободные часы видны в приложении {mp} без входа; чтобы забронировать там, создайте аккаунт.',
+ 'Freie Zeiten sehen Sie in der App {mp} ohne Anmeldung; zum Buchen dort legen Sie ein Konto an.',
+ 'Las horas libres se ven en la app {mp} sin iniciar sesión; para reservar allí, crea una cuenta.',
+ 'Les créneaux libres sont visibles dans l’appli {mp} sans connexion\xa0; pour y réserver, créez un compte.',
+ 'Вільні години видно в застосунку {mp} без входу; щоб забронювати там, створіть акаунт.',
+ 'Wolne godziny widać w aplikacji {mp} bez logowania; żeby tam zarezerwować, załóż konto.'),
+# цена урока: место есть, сумма — из clubs_data.pricing.lesson_60, как цена корта; суммы нет — честное «скажем в WhatsApp»
+lpx=r('A 60-minute lesson is {x} ₺, separate from the court.','60 dakikalık ders {x} ₺, kort fiyatından ayrı.','Урок 60 минут стоит {x} ₺, отдельно от корта.','Eine 60-Minuten-Stunde kostet {x} ₺, getrennt vom Platz.','Una clase de 60 minutos cuesta {x} ₺, aparte de la pista.','Un cours de 60 minutes coûte {x} ₺, en plus du terrain.','Урок 60 хвилин коштує {x} ₺, окремо від корту.','Lekcja 60 minut kosztuje {x} ₺, osobno od kortu.'),
+# 4: оговорка одной строкой (на первом экране остаётся)
+disc=r('Guide by V7 Padel Antalya, one of the clubs on the map. Club advertising.',
+ 'Rehberi V7 Padel Antalya hazırlıyor. Kulübün tanıtım içeriğidir.',
+ 'Гид ведёт V7 Padel Antalya, один из клубов на карте. Реклама клуба.',
+ 'Guide von V7 Padel Antalya, einem der Clubs auf der Karte. Clubwerbung.',
+ 'Guía de V7 Padel Antalya, uno de los clubes del mapa. Publicidad del club.',
+ 'Guide de V7 Padel Antalya, l’un des clubs de la carte. Publicité du club.',
+ 'Гід веде V7 Padel Antalya, один із клубів на карті. Реклама клубу.',
+ 'Przewodnik V7 Padel Antalya, jednego z klubów na mapie. Reklama klubu.'),
+# Arena (Düzağaç): Research 26.12 09:42 — Google «закрыто навсегда»; у Padel Park оставляем Lara и Efeler
+ppd=r('Lara, Efeler','Lara, Efeler','Лара, Эфелер','Lara, Efeler','Lara, Efeler','Lara, Efeler','Лара, Ефелер','Lara, Efeler'),
+ppp=r('Covered and outdoor courts in two places.','İki noktada üstü kapalı ve açık kortlar.','Корты под крышей и открытые, в двух местах.','Überdachte und offene Plätze an zwei Orten.','Pistas techadas y al aire libre en dos sitios.','Terrains couverts et extérieurs à deux adresses.','Корти під дахом і відкриті, у двох місцях.','Korty zadaszone i odkryte w dwóch miejscach.'),
+)
+YS=['english-speaking-padel-coach-antalya','padel-court-booking-antalya','padel-antalya-tourists','padel-sarisu-antalya']
+
+def code1(s,c):
+    import re
+    if '['+c+']' in s: return s
+    m=re.search(r'[.]\s',s)
+    return (s[:m.end()]+'['+c+'] '+s[m.end():]) if m else s.rstrip()+' ['+c+']'
+
+def code(T):
+    """[КОД] в каждое сообщение WhatsApp, если его там ещё нет: после первой фразы, до вопросов, которые человек дописывает."""
+    import re
+    for k,c in CODES.items():
+        if k not in T: continue
+        for l,s in T[k].items():
+            if '['+c+']' in s: continue
+            m=re.search(r'[.]\s',s)
+            T[k][l]=(s[:m.end()]+'['+c+'] '+s[m.end():]) if m else s.rstrip()+' ['+c+']'
+
+def apply(T,lesson=None):
+    for k,v in N.items(): T[k]=v
+    T.pop('duz',None)  # точка Düzağaç (Arena) снята с карты
+    if lesson:
+        T['lp']={l:s[:s.rfind('. ')+2]+T['lpx'][l].replace('{x}',str(lesson)) for l,s in T['lp'].items()}  # последняя фраза «цену назовём в WhatsApp» → цена
+        T['lq']={l:s.replace('{x}',str(lesson)) for l,s in T['lqx'].items()}
+    code(T)
+    return T

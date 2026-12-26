@@ -78,6 +78,13 @@ def prices():
     return rows
 
 
+def lesson_price():
+    """Цена урока 60 минут из того же clubs_data.pricing, что и корт (ключ lesson_60). Ключа нет — None: на странице «цену скажем в WhatsApp»."""
+    clubs = json.loads((SRC / "clubs_data.json").read_text(encoding="utf-8"))
+    clubs = clubs.get("clubs", clubs) if isinstance(clubs, dict) else clubs
+    return next(c for c in clubs if c.get("primary"))["pricing"].get("lesson_60")
+
+
 def guide_href(slug, lang):
     """Ссылка на статью гида: на языке страницы, если она есть в docs/, иначе английская."""
     if (DOCS / PREFIX[lang] / slug / "index.html").exists():

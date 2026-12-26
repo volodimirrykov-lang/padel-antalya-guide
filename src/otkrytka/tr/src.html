@@ -265,31 +265,51 @@ footer .ct{margin-top:6px}footer .ct a{color:inherit;text-underline-offset:4px;w
 .rv{animation:rv .45s cubic-bezier(.2,.9,.2,1) both}@keyframes rv{from{translate:0 42px;rotate:var(--rr,1.5deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .noface{display:block;width:100%;height:auto;background:repeating-linear-gradient(135deg,#F3D9AE 0 14px,#FBD9AE 14px 28px)}
+
+/* Hub 26.12 09:40 — шесть переделок */
+.pq{font-weight:600;margin:-4px 0 10px!important}.pq b{font-size:1.5em;color:var(--brick);margin-right:4px}
+.tf{font-weight:700;margin-top:6px}.tkt small.tn{font-weight:600;opacity:.8}
+.q4{border-top:2px dashed #0b3a4255;padding-top:14px;margin:4px 0 16px}.q4 h3{font-size:clamp(22px,2vw,27px);margin:0 0 6px}.q4 p{margin:0 0 6px;font-size:17px;line-height:1.35}.q4 .mpl a{color:inherit;font-weight:700}
+.min{grid-template-columns:repeat(2,1fr)!important}
+@media (min-width:601px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)!important}.min .stp svg,.min .stp img{aspect-ratio:2!important}}
+.lead,.pst,.card,.ctp,.upd,.st,.want,.hand,.fin .bx p,.net,.oc,.sec,.min .stp,.min li .stp,.stl .stp,.stl li .stp,.msg p{transform:none!important;rotate:none}
+.go .st{animation:none}
+.msg p{font:600 clamp(17px,1.4vw,20px)/1.3 Jost,"Trebuchet MS",sans-serif!important}
+@media (max-width:600px){
+ .min{display:grid!important;overflow:visible!important;margin:0!important;padding:0!important;gap:10px!important}.min li{flex:none!important}.min h3{font-size:18px}.min p{font-size:15px}
+ .mo ul{display:grid!important;grid-template-columns:1fr 1fr;overflow:visible!important;margin:0!important;padding:0!important}.mo li{flex:none!important}
+ .q4 p{font-size:16px}
+ .js .tk:not(.all) .bn li:not(.m):not(.ph){display:none}.js .tk:not(.all) .bn:not(:has(li.m)){display:none}
+ .lead .nx{order:0;margin:0 0 9px}.lead .pq{margin:0 0 10px!important}
+ .sch{color:var(--ink)!important;background:var(--cream)}
+ .xt{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;margin:4px 0 0!important;padding:0!important;gap:0 14px!important}.xt b{width:100%;margin-bottom:-6px}
+ .hp,.ph,.ros .print,.lp .print:last-child,.fp .print:last-child{display:none!important}
+}
 </style></head><body>
 {{DEFS}}
 <header class="hero" id="top">{{HERO}}
 <div class="in top"><a class="logo" href="#top">{{LOGO}}<span>Padel Antalya<small>{{sub}}</small></span></a><nav class="nav" aria-label="Sayfa"><a href="#t">{{tour}}</a><a href="#f">{{first}}</a><a href="#p">{{price}}</a><a href="#c">{{clubs}}</a><a href="#u">{{les}}</a><a class="g" href="#g">{{gds}}</a></nav><nav class="lang" aria-label="Dil">{{LANGS}}</nav></div>
 <div class="in hg"><div class="hl"><h1><small>{{city_}} <i class="yr"><b>2027</b></i></small>İş çıkışı<br>kortta<br>buluşalım</h1>
-<div class="lead"><p>{{lead}}</p>{{NX}}<nav class="jl" aria-label="Padel Antalya"><a href="#p">{{j_p}}</a><a href="#u">{{j_u}}</a><a href="#one">{{j_o}}</a></nav><div class="cta"><a class="btn" href="{{W0}}">{{WI}}{{wa}}</a><a class="lk" href="#t">{{wk}}</a></div><p class="disc">{{disc}}</p></div></div>
+<div class="lead"><p>{{l1}}</p><p class="pq"><b>{{Q0}}&nbsp;₺</b> {{pq}}</p>{{NX}}<nav class="jl" aria-label="Padel Antalya"><a href="#p">{{j_p}}</a><a href="#u">{{j_u}}</a><a href="#one">{{j_o}}</a><a href="#q4">{{j_4}}</a></nav><div class="cta"><a class="btn" href="{{W0}}">{{WI}}{{wa}}</a><a class="lk" href="#t">{{wk}}</a></div><p class="disc">{{disc}}</p></div></div>
 <div class="hp">{{F_s1}}{{F_s3}}{{F_s2}}</div></div></header>
 <main>
-<section class="tk" id="t"><div class="in"><div class="hd"><div><h2>{{th}}</h2><p class="hand">{{ts}}</p><p>{{tp}}</p></div><div class="ur"><span class="upd">{{upd}}</span><a class="lk" data-g="tournaments-antalya-this-week">{{tl}}</a></div></div>
+<section class="fi perf" id="f"><div class="in fg"><div><h2>{{fh}}</h2><p class="hand">{{fs}}</p><p>{{fp}}</p><div class="act"><a class="btn t" href="{{W5}}">{{WI}}{{fb}}</a><a class="lk" data-g="padel-rules-how-to-play">{{fl}}</a></div></div><ol class="min">{{MIN}}</ol></div></section>
+
+<section class="tk" id="t"><div class="in"><div class="hd"><div><h2>{{th}}</h2><p class="hand">{{ts}}</p><p>{{tp}}</p><p class="tf">{{tf}}</p></div><div class="ur"><span class="upd">{{upd}}</span><a class="lk" data-g="tournaments-antalya-this-week">{{tl}}</a></div></div>
 <div class="bn ev"><h3>{{eve}}<small>{{eve2}}</small></h3><ul>{{EVE}}<li class="ph p2">{{F_t2}}</li><li class="ph p1">{{F_t1}}</li><li class="ph p3">{{F_t3}}</li></ul></div>
 <div class="bn mo"><h3>{{mor}}<small>{{mor2}}</small></h3><ul>{{MOR}}</ul></div><button class="btn t more" type="button">{{MORE}}</button></div></section>
-
-<section class="fi perf" id="f"><div class="in fg"><div><h2>{{fh}}</h2><p class="hand">{{fs}}</p><p>{{fp}}</p><div class="act"><a class="btn t" href="{{W4}}">{{WI}}{{fb}}</a><a class="lk" data-g="padel-rules-how-to-play">{{fl}}</a></div></div><ol class="min">{{MIN}}</ol></div></section>
 
 <section class="solo perf" id="one"><div class="in"><div class="pc"><div class="lft"><div class="msg"><p>– {{q1}}</p><p>– {{q2}}</p><p>– {{q3}}</p></div>{{F_one}}</div>
 <div class="card"><div class="l"><h2>{{sh}}</h2><p class="hand want">{{sh2}}</p><p>{{sa}}</p><div class="act"><a class="btn" href="{{W1}}">{{WI}}{{sb}}</a><a class="lk" data-g="padel-antalya-open-play">{{sl}}</a></div></div>
 <div class="rr"><div class="stm">{{PM}}<div class="sp">{{SPI}}</div></div><p class="near">{{sn}}</p><div class="adr">{{NEAR}}</div></div></div></div></div></section>
 
 <section class="pr perf" id="p"><div class="in pg"><div><h2>{{ph}}</h2><p class="big"><b><span data-q>{{Q0}}</span>&nbsp;₺</b><span>{{per}}</span></p><p class="crt">{{crt}}</p>
-<div class="tabs" role="group" aria-label="60, 90, 120">{{TABS}}</div><p class="n">{{pn}}</p><div class="act"><a class="btn w4" href="{{W4}}" data-u="{{WAU}}" data-t="{{w4}}">{{WI}}{{book}}</a><a class="lk" data-g="padel-court-prices-antalya">{{pl}}</a></div></div>
+<div class="tabs" role="group" aria-label="60, 90, 120">{{TABS}}</div><p class="n">{{pn}}</p><div class="q4" id="q4"><h3>{{qh}}</h3><p>{{qp}}</p><p class="lq">{{lq}}</p><p class="mpl">{{MPL}}</p></div><div class="act"><a class="btn w4" href="{{W4}}" data-u="{{WAU}}" data-t="{{w4}}">{{WI}}{{book}}</a><a class="lk" data-g="padel-court-prices-antalya">{{pl}}</a></div></div>
 <div class="cw"><div class="ctp"><div class="ctb"><div class="ctz">{{COURT}}<div class="q"><div class="me"><b><span data-q>{{Q0}}</span> ₺</b><span>{{you}}</span></div><div><b><span data-q>{{Q0}}</span> ₺</b><span>{{opp}}</span></div><div><b><span data-q>{{Q0}}</span> ₺</b><span>{{mate}}</span></div><div><b><span data-q>{{Q0}}</span> ₺</b><span>{{opp}}</span></div></div><div class="net"><span><span data-c>{{C0}}</span> ₺</span><small>{{cw}}</small></div></div></div></div>{{F_four}}</div></div></section>
 
 <section class="cl perf" id="c"><div class="in"><div class="ch"><h2>{{ch}}</h2><p class="hand">{{cs}}</p><p class="cn">{{cn}}</p></div><div class="cg">
 <div class="sheet"><div class="fold"><div>{{MAPW}}{{MAPT}}
-<svg class="rope rw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 49L45.6 55M67 50L52.5 60M68 50L64.6 68"/></svg><svg class="rope rn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 44L55 50M72 45L62 59.5M78 45L77 71"/></svg>
+<svg class="rope rw" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M67 50L52.5 60M68 50L64.6 68"/></svg><svg class="rope rn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M72 45L62 59.5M78 45L77 71"/></svg>
 <div class="cre"></div>
 <a class="dst w" style="--x:5%;--y:69%;--mx:8.5%;--my:67.5%" data-g="padel-kemer">{{kemer}}</a>
 <a class="dst w" style="--x:27.5%;--y:71.5%;--mx:25%;--my:80.5%" data-g="konyaalti-padel-kortlari">{{kon}}</a>
@@ -297,7 +317,7 @@ footer .ct{margin-top:6px}footer .ct a{color:inherit;text-underline-offset:4px;w
 <span class="dst" style="--x:47.3%;--y:49%;--mx:39.5%;--my:45.5%">{{dos}}</span>
 <a class="dst" style="--x:78.5%;--y:57.5%;--mx:84.5%;--my:61.5%" data-g="padel-lara-antalya">{{lara}}</a>
 <a class="dst" style="--x:88.5%;--y:58%;--mx:91.5%;--my:69%" data-g="padel-belek">{{belek}}</a>
-<i class="dt" style="--x:45.6%;--y:55%;--mx:55%;--my:50%"><span>{{duz}}</span></i><i class="dt" style="--x:52.5%;--y:60%;--mx:62%;--my:59.5%"><span>{{efe}}</span></i><i class="dt" style="--x:64.6%;--y:68%;--mx:77%;--my:71%"></i>
+<i class="dt" style="--x:52.5%;--y:60%;--mx:62%;--my:59.5%"><span>{{efe}}</span></i><i class="dt" style="--x:64.6%;--y:68%;--mx:77%;--my:71%"></i>
 <a class="pin a" style="--x:29.5%;--y:58.6%;--mx:26.5%;--my:65%" href="#c1">V7 Padel Antalya<small>{{own}}</small></a>
 <a class="pin n" style="--x:69.5%;--y:48.5%;--mx:74%;--my:41%" href="#c3">Padel Park<small>{{ppd}}</small></a>
 <a class="pin d" style="--x:55.5%;--y:71%;--mx:67%;--my:71.5%" href="#c2">Lara Padel Club<small>{{lad}}</small></a>
