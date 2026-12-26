@@ -30,3 +30,10 @@ def test_sitemap_dates_not_all_today():
     sm = (ROOT / "docs" / "sitemap.xml").read_text()
     assert sm.count("<lastmod>") > 50
     assert len(set(__import__("re").findall(r"<lastmod>([^<]+)", sm))) > 1
+
+
+def test_fingerprint_ignores_fonts_and_german_stamp():
+    a = '<style>@font-face{src:url(data:font/woff2;base64,AAAA+bb/1=)}</style><p>Stand: 26.12., 17:41</p><p>x</p>'
+    c = '<style>@font-face{src:url(data:font/woff2;base64,ZZZZ+qq/9=)}</style><p>Stand: 27.12., 07:05</p><p>x</p>'
+    assert b.page_fingerprint(a) == b.page_fingerprint(c)
+    assert b.page_fingerprint(a) != b.page_fingerprint(a.replace("<p>x</p>", "<p>y</p>"))

@@ -670,7 +670,10 @@ details summary{{cursor:pointer;font-size:15px}}details{{padding:14px 18px}}</st
 # содержимое страницы. Сравниваем отпечаток HTML без штампов времени (даты, «обновлено 26.12, 10:51»)
 # с прошлым; хранилище — src/sitemap_lastmod.json {url: [отпечаток, дата]}.
 LASTMOD_FILE = Path(__file__).parent / "sitemap_lastmod.json"
-_VOLATILE = re.compile(r"20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d,? \d\d:\d\d\b|_20\d\d-\d\d-\d\d")
+# Codex 26.12 (#126670): вшитые шрифты пересобираются при каждой сборке (TTFont пишет время) — не содержимое;
+# немецкий штамп «Stand: 26.12., 17:41» — с точкой после месяца.
+_VOLATILE = re.compile(r"data:[\w.+/-]*(?:;[\w.+-]+=[^;,\s]*)*;base64,[A-Za-z0-9+/=]+"
+                       r"|20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d\.?,? \d\d:\d\d\b|_20\d\d-\d\d-\d\d")
 
 
 def page_fingerprint(html):
