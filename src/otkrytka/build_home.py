@@ -41,6 +41,75 @@ def _assets(dst, kind, folder):
         shutil.copy(f, d / f.name)
 
 
+def _speed(out, pages):
+    """Hub 26.12 10:27 (скорость без смены вида).
+    1) Jost — preload в начале head (замер 26.12: без него LCP en 2,4 с, с ним 2,2 с).
+    2) Caveat (рукописный) урезан до знаков, которые есть на страницах: 140 КБ → десятки.
+       Новые слова в текстах сами попадут в набор при сборке."""
+    import re as _re
+    from fontTools import subset as _ss
+    chars = set()
+    for p in pages:
+        h = p.read_text(encoding="utf-8")
+        chars |= set(_re.sub(r"<[^>]+>", " ", h))
+    chars |= set("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ .,:;!?'\"«»—–-()₺%")
+    uni = sorted(ord(c) for c in chars if ord(c) > 31)
+    for d in ("t", "tr"):
+        for f in sorted((out / "otk" / d).glob("caveat-*.woff2")):
+            o = _ss.Options(); o.flavor = "woff2"; o.layout_features = ["*"]
+            fnt = _ss.load_font(str(f), o)
+            s = _ss.Subsetter(o); s.populate(unicodes=uni); s.subset(fnt)
+            _ss.save_font(fnt, str(f), o)
+    # 3) Крупный заголовок на карте (ANTALYA, 2027) — самый большой элемент первого экрана (LCP).
+    #    Он ждал скачивания Jost; теперь в страницу вшит срез Jost 800 только с его буквами (~2 КБ):
+    #    тот же шрифт и та же толщина, вид не меняется, заголовок рисуется сразу с HTML.
+    import base64 as _b64, io as _io
+    from fontTools.ttLib import TTFont as _TT
+    from fontTools.varLib import instancer as _inst
+    for p in pages:
+        h = p.read_text(encoding="utf-8")
+        big = set()
+        for m in _re.finditer(r'<text([^>]*font-weight="800"[^>]*)>([^<]*)</text>', h):
+            if "Jost" in m.group(1):
+                big |= set(m.group(2))
+        if not big:
+            continue
+        d = "tr" if p.parent.name == "tr" else "t"
+        cut = []
+        for fn in ("jost-latin", "jost-latin-ext", "jost-cyrillic"):
+            f = _TT(str(out / "otk" / d / f"{fn}.woff2"))
+            cmap = f.getBestCmap()
+            mine = [ord(c) for c in big if ord(c) in cmap]
+            if not mine:
+                continue
+            f = _inst.instantiateVariableFont(f, {"wght": 800})
+            o = _ss.Options(); o.flavor = "woff2"; o.layout_features = ["kern"]; o.hinting = False
+            s = _ss.Subsetter(o); s.populate(unicodes=mine); s.subset(f)
+            b = _io.BytesIO(); f.flavor = "woff2"; f.save(b)
+            cut.append(f"@font-face{{font-family:'JostH';font-weight:800;font-display:block;src:url(data:font/woff2;base64,{_b64.b64encode(b.getvalue()).decode()}) format('woff2');unicode-range:{','.join('U+%04X' % u for u in sorted(mine))}}}")
+        h = _re.sub(r'(<text[^>]*?)font-family="Jost,sans-serif"([^>]*font-weight="800")', r'\1font-family="JostH,Jost,sans-serif"\2', h)
+        h = _re.sub(r'(<text[^>]*font-weight="800"[^>]*?)font-family="Jost,sans-serif"', r'\1font-family="JostH,Jost,sans-serif"', h)
+        h = h.replace("<style>", "<style>" + "".join(cut), 1)
+        p.write_text(h, encoding="utf-8")
+    # 4) Снимки и текстуры бумаги не задерживают первый экран: снимки — loading=lazy (в кадре они
+    #    грузятся сразу после разметки), текстуры подставляются после загрузки страницы.
+    for p in pages:
+        h = p.read_text(encoding="utf-8")
+        h = h.replace("<img fetchpriority=high ", "<img loading=lazy ")
+        h = _re.sub(r"<img (?!loading=)", "<img loading=lazy ", h)
+        h = _re.sub(r'<image href="([^"]*/st-[a-z]+\.webp)"', r'<image data-st="\1"', h)
+        h = h.replace("</body>", "<script>addEventListener('load',()=>document.querySelectorAll('image[data-st]').forEach(e=>e.setAttribute('href',e.dataset.st)))</script></body>", 1)
+        p.write_text(h, encoding="utf-8")
+    for p in pages:
+        h = p.read_text(encoding="utf-8")
+        ap = "../otk/" if p.parent != out else "otk/"
+        d = "tr" if "/tr/" in str(p.relative_to(out).as_posix()) or p.parent.name == "tr" else "t"
+        lang = p.parent.name if p.parent != out else "en"
+        fs = ["jost-latin.woff2", "jost-latin-ext.woff2"] + (["jost-cyrillic.woff2"] if lang in ("ru", "uk") else [])
+        pre = "".join(f'<link rel="preload" href="{ap}{d}/{x}" as="font" type="font/woff2" crossorigin>' for x in fs)
+        p.write_text(h.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + pre, 1), encoding="utf-8")
+
+
 def build(out, noindex=False):
     out = Path(out).resolve()
     if (live.DOCS.resolve() == out) or live.DOCS.resolve() in out.parents:
@@ -68,6 +137,7 @@ def build(out, noindex=False):
         for p in pages:
             h = p.read_text(encoding="utf-8")
             p.write_text(h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">', 1), encoding="utf-8")
+    _speed(out, pages)
     # каждая картинка и файл, на которые ссылается страница, лежат рядом
     missing = []
     for p in pages:
