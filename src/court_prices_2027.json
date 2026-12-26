@@ -180,16 +180,6 @@
   "new": "When four play, 60 minutes cost {d60p} TL per person on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays (whole court {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person (court {d90} and {e90} TL), two hours {d120p} and {e120p} TL (court {d120} and {e120} TL). VAT included."
  },
  {
-  "lang": "en",
-  "old": "Court hire is separate: {court_60_pp} TL per person per hour when four play ({court_60|,} TL for the court).",
-  "new": "Court hire is separate: per hour {d60p} TL per person when four play on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays ({d60} and {e60} TL for the court), VAT included."
- },
- {
-  "lang": "ru",
-  "old": "Аренда корта считается отдельно: {court_60_pp} ₺ с человека за час вчетвером (корт {court_60| } ₺).",
-  "new": "Аренда корта считается отдельно: час вчетвером стоит {d60p} ₺ с человека в будни до 17:00 и {e60p} ₺ с 17:00, в выходные и праздники (корт {d60} и {e60} ₺), с KDV."
- },
- {
   "lang": "tr",
   "old": "dört kişide kişi başı 60 dakika {court_60_pp} TL, 90 dakika {court_90_pp} TL, 2 saat {court_120_pp|.} TL; kortun tamamı {court_60|.} TL, {court_90|.} TL ve {court_120|.} TL.",
   "new": "dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir."

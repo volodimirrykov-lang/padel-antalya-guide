@@ -227,7 +227,7 @@
     ],
     [
      "How much does a padel court cost in Antalya?",
-     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). Coaching and memberships are priced separately. Other clubs vary — ask directly."
+     "At V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes (the whole court is {court_60|,} TL), {court_90_pp} TL per person for 90 minutes ({court_90|,} TL per court) and {court_120_pp|,} TL per person for 2 hours ({court_120|,} TL per court). A lesson has its own price, with the court, rackets and balls included. Other clubs vary — ask directly."
     ],
     [
      "Where can I take padel lessons in Antalya?",
@@ -250,7 +250,7 @@
      ],
      [
       "Antalya'da padel kortu ücreti ne kadar?",
-      "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Antrenörlük ve üyelikler ayrı fiyatlandırılıyor. Diğer kulüplerde fiyatlar farklı olabilir — doğrudan sormanız en iyisi."
+      "V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Dersin kendi fiyatı var; kort, raket ve toplar buna dahil. Diğer kulüplerde fiyatlar farklı olabilir — doğrudan sormanız en iyisi."
      ],
      [
       "Antalya'da padel dersi nereden alınır?",
@@ -274,7 +274,7 @@
      ],
      [
       "Сколько стоит падел-корт в Анталье?",
-      "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Тренировки и членства оплачиваются отдельно. В других клубах цены отличаются — уточняйте напрямую."
+      "В V7 Padel Antalya игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). У занятия своя цена, корт, ракетки и мячи в неё уже входят. В других клубах цены отличаются — уточняйте напрямую."
      ],
      [
       "Где взять уроки падела в Анталье?",
@@ -298,7 +298,7 @@
      ],
      [
       "Скільки коштує падел-корт в Анталії?",
-      "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Тренування та членства оплачуються окремо. В інших клубах ціни відрізняються — уточнюйте напряму."
+      "У V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Заняття має власну ціну, корт, ракетки й м'ячі в неї вже входять. В інших клубах ціни відрізняються — уточнюйте напряму."
      ],
      [
       "Де взяти уроки падела в Анталії?",
@@ -322,7 +322,7 @@
      ],
      [
       "Was kostet ein Padelplatz in Antalya?",
-      "Bei V7 Padel Antalya kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Training und Mitgliedschaften kosten extra. Andere Clubs variieren — direkt nachfragen."
+      "Bei V7 Padel Antalya kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Eine Trainerstunde hat einen eigenen Preis, Platz, Schläger und Bälle sind darin enthalten. Andere Clubs variieren — direkt nachfragen."
      ],
      [
       "Wo kann ich in Antalya Padelunterricht nehmen?",
@@ -346,7 +346,7 @@
      ],
      [
       "Ile kosztuje kort do padla w Antalyi?",
-      "W V7 Padel Antalya gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut (cały kort {court_60} TL), {court_90_pp} TL od osoby za 90 minut (kort {court_90} TL) i {court_120_pp} TL od osoby za 2 godziny (kort {court_120} TL). Treningi i członkostwa są wyceniane osobno. Inne kluby — pytaj bezpośrednio."
+      "W V7 Padel Antalya gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut (cały kort {court_60} TL), {court_90_pp} TL od osoby za 90 minut (kort {court_90} TL) i {court_120_pp} TL od osoby za 2 godziny (kort {court_120} TL). Lekcja ma własną cenę, kort, rakiety i piłki są w niej wliczone. Inne kluby — pytaj bezpośrednio."
      ],
      [
       "Gdzie wziąć lekcje padla w Antalyi?",
@@ -380,7 +380,7 @@
     ],
     [
      "What is included in the court hire price?",
-     "Court hire at V7 Padel Antalya covers the court only. Rackets and balls can be rented at the club for a separate fee. Coaching, locker use and pro-shop equipment are priced separately."
+     "Court hire at V7 Padel Antalya covers the court only. Rackets and balls can be rented at the club for a separate fee. A lesson has its own price, with the court, rackets and balls included. Pro-shop equipment is priced separately."
     ],
     [
      "How do I pay for a padel court in Antalya?",
@@ -411,7 +411,7 @@
      ],
      [
       "Kort ücretine ne dahil?",
-      "V7 Padel Antalya'da kort ücretine yalnızca kort dahildir. Raket ve top kulüpte ayrı ücretle kiralanır. Antrenörlük ve pro-shop ayrı ücretlendirilir."
+      "V7 Padel Antalya'da kort ücretine yalnızca kort dahildir. Raket ve top kulüpte ayrı ücretle kiralanır. Dersin kendi fiyatı var; kort, raket ve toplar buna dahil. Pro-shop ürünleri ayrı ücretlendirilir."
      ],
      [
       "Ödeme nasıl yapılır?",
@@ -443,7 +443,7 @@
      ],
      [
       "Что входит в цену корта?",
-      "В V7 Padel Antalya в цену корта входит только корт. Ракетки и мячи можно взять напрокат в клубе за отдельную плату. Тренировки и pro-shop оплачиваются отдельно."
+      "В V7 Padel Antalya в цену корта входит только корт. Ракетки и мячи можно взять напрокат в клубе за отдельную плату. У занятия своя цена, корт, ракетки и мячи в неё уже входят. Товары pro-shop оплачиваются отдельно."
      ],
      [
       "Как оплатить корт?",
@@ -475,7 +475,7 @@
      ],
      [
       "Що входить у ціну оренди корту?",
-      "У V7 Padel Antalya в ціну корту входить лише корт. Ракетки та м'ячі можна взяти напрокат у клубі за окрему плату. Тренування та pro-shop оплачуються окремо."
+      "У V7 Padel Antalya в ціну корту входить лише корт. Ракетки та м'ячі можна взяти напрокат у клубі за окрему плату. Заняття має власну ціну, корт, ракетки й м'ячі в неї вже входять. Товари pro-shop оплачуються окремо."
      ],
      [
       "Як оплатити падел-корт в Анталії?",
@@ -507,7 +507,7 @@
      ],
      [
       "Was ist im Platzpreis enthalten?",
-      "Im Platzpreis bei V7 Padel Antalya ist nur der Platz enthalten. Schläger und Bälle kann man im Club gegen Gebühr leihen. Training, Schließfächer und Pro-Shop-Ausrüstung kosten extra."
+      "Im Platzpreis bei V7 Padel Antalya ist nur der Platz enthalten. Schläger und Bälle kann man im Club gegen Gebühr leihen. Eine Trainerstunde hat einen eigenen Preis, Platz, Schläger und Bälle sind darin enthalten. Pro-Shop-Ausrüstung kostet extra."
      ],
      [
       "Wie bezahle ich einen Padelplatz in Antalya?",
@@ -539,7 +539,7 @@
      ],
      [
       "Co obejmuje cena wynajmu kortu?",
-      "Cena wynajmu kortu w V7 Padel Antalya obejmuje tylko kort. Rakiety i piłki można wypożyczyć w klubie za dodatkową opłatą. Treningi, szafki i sprzęt z pro shopu są płatne osobno."
+      "Cena wynajmu kortu w V7 Padel Antalya obejmuje tylko kort. Rakiety i piłki można wypożyczyć w klubie za dodatkową opłatą. Lekcja ma własną cenę, kort, rakiety i piłki są w niej wliczone. Sprzęt z pro shopu jest płatny osobno."
      ],
      [
       "Jak zapłacić za kort w Antalyi?",
@@ -2674,11 +2674,11 @@
    "title": "English-Speaking Padel Coach in Antalya ({year}) — Lessons for Visitors & Expats",
    "desc": "Looking for padel coaching in English in Antalya? Where to find an English-speaking coach, what a lesson covers, prices and how to book.",
    "h1": "English-speaking padel coach in Antalya",
-   "intro": "You do not need Turkish to learn padel in Antalya. The city's main club coaches in several languages, and lessons for visitors are booked as one-offs without membership.",
+   "intro": "You do not need Turkish to learn padel in Antalya. The city's main club coaches in English, and lessons for visitors are booked as one-offs without membership.",
    "faqs": [
     [
      "Can I find a padel coach who speaks English in Antalya?",
-     "Yes. V7 Padel Antalya in Konyaaltı coaches in Turkish, English, Russian, Ukrainian and German — say which language you prefer when booking and the club assigns a coach accordingly."
+     "Yes. V7 Padel Antalya in Konyaaltı coaches in English and Turkish. Need another language? Ask on WhatsApp before you book."
     ],
     [
      "What happens in a first lesson?",
@@ -2694,18 +2694,18 @@
     ],
     [
      "How much does coaching cost?",
-     "Prices depend on format (private, pair, small group) and change seasonally — ask the club directly on WhatsApp for the current rate card. Court hire is separate: {court_60_pp} TL per person per hour when four play ({court_60|,} TL for the court)."
+     "Prices depend on format (private, pair, small group) and change seasonally — ask the club directly on WhatsApp for the current rate card. The court, rackets and balls are already included in the lesson price."
     ]
    ],
    "ru": {
     "title": "Тренер по паделу с английским в Анталье ({year}) — занятия для приезжих",
-    "desc": "Нужен тренер по паделу, говорящий по-английски или по-русски? Где найти в Анталье, что на первом занятии, цены и как записаться.",
-    "h1": "Тренер по паделу с английским (и русским) в Анталье",
-    "intro": "Чтобы учиться паделу в Анталье, турецкий не нужен: в главном клубе города тренируют на нескольких языках, а разовое занятие берут без всякого членства.",
+    "desc": "Нужен тренер по паделу, говорящий по-английски? Где найти в Анталье, что на первом занятии, цены и как записаться.",
+    "h1": "Тренер по паделу с английским в Анталье",
+    "intro": "Чтобы учиться паделу в Анталье, турецкий не нужен: в главном клубе города тренируют на английском и турецком, а разовое занятие берут без всякого членства.",
     "faqs": [
      [
       "Есть ли в Анталье тренер, говорящий по-английски?",
-      "Да. В V7 Padel Antalya в Коньяалты тренируют на турецком, английском, русском, украинском и немецком — при записи скажите, на каком языке удобно, и подберут тренера."
+      "Да. В V7 Padel Antalya в Коньяалты тренируют на английском и турецком. Нужен другой язык? Спросите в WhatsApp до записи."
      ],
      [
       "Что будет на первом занятии?",
@@ -2721,7 +2721,7 @@
      ],
      [
       "Сколько стоит занятие?",
-      "Зависит от формата (индивидуально, вдвоём, мини-группа) и меняется по сезону — актуальный прайс лучше спросить в клубе в WhatsApp. Аренда корта считается отдельно: {court_60_pp} ₺ с человека за час вчетвером (корт {court_60| } ₺)."
+      "Зависит от формата (индивидуально, вдвоём, мини-группа) и меняется по сезону — актуальный прайс лучше спросить в клубе в WhatsApp. Корт, ракетки и мячи уже входят в цену занятия."
      ]
     ]
    }

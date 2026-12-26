@@ -47,3 +47,16 @@ def test_staff_languages_four_in_words():
     tp = (ROOT / "src" / "tournaments_page.py").read_text(encoding="utf-8")
     assert "по-турецки, по-английски, по-русски и по-украински" in tp
     assert "турецькою, англійською, російською та українською" in tp
+
+
+def test_coach_languages_and_lesson_price():
+    """Hub 19:17: тренеры — английский и турецкий; корт, ракетки и мячи входят в цену урока."""
+    T = json.loads((ROOT / "src" / "topics.json").read_text(encoding="utf-8"))
+    t = (ROOT / "src" / "topics.json").read_text(encoding="utf-8")
+    for bad in ("German", "немецк", "Almanca", "німецьк", "niemieck", "alemán", "allemand",
+                "Court hire is separate", "Аренда корта считается отдельно", "locker", "szafki", "Schließfächer",
+                "Coaching and memberships", "Тренировки и членства", "Тренування та членства", "Antrenörlük ve"):
+        assert bad not in t, bad
+    coach = next(x for x in T["topics"] if x["slug"] == "english-speaking-padel-coach-antalya")
+    assert "(и русским)" not in coach["ru"]["h1"] and "по-русски" not in coach["ru"]["desc"]
+    assert "coaches in English and Turkish" in coach["faqs"][0][1]
