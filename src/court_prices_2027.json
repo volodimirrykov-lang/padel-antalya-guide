@@ -126,7 +126,7 @@
  },
  {
   "lang": "en",
-  "old": "As a verified reference point: at V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes ({court_60} TL per court), {court_90_pp} TL for 90 minutes ({court_90} TL) and {court_120_pp} TL for 2 hours ({court_120} TL), with rackets and balls available at the club.",
+  "old": "As a verified reference point: at V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes ({court_60} TL per court), {court_90_pp} TL for 90 minutes ({court_90} TL) and {court_120_pp} TL for 2 hours ({court_120} TL), with rackets and balls for rent at the club.",
   "new": "A current price example: at V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends and on public holidays (the whole court is {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person ({d90} and {e90} TL per court), 2 hours {d120p} and {e120p} TL per person ({d120} and {e120} TL per court), VAT included. Rackets and balls are available at the club."
  },
  {
@@ -136,7 +136,7 @@
  },
  {
   "lang": "tr",
-  "old": "Doğrulanmış referans: V7 Padel Antalya'da dört kişide kişi başı 60 dk {court_60_pp} TL (kort {court_60} TL), 90 dk {court_90_pp} TL (kort {court_90} TL), 2 saat {court_120_pp} TL (kort {court_120} TL); raket ve top kulüpte mevcut.",
+  "old": "Doğrulanmış referans: V7 Padel Antalya'da dört kişide kişi başı 60 dk {court_60_pp} TL (kort {court_60} TL), 90 dk {court_90_pp} TL (kort {court_90} TL), 2 saat {court_120_pp} TL (kort {court_120} TL); raket ve top kulüpte kiralanır.",
   "new": "Güncel bir fiyat örneği: V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir. Kulüpte raket ve top mevcuttur."
  },
  {
@@ -156,7 +156,7 @@
  },
  {
   "lang": "uk",
-  "old": "Перевірений орієнтир: у V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (корт {court_60} TL), {court_90_pp} TL за 90 хвилин (корт {court_90} TL), {court_120_pp} TL за 2 години (корт {court_120} TL); ракетки й м'ячі є в клубі.",
+  "old": "Перевірений орієнтир: у V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (корт {court_60} TL), {court_90_pp} TL за 90 хвилин (корт {court_90} TL), {court_120_pp} TL за 2 години (корт {court_120} TL); ракетки й м'ячі можна взяти напрокат у клубі.",
   "new": "Актуальний приклад ціни: у V7 Padel Antalya гра вчотирьох коштує {d60p} TL з людини за 60 хвилин у будні до 17:00 і {e60p} TL з 17:00, у вихідні та свята (весь корт {d60} і {e60} TL). 90 хвилин коштують {d90p} і {e90p} TL з людини (корт {d90} і {e90} TL), 2 години {d120p} і {e120p} TL з людини (корт {d120} і {e120} TL), з KDV. Ракетки й м'ячі є в клубі."
  },
  {
