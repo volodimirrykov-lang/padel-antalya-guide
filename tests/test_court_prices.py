@@ -81,3 +81,10 @@ def test_per_person_never_without_court_price():
             if "{" + tok + "}" not in p["new"]:
                 bad.append((p["lang"], tok, p["new"][:60]))
     assert not bad, bad
+
+
+def test_no_court_token_left_after_switch():
+    # Codex #126842: после включения двух цен ни в одном тексте тем не остаётся {court_*} —
+    # иначе страница покажет одну цену без дневной (так было с Сарысу tr/ru в #44)
+    left = [s[:120] for s in (cp.apply(s, TWO) for s in TOPICS) if re.search(r"\{court_", s)]
+    assert left == []

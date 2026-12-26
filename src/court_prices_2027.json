@@ -188,5 +188,15 @@
   "lang": "ru",
   "old": "Аренда корта считается отдельно: {court_60_pp} ₺ с человека за час вчетвером (корт {court_60| } ₺).",
   "new": "Аренда корта считается отдельно: час вчетвером стоит {d60p} ₺ с человека в будни до 17:00 и {e60p} ₺ с 17:00, в выходные и праздники (корт {d60} и {e60} ₺), с KDV."
+ },
+ {
+  "lang": "tr",
+  "old": "dört kişide kişi başı 60 dakika {court_60_pp} TL, 90 dakika {court_90_pp} TL, 2 saat {court_120_pp|.} TL; kortun tamamı {court_60|.} TL, {court_90|.} TL ve {court_120|.} TL.",
+  "new": "dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir."
+ },
+ {
+  "lang": "ru",
+  "old": "вчетвером 60 минут — {court_60_pp} TL с человека, 90 минут — {court_90_pp} TL, 2 часа — {court_120_pp| } TL; весь корт — {court_60| } TL, {court_90| } TL и {court_120| } TL.",
+  "new": "вчетвером 60 минут стоят {d60p} TL с человека в будни до 17:00 и {e60p} TL с 17:00, в выходные и праздники (весь корт {d60} и {e60} TL). 90 минут — {d90p} и {e90p} TL с человека (корт {d90} и {e90} TL), 2 часа — {d120p} и {e120p} TL (корт {d120} и {e120} TL). Цены с KDV."
  }
 ]
