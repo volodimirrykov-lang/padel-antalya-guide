@@ -616,7 +616,7 @@ LASTMOD_FILE = Path(__file__).parent / "sitemap_lastmod.json"
 # Codex 26.12 (#126670): вшитые шрифты пересобираются при каждой сборке (TTFont пишет время) — не содержимое;
 # немецкий штамп «Stand: 26.12., 17:41» — с точкой после месяца.
 _VOLATILE = re.compile(r"data:[\w.+/-]*(?:;[\w.+-]+=[^;,\s]*)*;base64,[A-Za-z0-9+/=]+"
-                       r"|20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d\.?,? \d\d:\d\d\b|_20\d\d-\d\d-\d\d")
+                       r"|20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d\.?,? \d\d:\d\d\b|\b\d\d\.\d\d\.\d\d\b|_20\d\d-\d\d-\d\d")  # + штемпель внутренних «26.12.26» (Codex #126726)
 
 
 def page_fingerprint(html):

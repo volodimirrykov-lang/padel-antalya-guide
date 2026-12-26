@@ -148,7 +148,7 @@ def render_inner(topic, lang='en'):
     back = ob.oborot(lang, W('fh', lang), f'<p>{esc(W("fp", lang))}</p><a class="btn" href="{link}" rel="nofollow">{ob.WI}{esc(ui["wa"])}</a>', prev='tl')
     h = ob.stranica(lang, t['title'], t['desc'], adresa, hero, crumbs + (cennik(lang) if slug == PRICE else '') + qa + gd + back,
                     unquote(link.split('text=', 1)[1]), aktiv=akt, css=CSS, head=head, data=False)
-    h = h.replace('</style></head><body>', '</style></head><body class="tm">', 1).replace('<footer><div class="in"><div>', f'<footer><div class="in"><div><p class="fc">{ui["footer"].replace("{d}", f'<span class="nw">{b.DATE[8:]}.{b.DATE[5:7]}.{b.DATE[:4]}</span>')}</p>', 1)
+    h = h.replace('</style></head><body>', '</style></head><body class="tm">', 1).replace('<footer><div class="in"><div>', f'<footer><div class="in"><div><p class="fc">{ui["footer"].replace("{d}", f'<span class="nw">{ob.live.FACTS_CHECKED}</span>')}</p>', 1)
     a, z = h.split('<style>', 1); h = a.replace('&#x27;', "'") + '<style>' + z   # апостроф в title и описаниях как на живых страницах
     assert 'class="tm"' in h and 'class="fc"' in h
     return h
