@@ -201,7 +201,7 @@ T = {
         "cost": "Ile to kosztuje?",
         "cost_txt": "Ceny zależą od klubu, pory i sezonu. Dla przykładu, w V7 Padel Antalya — <strong>{price}</strong>. W innych klubach pytaj bezpośrednio.",
         "solo": "Gra bez partnera",
-        "solo_txt": "Nie musisz przyprowadzać trzech znajomych. Kluby społecznościowe organizują otwarte gry i miksery, gdzie pojedynczy gracze są dobierani do gry według poziomu. Napisz do klubu przez aplikację lub WhatsApp i poproś o dołączenie do otwartej sesji.",
+        "solo_txt": "Nie musisz przyprowadzać trzech znajomych. Kluby społecznościowe organizują otwarte gry i gry ze zmianą partnerów, gdzie pojedynczy gracze są dobierani do gry według poziomu. Napisz do klubu przez aplikację lub WhatsApp i poproś o dołączenie do otwartej sesji.",
         "mfr": "Kto buduje korty",
         "mfr_txt": "Wiele kortów w Antalyi i poza nią powstaje lokalnie. <a href='{url}' rel='nofollow'>{name}</a> to antalyjski <strong>producent</strong> kortów do padla (nie klub): projektuje, produkuje i instaluje korty dla klubów i kurortów na całym świecie.",
         "other": "Szersza lista kortów (w tym hotele w Belek) — w katalogach takich jak <a href='https://padelkoy.com/en' rel='nofollow'>PadelKöy</a>.",
