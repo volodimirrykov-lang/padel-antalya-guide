@@ -365,6 +365,11 @@ def _location_node(c):
         hm = re.match(r"(\d{2}:\d{2})[–-](\d{2}:\d{2})", c["hours"])
         if hm:
             node["openingHours"] = f"Mo-Su {hm.group(1)}-{hm.group(2)}"
+    if c.get("primary") and c.get("closed_days"):
+        # особые дни (clubs_data closed_days: ["2027-01-01"]) — «закрыто» по schema.org: opens=closes=00:00
+        node["specialOpeningHoursSpecification"] = [
+            {"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"}
+            for d in c["closed_days"]]
     if c.get("primary"):
         node["priceRange"] = "₺₺"
         node["additionalType"] = "https://schema.org/SportsClub"
