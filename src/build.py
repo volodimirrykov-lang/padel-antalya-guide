@@ -654,10 +654,8 @@ def main():
     for code, path, native in LANGS:
         urls.append(render(code, path, native))
     # topic-страницы под discovery-запросы (ChatGPT/Bing gap)
-    try:
-        topics = load_topics()
-    except FileNotFoundError:
-        topics = []
+    # нет src/topics.json — падение, а не карта сайта без 92 тем (Dev 26.12)
+    topics = load_topics()
     # сборка тем вне try: без temy.css/obolochka.css/рисунка — падение, а не 12 адресов в карте вместо 104 (CTO 26.12)
     for tp in topics:
         urls.append(render_topic(tp))
