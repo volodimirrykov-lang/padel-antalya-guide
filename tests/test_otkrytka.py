@@ -91,3 +91,13 @@ def test_never_writes_into_docs(tmp_path):
     r = subprocess.run([sys.executable, str(ROOT / "src" / "otkrytka" / "build_home.py"), str(ROOT / "docs")],
                        capture_output=True, text=True)
     assert r.returncode != 0 and "docs/" in (r.stderr + r.stdout)
+
+
+def test_preview_is_noindex(site, tmp_path):
+    assert 'name="robots"' not in _page(site, "en")  # обычная сборка — без запрета
+    env = dict(os.environ, OTK_SNAP=os.environ.get("OTK_SNAP", ""), PYTHONDONTWRITEBYTECODE="1")
+    subprocess.run([sys.executable, str(ROOT / "src" / "otkrytka" / "build_home.py"), str(tmp_path / "p"), "--noindex"],
+                   check=True, env=env, capture_output=True)
+    for lang in live.LG:
+        h = (tmp_path / "p" / live.PREFIX[lang] / "index.html").read_text(encoding="utf-8")
+        assert '<meta name="robots" content="noindex,nofollow">' in h

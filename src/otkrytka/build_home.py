@@ -1,6 +1,6 @@
 """Сборка главной «Открытка»: 7 языков по макету 56 (tourist/), /tr/ по макету 57 (tr/).
 
-    python3 src/otkrytka/build_home.py <папка>
+    python3 src/otkrytka/build_home.py <папка> [--noindex]
 
 Пишет <папка>/index.html (en), <папка>/<язык>/index.html и картинки в <папка>/otk/.
 В docs/ НЕ пишет: пока это каркас для проверки, не выпуск (Hub 26.12 08:11).
@@ -41,7 +41,7 @@ def _assets(dst, kind, folder):
         shutil.copy(f, d / f.name)
 
 
-def build(out):
+def build(out, noindex=False):
     out = Path(out).resolve()
     if (live.DOCS.resolve() == out) or live.DOCS.resolve() in out.parents:
         raise SystemExit("каркас не пишется в docs/: это выпуск, его делает дверь")
@@ -64,6 +64,10 @@ def build(out):
         subprocess.run(cmd, cwd=cwd, check=True, env={"PYTHONDONTWRITEBYTECODE": "1", "PATH": "/usr/bin:/bin", "OTK_FACES": os.environ.get("OTK_FACES", ""),
                                                                "OTK_SNAP": os.environ.get("OTK_SNAP", "")})
         pages.append(dst)
+    if noindex:  # проверочный адрес: поиск не должен видеть каркас
+        for p in pages:
+            h = p.read_text(encoding="utf-8")
+            p.write_text(h.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">', 1), encoding="utf-8")
     # каждая картинка и файл, на которые ссылается страница, лежат рядом
     missing = []
     for p in pages:
@@ -83,4 +87,5 @@ def build(out):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else HERE.parent.parent / "preview")
+    args = [a for a in sys.argv[1:] if a != "--noindex"]
+    build(args[0] if args else HERE.parent.parent / "preview", noindex="--noindex" in sys.argv)
