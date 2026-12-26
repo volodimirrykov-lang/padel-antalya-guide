@@ -1,0 +1,93 @@
+"""Главная «Открытка» (каркас, Hub 26.12): игры и цены — из источника, не руками.
+
+Сборка идёт по подменённому снимку racket.id; проверяем то, что увидит гость на странице.
+"""
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src" / "otkrytka"))
+import live  # noqa: E402
+
+
+def _snap(tmp_path, events):
+    p = tmp_path / "snapshot.json"
+    p.write_text(json.dumps({"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                             "tournaments": events}))
+    return p
+
+
+def _ev(day, hm, title, slots, taken, pid="AbCdEfGh12345"):
+    d = (dt.datetime.now(live.tp.ANTALYA) + dt.timedelta(days=day)).strftime("%Y-%m-%d")
+    return {"title": title, "date": f"{d} {hm}:00", "end_time": "23:00:00", "slots": str(slots),
+            "participants_count": taken, "product_id": pid}
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("otk")
+    snap = _snap(tmp, [_ev(0, "10:00", "MEXICANO ALL LEVELS 🎾", 12, 12),
+                       _ev(1, "19:30", "EVENING AMERICANO ALL LEVELS", 8, 5, "ZzYyXxWw98765"),
+                       _ev(2, "18:00", "PAIR AMERICANO", 0, 0, "")])
+    out = tmp / "site"
+    env = dict(os.environ, OTK_SNAP=str(snap), PYTHONDONTWRITEBYTECODE="1", OTK_FACES="")
+    subprocess.run([sys.executable, str(ROOT / "src" / "otkrytka" / "build_home.py"), str(out)],
+                   check=True, env=env, capture_output=True)
+    return out
+
+
+def _page(site, lang):
+    return (site / live.PREFIX[lang] / "index.html").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("lang", live.LG)
+def test_every_language_is_its_own_page(site, lang):
+    h = _page(site, lang)
+    assert f'<html lang="{lang}"' in h
+    assert f'<link rel="canonical" href="{live.page_url(lang)}">' in h
+    for other in live.LG:  # hreflang на все 8 языков
+        assert f'hreflang="{other}" href="{live.page_url(other)}"' in h
+    assert "{{" not in h
+
+
+@pytest.mark.parametrize("lang", live.LG)
+def test_games_come_from_snapshot(site, lang):
+    h = _page(site, lang)
+    # игра с местами — со ссылкой записи racket.id, полная — тоже на месте, эмодзи из названия убраны
+    assert "racket.id/groups/pQ5uN5ZErqRufJ/ZbOWuIoCNyXqmD" not in h
+    assert "ZzYyXxWw98765" in h and "AbCdEfGh12345" in h
+    assert "🎾" not in h
+    # без product_id — кнопки racket.id нет, ведём в WhatsApp
+    assert "PAIR AMERICANO" in h
+
+
+@pytest.mark.parametrize("lang", live.LG)
+def test_prices_come_from_registry(site, lang):
+    h = _page(site, lang)
+    (_, pp60, c60), *_ = live.prices()
+    assert f"data-q>{pp60}<" in h and f"data-c>{c60}<" in h
+    js = re.search(r"const P=(\[\[.*?\]\])", h)[1]
+    assert [r[:2] for r in json.loads(js)] == [[pp, c] for _, pp, c in live.prices()]
+
+
+def test_no_large_faces_by_default(site):
+    for lang in live.LG:
+        h = _page(site, lang)
+        assert 'class="noface"' in h
+        ph = live.SRC / "otkrytka" / ("tr" if lang == "tr" else "tourist") / "photos.json"
+        for p in json.loads(ph.read_text(encoding="utf-8")):
+            if p["лицо_крупно"]:
+                assert f'img/{p["id"]}.webp"' not in h, (lang, p["id"])
+
+
+def test_never_writes_into_docs(tmp_path):
+    r = subprocess.run([sys.executable, str(ROOT / "src" / "otkrytka" / "build_home.py"), str(ROOT / "docs")],
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "docs/" in (r.stderr + r.stdout)

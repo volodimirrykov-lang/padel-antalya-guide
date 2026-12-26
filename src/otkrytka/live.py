@@ -1,0 +1,95 @@
+"""Живые данные «Открытки»: игры недели и цены берутся из источника, руками не вписываются.
+
+Игры — тот же снимок racket.id, что у страницы турниров (tournaments_page.load_events).
+Цены — clubs_data.json (синк из registry, sync_registry.py), как у таблицы цен гида.
+Дни недели и строка «обновлено» считаются из дат, а не пишутся текстом.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SRC))
+import tournaments_page as tp  # noqa: E402
+
+DOCS = SRC.parent / "docs"
+# крупные лица в кадре: по умолчанию не ставим, пока нет согласия (Настя); OTK_FACES=1 — включить
+FACES = os.environ.get("OTK_FACES") == "1"
+from build import WA_PHONE  # noqa: E402  телефон клуба — один источник с гидом
+WA = f"https://wa.me/{WA_PHONE}"
+LG = ["en", "tr", "ru", "de", "es", "fr", "uk", "pl"]
+# префикс языка на padelantalya.org: английский в корне
+PREFIX = {l: ("" if l == "en" else l + "/") for l in LG}
+
+_WD = {  # пн..вс
+    "en": "Mon Tue Wed Thu Fri Sat Sun", "tr": "Pzt Sal Çar Per Cum Cmt Paz",
+    "ru": "Пн Вт Ср Чт Пт Сб Вс", "de": "Mo Di Mi Do Fr Sa So",
+    "es": "Lun Mar Mié Jue Vie Sáb Dom", "fr": "Lun Mar Mer Jeu Ven Sam Dim",
+    "uk": "Пн Вт Ср Чт Пт Сб Нд", "pl": "Pon Wt Śr Czw Pt Sob Nd"}
+WD = {l: v.split() for l, v in _WD.items()}
+WD_TR_FULL = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
+_UPD = {"en": "updated {d}, {t}", "tr": "güncellendi: {d}, {t}", "ru": "обновлено {d}, {t}",
+        "de": "Stand: {d}., {t}", "es": "actualizado {d}, {t}", "fr": "mis à jour {d}, {t}",
+        "uk": "оновлено {d}, {t}", "pl": "aktualizacja {d}, {t}"}
+_EMOJI = re.compile(r"[^\w\s&+/().,:'’-]+", re.UNICODE)
+
+
+def games(days=5):
+    """Игры ближайших `days` дней в формате макета: date, from, to, title, free, label, url."""
+    if os.environ.get("OTK_SNAP"):  # тесты подменяют снимок
+        tp.SNAP = Path(os.environ["OTK_SNAP"])
+    events, gen, _ = tp.load_events()
+    first = dt.datetime.now(tp.ANTALYA).date()
+    out = []
+    for e in events:
+        if (e["start"].date() - first).days >= days:
+            continue
+        known = e["slots"] > 0
+        out.append({
+            "date": e["start"].strftime("%Y-%m-%d"), "from": e["start"].strftime("%H:%M"),
+            "to": e["end"] or "", "title": re.sub(r"\s+", " ", _EMOJI.sub("", e["title"])).strip(),
+            # мест не знаем — «запись открыта», не «нет мест»
+            "free": e["free"] if known else 1, "label": str(e["free"]) if known else "",
+            "url": e["link"] or WA,  # нет ссылки записи — WhatsApp клуба
+        })
+    return out, gen.astimezone(tp.ANTALYA)
+
+
+def day_names(dates, lang, full=False):
+    names = WD_TR_FULL if full else WD[lang]
+    return {d: names[dt.date.fromisoformat(d).weekday()] for d in dates}
+
+
+def updated(gen, lang):
+    return _UPD[lang].format(d=gen.strftime("%d.%m"), t=gen.strftime("%H:%M"))
+
+
+def prices():
+    """[(минуты, с человека, корт)] из clubs_data.pricing; нет цен — исключение, страницу не собираем."""
+    clubs = json.loads((SRC / "clubs_data.json").read_text(encoding="utf-8"))
+    clubs = clubs.get("clubs", clubs) if isinstance(clubs, dict) else clubs
+    pr = next(c for c in clubs if c.get("primary"))["pricing"]
+    rows = [(m, pr[f"court_{m}_pp"], pr[f"court_{m}"]) for m in (60, 90, 120)]
+    for m, pp, court in rows:
+        assert pp * 4 == court, (m, pp, court)  # цена с человека — ровно корт на четверых
+    return rows
+
+
+def guide_href(slug, lang):
+    """Ссылка на статью гида: на языке страницы, если она есть в docs/, иначе английская."""
+    if (DOCS / PREFIX[lang] / slug / "index.html").exists():
+        return f"https://padelantalya.org/{PREFIX[lang]}{slug}/", True
+    return f"https://padelantalya.org/{slug}/", lang == "en"
+
+
+def page_url(lang):
+    return f"https://padelantalya.org/{PREFIX[lang]}"
+
+
+def rel(src, dst):
+    """Ссылка между главными по относительному пути: работает и на проверочном адресе."""
+    up = "" if src == "en" else "../"
+    return up + PREFIX[dst] if PREFIX[dst] or up else "./"
