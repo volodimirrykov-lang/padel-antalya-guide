@@ -96,7 +96,7 @@ def test_never_writes_into_docs(tmp_path):
 
 
 def test_preview_is_noindex(site, tmp_path):
-    assert 'name="robots"' not in _page(site, "en")  # обычная сборка — без запрета
+    assert '<meta name="robots" content="index,follow">' in _page(site, "en")  # выпускная сборка — как на действующей главной (п.129)
     env = dict(os.environ, OTK_SNAP=os.environ.get("OTK_SNAP", ""), PYTHONDONTWRITEBYTECODE="1")
     subprocess.run([sys.executable, str(ROOT / "src" / "otkrytka" / "build_home.py"), str(tmp_path / "p"), "--noindex"],
                    check=True, env=env, capture_output=True)
