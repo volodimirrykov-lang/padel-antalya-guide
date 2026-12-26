@@ -140,8 +140,10 @@ def render_inner(topic, lang='en'):
     links = [(u, l, en, u.rstrip('/').rsplit('/', 1)[1]) for u, l, en in b.topic_links(lang, exclude_slug=slug)]
     links.sort(key=lambda x: list(MARK).index(x[3])); note = b.NAV_UI[lang][1].strip(' ()')
     def mr(u, l, en, s):   # короткая подпись новой главной, полное название статьи — во всплывающей подсказке
-        bg, ris, k = MARK[s]; g = 'en' if en else lang
-        return f'<li><a href="{u}" title="{escape(l, quote=True)}"{" hreflang=en lang=en" if en else ""}>{ob.marka(bg, ris).replace("0 6 140 158", "0 16 140 126")}{esc(W(k, g))}</a></li>'
+        # подпись — на языке страницы, даже если статья только на английском: она стоит под заголовком
+        # «(на английском)» (вычитка 26.12: на uk были латиницей «Coach who speaks English», «Konyaaltı»)
+        bg, ris, k = MARK[s]; g = lang
+        return f'<li><a href="{u}" title="{escape(l, quote=True)}"{" hreflang=en" if en else ""}>{ob.marka(bg, ris).replace("0 6 140 158", "0 16 140 126")}{esc(W(k, g))}</a></li>'
     svoi = ''.join(mr(*x) for x in links if not x[2]); angl = ''.join(mr(*x) for x in links if x[2])
     gd = (f'<section class="gd perf" style="--prev:{bg}"><div class="in"><div class="gt"><h2>{esc(b.NAV_UI[lang][0])}</h2><p class="see">{ui["see"].format(home=home)}</p></div><ul class="mrk">{svoi}</ul>'
           + (f'<h3>{esc(note[0].upper() + note[1:])}</h3><ul class="mrk">{angl}</ul>' if angl else '') + '</div></section>')

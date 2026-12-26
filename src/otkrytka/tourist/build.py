@@ -26,7 +26,7 @@ ocenka.apply(T,LES)
 def st(g,full=True):
     if g['free']==0: return f'<span class="st" data-i="full">{RU("full")}</span>'
     if not re.search(r'\d',g['label']): return f'<span class="f" data-i="some">{RU("some")}</span>'
-    return f'<span class="f" data-n="{g["free"]}">{RU("free").replace("{n}",str(g["free"]))}</span>'
+    return f'<span class="f" data-n="{g["free"]}">{RU("free1") if g["free"]==1 else RU("free").replace("{n}",str(g["free"]))}</span>'
 def im(k,sizes,cls='',st='',cap='',lazy=True,fig=True):
     b,s=[Image.open(f'img/{k}{n}.webp').size for n in('','-s')]
     al=f'alt="{RU("a_"+k)}" data-a="a_{k}"' if 'a_'+k in T else 'alt="V7 Padel Antalya"'
