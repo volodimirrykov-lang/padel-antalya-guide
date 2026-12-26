@@ -503,22 +503,22 @@ def _fill_prices(text, pricing):
 PRICE_UI = {
     "en": {"cap": "V7 Padel Antalya — court prices (TRY)", "dur": "Duration", "court": "Per court", "pp": "Per person (4 players)",
            "rows": ["60 minutes", "90 minutes", "2 hours"],
-           "note": "The court is booked as a whole; the per-person price is for four players. Rackets and balls available at the club. No percentage discounts."},
+           "note": "The court is booked as a whole; the per-person price is for four players. Rackets and balls can be rented at the club. No percentage discounts."},
     "tr": {"cap": "V7 Padel Antalya — kort fiyatları (TL)", "dur": "Süre", "court": "Kort başına", "pp": "Kişi başı (4 oyuncu)",
            "rows": ["60 dakika", "90 dakika", "2 saat"],
-           "note": "Kort bütün olarak kiralanır; kişi başı fiyat dört oyuncu içindir. Raket ve top kulüpte mevcut. Yüzde indirim yok."},
+           "note": "Kort bütün olarak kiralanır; kişi başı fiyat dört oyuncu içindir. Raket ve top kulüpte kiralanır. Yüzde indirim yok."},
     "ru": {"cap": "V7 Padel Анталья — цены на корты (TL)", "dur": "Длительность", "court": "За корт", "pp": "С человека (4 игрока)",
            "rows": ["60 минут", "90 минут", "2 часа"],
-           "note": "Корт бронируется целиком; цена с человека — при игре вчетвером. Ракетки и мячи есть в клубе. Процентных скидок нет."},
+           "note": "Корт бронируется целиком; цена с человека — при игре вчетвером. Ракетки и мячи можно взять напрокат в клубе. Процентных скидок нет."},
     "de": {"cap": "V7 Padel Antalya — Platzpreise (TL)", "dur": "Dauer", "court": "Pro Platz", "pp": "Pro Person (4 Spieler)",
            "rows": ["60 Minuten", "90 Minuten", "2 Stunden"],
-           "note": "Der Platz wird als Ganzes gebucht; der Preis pro Person gilt bei vier Spielern. Schläger und Bälle im Club verfügbar. Keine Prozentrabatte."},
+           "note": "Der Platz wird als Ganzes gebucht; der Preis pro Person gilt bei vier Spielern. Schläger und Bälle kann man im Club leihen. Keine Prozentrabatte."},
     "pl": {"cap": "V7 Padel Antalya — ceny kortów (TL)", "dur": "Czas", "court": "Za kort", "pp": "Od osoby (4 graczy)",
            "rows": ["60 minut", "90 minut", "2 godziny"],
-           "note": "Kort rezerwuje się w całości; cena od osoby dotyczy gry w czwórkę. Rakiety i piłki dostępne w klubie. Bez rabatów procentowych."},
+           "note": "Kort rezerwuje się w całości; cena od osoby dotyczy gry w czwórkę. Rakiety i piłki można wypożyczyć w klubie. Bez rabatów procentowych."},
     "uk": {"cap": "V7 Padel Анталія — ціни на корти (TL)", "dur": "Тривалість", "court": "За корт", "pp": "З людини (4 гравці)",
            "rows": ["60 хвилин", "90 хвилин", "2 години"],
-           "note": "Корт бронюється цілком; ціна з людини — при грі вчотирьох. Ракетки та м'ячі є в клубі. Відсоткових знижок немає."},
+           "note": "Корт бронюється цілком; ціна з людини — при грі вчотирьох. Ракетки та м'ячі можна взяти напрокат у клубі. Відсоткових знижок немає."},
 }
 
 

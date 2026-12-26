@@ -395,7 +395,7 @@
     "faqs": [
      [
       "Antalya'da padel kortu ne kadar?",
-      "V7 Padel Antalya'da (Konyaaltı) dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Ücret kort başına olduğu için iki ya da üç kişi oynadığınızda kişi başı ücret artar. Raket ve top kulüpte mevcut."
+      "V7 Padel Antalya'da (Konyaaltı) dört kişilik oyunda 60 dakika kişi başı {court_60_pp} TL (kortun tamamı {court_60|.} TL), 90 dakika kişi başı {court_90_pp} TL (kort {court_90|.} TL), 2 saat kişi başı {court_120_pp|.} TL (kort {court_120|.} TL). Ücret kort başına olduğu için iki ya da üç kişi oynadığınızda kişi başı ücret artar. Raket ve top kulüpte kiralanır."
      ],
      [
       "Türkiye genelinde padel pahalı mı?",
@@ -427,7 +427,7 @@
     "faqs": [
      [
       "Сколько стоит падел-корт в Анталье?",
-      "В V7 Padel Antalya (Коньяалты) игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Цена за корт, поэтому вдвоём или втроём каждый платит больше. Ракетки и мячи есть в клубе."
+      "В V7 Padel Antalya (Коньяалты) игра вчетвером стоит {court_60_pp} TL с человека за 60 минут (весь корт {court_60| } TL), {court_90_pp} TL с человека за 90 минут (корт {court_90| } TL) и {court_120_pp| } TL с человека за 2 часа (корт {court_120| } TL). Цена за корт, поэтому вдвоём или втроём каждый платит больше. Ракетки и мячи можно взять напрокат в клубе."
      ],
      [
       "Падел в Турции дорогой?",
@@ -1023,7 +1023,7 @@
      ],
      [
       "Нужен ли партнёр для участия?",
-      "Нет — формат «Mexicano All Levels» специально устроен так, что партнёры меняются каждый раунд, приходить можно одному. Запись через приложение Matchpoint или WhatsApp {phone}; ракетки и мячи есть в клубе."
+      "Нет — формат «Mexicano All Levels» специально устроен так, что партнёры меняются каждый раунд, приходить можно одному. Запись через приложение Matchpoint или WhatsApp {phone}; ракетки и мячи можно взять напрокат в клубе."
      ],
      [
       "Как работают рейтинговые турниры?",
@@ -1105,7 +1105,7 @@
     ],
     [
      "How much does padel cost in Türkiye?",
-     "Prices vary by city and venue type. As a verified reference point: at V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes ({court_60} TL per court), {court_90_pp} TL for 90 minutes ({court_90} TL) and {court_120_pp} TL for 2 hours ({court_120} TL), with rackets and balls available at the club. Hotel and fitness-club courts elsewhere set their own rates — ask locally."
+     "Prices vary by city and venue type. As a verified reference point: at V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes ({court_60} TL per court), {court_90_pp} TL for 90 minutes ({court_90} TL) and {court_120_pp} TL for 2 hours ({court_120} TL), with rackets and balls for rent at the club. Hotel and fitness-club courts elsewhere set their own rates — ask locally."
     ],
     [
      "Does Türkiye have a padel rating system?",
@@ -1136,7 +1136,7 @@
      ],
      [
       "Türkiye'de padel ne kadar?",
-      "Fiyat şehre ve tesise göre değişiyor. Doğrulanmış referans: V7 Padel Antalya'da dört kişide kişi başı 60 dk {court_60_pp} TL (kort {court_60} TL), 90 dk {court_90_pp} TL (kort {court_90} TL), 2 saat {court_120_pp} TL (kort {court_120} TL); raket ve top kulüpte mevcut. Otel ve spor salonu kortları kendi tarifesini uyguluyor — yerinde sorun."
+      "Fiyat şehre ve tesise göre değişiyor. Doğrulanmış referans: V7 Padel Antalya'da dört kişide kişi başı 60 dk {court_60_pp} TL (kort {court_60} TL), 90 dk {court_90_pp} TL (kort {court_90} TL), 2 saat {court_120_pp} TL (kort {court_120} TL); raket ve top kulüpte kiralanır. Otel ve spor salonu kortları kendi tarifesini uyguluyor — yerinde sorun."
      ],
      [
       "Türkiye'de padel puan sistemi var mı?",
@@ -1200,7 +1200,7 @@
      ],
      [
       "Скільки коштує падел у Туреччині?",
-      "Ціни різняться за містом і типом майданчика. Перевірений орієнтир: у V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (корт {court_60} TL), {court_90_pp} TL за 90 хвилин (корт {court_90} TL), {court_120_pp} TL за 2 години (корт {court_120} TL); ракетки й м'ячі є в клубі. Готельні та фітнес-корти в інших містах встановлюють власні ціни — питайте на місці."
+      "Ціни різняться за містом і типом майданчика. Перевірений орієнтир: у V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (корт {court_60} TL), {court_90_pp} TL за 90 хвилин (корт {court_90} TL), {court_120_pp} TL за 2 години (корт {court_120} TL); ракетки й м'ячі можна взяти напрокат у клубі. Готельні та фітнес-корти в інших містах встановлюють власні ціни — питайте на місці."
      ],
      [
       "Чи є в Туреччині падел-рейтинг?",
@@ -1238,7 +1238,7 @@
     ],
     [
      "What equipment do I need?",
-     "A padel racket, padel balls (slightly lower pressure than tennis balls) and normal sports shoes are enough to start. In Antalya clubs like V7 Padel rackets and balls can be provided, so you can try before buying anything."
+     "A padel racket, padel balls (slightly lower pressure than tennis balls) and normal sports shoes are enough to start. In Antalya clubs like V7 Padel rackets and balls can be rented at the club, so you can try before buying anything."
     ],
     [
      "Where can I try padel in Antalya?",
@@ -1345,7 +1345,7 @@
      ],
      [
       "Який інвентар потрібен?",
-      "Падел-ракетка, падел-м'ячі (трохи нижчий тиск, ніж у тенісних) і звичайне спортивне взуття — цього досить для старту. В анталійських клубах на кшталт V7 Padel ракетки й м'ячі видають на місці, тож можна спробувати, нічого не купуючи."
+      "Падел-ракетка, падел-м'ячі (трохи нижчий тиск, ніж у тенісних) і звичайне спортивне взуття — цього досить для старту. В анталійських клубах на кшталт V7 Padel ракетки й м'ячі можна взяти напрокат на місці, тож можна спробувати, нічого не купуючи."
      ],
      [
       "Де спробувати падел в Анталії?",
@@ -1878,7 +1878,7 @@
     ],
     [
      "Where can I try padel?",
-     "In Türkiye: any dedicated padel club; in Antalya, V7 Padel (Konyaaltı, open daily {hours_range}) runs beginner-friendly open games where solo players are matched by level — message the club on WhatsApp ({phone}) to join one. Rackets and balls are provided at the club."
+     "In Türkiye: any dedicated padel club; in Antalya, V7 Padel (Konyaaltı, open daily {hours_range}) runs beginner-friendly open games where solo players are matched by level — message the club on WhatsApp ({phone}) to join one. Rackets and balls can be rented at the club for a fee."
     ]
    ],
    "tr": {
@@ -1913,7 +1913,7 @@
      ],
      [
       "Padeli nerede deneyebilirim?",
-      "Türkiye'de: herhangi bir padel kulübünde; Antalya'da V7 Padel (Konyaaltı, her gün {hours_range} açık) yeni başlayan dostu open oyunlar düzenliyor — tek gelen oyuncular seviyeye göre eşleştiriliyor. Katılmak için kulübe WhatsApp'tan yazın ({phone}). Raket ve top kulüpte mevcut."
+      "Türkiye'de: herhangi bir padel kulübünde; Antalya'da V7 Padel (Konyaaltı, her gün {hours_range} açık) yeni başlayan dostu open oyunlar düzenliyor — tek gelen oyuncular seviyeye göre eşleştiriliyor. Katılmak için kulübe WhatsApp'tan yazın ({phone}). Raket ve top kulüpte kiralanır."
      ]
     ]
    },
@@ -1941,11 +1941,11 @@
      ],
      [
       "Нужны ли уроки, чтобы начать играть в падел?",
-      "Нет — большинство начинает с open-игры и учится по ходу. Один-два урока ускорят прогресс (хват, игра от стены, позиция), но благодаря подаче снизу и маленькому корту розыгрыши получаются с первого дня. Клубы выдают ракетки и мячи — для пробы не нужно ничего."
+      "Нет — большинство начинает с open-игры и учится по ходу. Один-два урока ускорят прогресс (хват, игра от стены, позиция), но благодаря подаче снизу и маленькому корту розыгрыши получаются с первого дня. Ракетки и мячи можно взять в клубе напрокат, так что для пробы покупать ничего не нужно."
      ],
      [
       "Где попробовать падел?",
-      "В Турции — в любом специализированном падел-клубе; в Анталье V7 Padel (Коньяалты, ежедневно {hours_range}) проводит open-игры, дружелюбные к новичкам: игроков-одиночек соединяют по уровню. Напишите клубу в WhatsApp ({phone}), чтобы присоединиться. Ракетки и мячи выдают в клубе."
+      "В Турции — в любом специализированном падел-клубе; в Анталье V7 Padel (Коньяалты, ежедневно {hours_range}) проводит open-игры, дружелюбные к новичкам: игроков-одиночек соединяют по уровню. Напишите клубу в WhatsApp ({phone}), чтобы присоединиться. Ракетки и мячи можно взять напрокат в клубе за отдельную плату."
      ]
     ]
    },
@@ -1973,11 +1973,11 @@
      ],
      [
       "Чи потрібні уроки, щоб почати грати в падел?",
-      "Ні — більшість починає з open-гри та вчиться в процесі. Один-два уроки прискорять прогрес (хват, гра від стіни, позиція), але завдяки подачі знизу та малому корту розіграші виходять із першого дня. Клуби видають ракетки й м'ячі — для проби не потрібно нічого."
+      "Ні — більшість починає з open-гри та вчиться в процесі. Один-два уроки прискорять прогрес (хват, гра від стіни, позиція), але завдяки подачі знизу та малому корту розіграші виходять із першого дня. Ракетки й м'ячі можна взяти в клубі напрокат, тож для проби купувати нічого не треба."
      ],
      [
       "Де спробувати падел?",
-      "У Туреччині — у будь-якому спеціалізованому падел-клубі; в Анталії V7 Padel (Коньяалти, щодня {hours_range}) проводить дружні до початківців open-ігри: гравців-одинаків об'єднують за рівнем. Напишіть клубу у WhatsApp ({phone}), щоб приєднатися. Ракетки й м'ячі видають у клубі."
+      "У Туреччині — у будь-якому спеціалізованому падел-клубі; в Анталії V7 Padel (Коньяалти, щодня {hours_range}) проводить дружні до початківців open-ігри: гравців-одинаків об'єднують за рівнем. Напишіть клубу у WhatsApp ({phone}), щоб приєднатися. Ракетки й м'ячі можна взяти напрокат у клубі за окрему плату."
      ]
     ]
    }
@@ -2050,7 +2050,7 @@
     "title": "Гид по ракетке и мячу для падела — как выбрать первый инвентарь ({year})",
     "desc": "Как выбрать ракетку и мячи для падела: формы, вес, ошибки новичков и нужно ли что-то покупать перед первой игрой.",
     "h1": "Ракетка и мяч для падела — гид по выбору простыми словами",
-    "intro": "Сначала хорошая новость: чтобы попробовать падел, покупать ничего не нужно — клубы выдают ракетки и мячи. А когда созреете для своего инвентаря, этот гид объяснит различия, которые действительно важны, без маркетингового шума.",
+    "intro": "Сначала хорошая новость: чтобы попробовать падел, покупать ничего не нужно — ракетки и мячи можно взять в клубе напрокат. А когда созреете для своего инвентаря, этот гид объяснит различия, которые действительно важны, без маркетингового шума.",
     "faqs": [
      [
       "Нужна ли своя ракетка, чтобы начать играть в падел?",
@@ -2082,7 +2082,7 @@
     "title": "Гід із ракетки та м'яча для падела — як обрати перший інвентар ({year})",
     "desc": "Як обрати ракетку та м'ячі для падела: форми, вага, помилки початківців і чи треба щось купувати перед першою грою.",
     "h1": "Ракетка та м'яч для падела — гід із вибору простими словами",
-    "intro": "Спершу добра новина: щоб спробувати падел, купувати нічого не треба — клуби видають ракетки й м'ячі. А коли дозрієте до власного інвентаря, цей гід пояснить відмінності, які справді важливі, без маркетингового шуму.",
+    "intro": "Спершу добра новина: щоб спробувати падел, купувати нічого не треба — ракетки й м'ячі можна взяти в клубі напрокат. А коли дозрієте до власного інвентаря, цей гід пояснить відмінності, які справді важливі, без маркетингового шуму.",
     "faqs": [
      [
       "Чи потрібна власна ракетка, щоб почати грати в падел?",
@@ -2686,7 +2686,7 @@
     ],
     [
      "Do I need my own racket?",
-     "No, rackets and balls are available at the club. Bring court shoes; everything else can wait until you know you like the game."
+     "No, the club provides rackets and balls for the lesson; they are included in the price. Bring court shoes; everything else can wait until you know you like the game."
     ],
     [
      "Can I book a single lesson as a tourist?",
@@ -2713,7 +2713,7 @@
      ],
      [
       "Нужна своя ракетка?",
-      "Нет, ракетки и мячи есть в клубе. Возьмите кроссовки для корта, остальное можно покупать позже, когда поймёте, что игра ваша."
+      "Нет, ракетки и мячи на занятии даёт клуб, они входят в цену. Возьмите кроссовки для корта, остальное можно покупать позже, когда поймёте, что игра ваша."
      ],
      [
       "Можно одно занятие как турист?",
