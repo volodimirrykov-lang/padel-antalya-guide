@@ -49,7 +49,7 @@ L10N = {
            "desc": "Live schedule of padel tournaments, americanos and ranked games in Antalya this week at V7 Padel (Konyaaltı): days, times and registration status.",
            "h1": "Padel tournaments in Antalya — this week",
            "intro": "Live list of padel tournaments, americanos and ranked games in Antalya for the next 7 days, held at V7 Padel in Konyaaltı. Updated several times a day straight from the registration system.",
-           "open": "registration open", "full": "full",
+           "open": "registration open", "full": "full", "closed": "registration closed",
            "signup": "Sign up", "waitlist": "Join the waitlist", "left": "Free spots: {n} of {s}", "wa_short": "WhatsApp",
            "cta": "Ask about a tournament on WhatsApp",
            "wa_text": "Hi! I'm interested in a padel tournament in Antalya this week",
@@ -60,7 +60,7 @@ L10N = {
            "desc": "Antalya'da bu haftaki padel turnuvaları, americano ve ranked oyunların canlı programı — V7 Padel Konyaaltı: günler, saatler ve kayıt durumu.",
            "h1": "Antalya padel turnuvaları — bu hafta",
            "intro": "Önümüzdeki 7 günde Antalya'daki padel turnuvaları, americano ve ranked oyunların canlı listesi (V7 Padel, Konyaaltı). Kayıt sisteminden günde birkaç kez güncellenir.",
-           "open": "kayıt açık", "full": "dolu",
+           "open": "kayıt açık", "full": "dolu", "closed": "kayıt kapandı",
            "signup": "Kayıt ol", "waitlist": "Bekleme listesi", "left": "Boş yer: {n}/{s}", "wa_short": "WhatsApp",
            "cta": "WhatsApp'tan turnuva sorun",
            "wa_text": "Merhaba! Bu hafta Antalya'daki padel turnuvasıyla ilgileniyorum",
@@ -71,7 +71,7 @@ L10N = {
            "desc": "Живое расписание падел-турниров, американо и ranked-игр в Анталье на эту неделю — V7 Padel (Коньяалты): дни, время и статус записи.",
            "h1": "Турниры по паделу в Анталье — эта неделя",
            "intro": "Живой список турниров, американо и ranked-игр по паделу в Анталье на ближайшие 7 дней (V7 Padel, Коньяалты). Обновляется несколько раз в день прямо из системы регистрации.",
-           "open": "запись открыта", "full": "мест нет",
+           "open": "запись открыта", "full": "мест нет", "closed": "запись закрыта",
            "signup": "Записаться", "waitlist": "Лист ожидания", "left": "Свободно мест: {n} из {s}", "wa_short": "WhatsApp",
            "cta": "Спросить про турнир в WhatsApp",
            "wa_text": "Здравствуйте! Интересует падел-турнир в Анталье на этой неделе",
@@ -82,7 +82,7 @@ L10N = {
            "desc": "Живий розклад падел-турнірів, американо та ranked-ігор в Анталії цього тижня — V7 Padel (Коньяалти): дні, час і статус запису.",
            "h1": "Турніри з паделу в Анталії — цей тиждень",
            "intro": "Живий список турнірів, американо та ranked-ігор з паделу в Анталії на найближчі 7 днів (V7 Padel, Коньяалти). Оновлюється кілька разів на день прямо з системи реєстрації.",
-           "open": "запис відкрито", "full": "місць немає",
+           "open": "запис відкрито", "full": "місць немає", "closed": "запис закрито",
            "signup": "Записатися", "waitlist": "Лист очікування", "left": "Вільних місць: {n} з {s}", "wa_short": "WhatsApp",
            "cta": "Запитати про турнір у WhatsApp",
            "wa_text": "Вітаю! Цікавить падел-турнір в Анталії цього тижня",
@@ -122,7 +122,9 @@ def load_events():
         start = dt.datetime.strptime(t["date"], "%Y-%m-%d %H:%M:%S")
         if today <= start.date() <= today + dt.timedelta(days=7):
             events.append({"title": t["title"], "start": start, "end": t.get("end_time", ""),
-                           "slots": 0, "free": 0, "full": False, "link": t["link"]})
+                           "slots": 0, "free": 0, "full": False,
+                           "closed": today > dt.date.fromisoformat(t["signup_until"]),
+                           "link": None if today > dt.date.fromisoformat(t["signup_until"]) else t["link"]})
     events.sort(key=lambda e: e["start"])
     return events, gen, age_h
 
@@ -150,6 +152,8 @@ def render(lang, events, gen):
 def status_text(e, t):
     """Число мест — только когда занята хотя бы половина; иначе «запись открыта» (Hub 25.12 21:32,
     предложение CMO): «8 из 8 свободно» выглядит пустым турниром и не помогает записаться."""
+    if e.get("closed"):
+        return t["closed"]
     if e["full"]:
         return t["full"]
     if e["slots"] and e["free"] * 2 <= e["slots"]:

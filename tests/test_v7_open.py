@@ -34,3 +34,11 @@ def test_open_in_window():
 def test_open_outside_window():
     assert not [e for e in _events((2026, 12, 27)) if "Open" in e["title"]]
     assert not [e for e in _events((2027, 1, 11)) if "Open" in e["title"]]
+
+
+def test_open_signup_closed_after_deadline():
+    ev = [e for e in _events((2027, 1, 8)) if e["title"].startswith("V7 Antalya Open")]
+    assert len(ev) == 4 and all(e["closed"] and e["link"] is None for e in ev)
+    assert tp.status_text(ev[0], tp.L10N["ru"]) == "запись закрыта"
+    ev = [e for e in _events((2027, 1, 7)) if e["title"].startswith("V7 Antalya Open")]
+    assert all(not e["closed"] and e["link"] for e in ev)
