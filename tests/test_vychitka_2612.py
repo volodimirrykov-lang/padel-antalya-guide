@@ -60,3 +60,15 @@ def test_coach_languages_and_lesson_price():
     coach = next(x for x in T["topics"] if x["slug"] == "english-speaking-padel-coach-antalya")
     assert "(и русским)" not in coach["ru"]["h1"] and "по-русски" not in coach["ru"]["desc"]
     assert "coaches in English and Turkish" in coach["faqs"][0][1]
+
+
+def test_hours_follow_clubs_data():
+    """Часы на главных — из clubs_data.json (синк реестра), без строки 23:30 в текстах (26.12)."""
+    v7 = next(c for c in json.loads((ROOT / "src" / "clubs_data.json").read_text(encoding="utf-8"))["clubs"] if c.get("primary"))
+    rng = v7["hours"].split()[0]
+    for p in ("docs/index.html", "docs/tr/index.html", "docs/ru/index.html", "docs/llms.txt"):
+        assert rng in (ROOT / p).read_text(encoding="utf-8"), p
+    if rng != "08:00–23:30":
+        for p in (ROOT / "docs").rglob("*"):
+            if p.suffix in (".html", ".txt", ".xml", ".json"):
+                assert "23:30" not in p.read_text(encoding="utf-8"), p
