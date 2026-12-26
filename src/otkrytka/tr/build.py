@@ -30,9 +30,10 @@ T.update(nxt='Her seviyeye açık sıradaki akşam oyunu',lb='Ders ayırt',fb='�
  a_sky='Gökyüzü altında açık kortta iki kadın',a_l1='File başında el çakan dört kadın',
  a_l2='Gün batımında çatı altındaki kortta oynayan iki kişi',a_f2='Kortun yanında kahve masasında oturan arkadaşlar')
 # Hub 26.12 09:40: шесть переделок — общие тексты из tourist/ocenka.py
-for _k in ('disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq'): T[_k]=ocenka.N[_k]['tr']
+for _k in ('tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq'): T[_k]=ocenka.N[_k]['tr']
 T['more']='Bu haftanın tüm oyunları';T['ppp']='İki noktada üstü kapalı ve açık kortlar.'
 for _k,_c in ocenka.CODES.items(): T[_k]=ocenka.code1(T[_k],_c)
+if not any(g['free'] and 'BEGINNER' in g['title'].upper() for g in __import__('live').games()[0]): T['tf']=T['tf0']
 from ph import P as PH
 from PIL import Image
 RU=lambda k:T[k]
@@ -68,16 +69,16 @@ def rule(g):
 dm=lambda g:'.'.join(g['date'].split('-')[:0:-1]);ti=lambda g:g['title'].replace("'",'’')
 def tkt(g,r=0):
     i=days.index(g['date']);x=g['free']==0
-    return f'<li{" class=m" if id(g) in VIS else ""} style="--d:{i+1};--r:{r+1}"><a class="tkt{" x" if x else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b>{DAY[g["date"]]}</b> {dm(g)}</span><span class="w"><time>{g["from"]}–{g["to"]}</time>{f'<strong>{T[BIG[rule(g)]]}</strong><small class="rl tn">{ti(g)}</small>' if rule(g) in BIG else f'<strong>{ti(g)}</strong>'+(f'<small class="rl">{T[rule(g)]}</small>' if rule(g) else '')}</span></span><span class="s">{st(g)}<span class="j">{T["wait" if x else "join"]}</span></span></a></li>'
+    return f'<li{" class=m" if id(g) in VIS else ""} style="--d:{i+1};--r:{r+1}"><a class="tkt{" x" if x else ""}{" o" if OPEN(g) else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b>{DAY[g["date"]]}</b> {dm(g)}</span><span class="w"><time>{g["from"]}–{g["to"]}</time>{f'<strong>{T[BIG[rule(g)]]}</strong><small class="rl tn">{ti(g)}</small>' if rule(g) in BIG else f'<strong>{ti(g)}</strong>'+(f'<small class="rl">{T[rule(g)]}</small>' if rule(g) else '')}</span></span><span class="s">{st(g)}<span class="j">{T["wait" if x else "join"]}</span></span></a></li>'
 late=lambda g:g['from']>='16:00'
 # 3: на телефоне видны три ближайшие игры с местами и одна заполненная, остальные под «Tüm program»
 _byt=sorted(G,key=lambda g:(g['date'],g['from']))
 # Hub 09:40 п.3: видны игры для любого уровня с местами, вечерние первыми; рейтинговые, парные и полные — под «Bu haftanın tüm oyunları»
-VIS={id(g) for g in sorted([g for g in _byt if OPEN(g)],key=lambda g:(not late(g),g['date'],g['from']))[:4]} or {id(g) for g in [g for g in _byt if g['free']][:2]}
+VIS={id(g) for g in [g for g in _byt if OPEN(g)][:4]} or {id(g) for g in [g for g in _byt if g['free']][:2]}
 HIDE=len(G)-len(VIS)
 def band(L):
     # с местами раньше полных, внутри дня и на телефоне
-    L=sorted(L,key=lambda g:(not OPEN(g),g['free']==0,g['date'],g['from']));n={};o=''
+    L=sorted(L,key=lambda g:(g['date'],g['from']));n={};o=''  # Hub 09:59 п.3: по датам
     for g in L: o+=tkt(g,n.get(g['date'],0));n[g['date']]=n.get(g['date'],0)+1
     return o
 EVE,MOR=band([g for g in G if late(g)]),band([g for g in G if not late(g)])
@@ -139,7 +140,7 @@ R=dict(
  F_f2=im('f2','(max-width:600px) 170px,330px','','c_f2'),
  XT=XT,SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,
  HERO=hero.eve()+hero.eve(True),MAPW=wide(T['h1s'],T['h1b']),MAPT=tall(T['h1s'],T['h1b']),TUR='<svg class="tur" viewBox="0 0 330 200" aria-hidden="true">'+hero.turunc(6,14,1,0)+'</svg>',
- EVE=EVE,MOR=MOR,MORE=f'{T["more"]} (+{HIDE})' if HIDE else '',NX=nx,NEAR=near,MIN=MIN,MPL=T['mp'].replace('{mp}',f'<a href="{ocenka.MP}">Matchpoint</a>'),STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
+ EVE=EVE,MOR=MOR,MORE=f'{T["more"]} (+{HIDE})' if HIDE else '',NX=nx,NEAR=near,MIN=MIN,GRV=ocenka.GRV,MPL=T['mp'].replace('{mp}',f'<a href="{ocenka.MP}">Matchpoint</a>'),STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
  LANGS=''.join(f'<a href="#top" lang="tr" aria-current="true">TR</a>' if l=='tr' else f'<a href="{live.rel("tr",l)}" lang="{l}" hreflang="{l}" aria-label="{LNT[l]}">{l.upper()}</a>' for l in LG),
  HEADX=live.head_extra('tr',T['title'],T['meta'],T['h1']),MAPS=live.MAPS,CONTACT=live.contact_line(),WAU=WA,
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in live.LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url("tr")}">',

@@ -35,7 +35,9 @@ tk=near=nx=''
 # 3: сначала игры с местами строго по времени, потом заполненные строго по времени
 # Hub 26.12 09:40 п.3: сверху — игры для любого уровня (ALL LEVELS, Mexicano) с местами; рейтинговые, парные и полные — под «Все игры недели»
 OPEN=lambda g:g['free'] and ('ALL LEVELS' in g['title'].upper() or 'MEXICANO' in g['title'].upper()) and 'RANKED' not in g['title'].upper() and 'PAIR' not in g['title'].upper()
-G=[g for g in G if OPEN(g)]+[g for g in G if g['free'] and not OPEN(g)]+[g for g in G if not g['free']]
+# Hub 09:59 п.3: порядок дней не ломать — всё по дате и часу, игры для любого уровня выделены
+G=sorted(G,key=lambda g:(g['date'],g['from']))
+if not any(g['free'] and 'BEGINNER' in g['title'].upper() for g in G): T['tf']=T['tf0']  # п.2: совет про турнир новичков — только если он есть в списке
 VIS={id(g) for g in [g for g in G if OPEN(g)][:4]} or {id(g) for g in [g for g in G if g['free']][:2]}
 HID=len(G)-len(VIS)
 BIG=dict(r_mex='gm',r_all='ga')  # крупно смысл, название мелко второй строкой
@@ -52,7 +54,7 @@ NX=next((g for g in G if g['free'] and 'ALL LEVELS' in g['title']),None);NXK='nx
 if NX is None: NX=next((g for g in G if g['free']),None);NXK='nxt_any'
 for g in G:
     i=days.index(g['date']);x=g['free']==0;k='wait' if x else 'join';dm='.'.join(g['date'].split('-')[:0:-1]);ti=g['title'].replace("'",'’')
-    tk+=f'<li{" class=m" if id(g) in VIS else ""}><a class="tkt{" x" if x else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b data-i="d{i}">{RU(f"d{i}")}</b>{dm}</span><span class="w"><time>{g["from"]}–{g["to"]}</time>{f'<strong data-i="{BIG[rule(ti)]}">{RU(BIG[rule(ti)])}</strong><small class="rl tn">{ti}</small>' if rule(ti) in BIG else f'<strong>{ti}</strong>'+(f'<small class="rl" data-i="{rule(ti)}">{RU(rule(ti))}</small>' if rule(ti) else '')}</span></span><span class="s">{st(g)}<span class="j" data-i="{k}">{RU(k)}</span></span></a></li>'
+    tk+=f'<li{" class=m" if id(g) in VIS else ""}><a class="tkt{" x" if x else ""}{" o" if OPEN(g) else ""}" style="--c:{col[i%len(col)]}" href="{g["url"]}"><span class="b"><span class="dd"><b data-i="d{i}">{RU(f"d{i}")}</b>{dm}</span><span class="w"><time>{g["from"]}–{g["to"]}</time>{f'<strong data-i="{BIG[rule(ti)]}">{RU(BIG[rule(ti)])}</strong><small class="rl tn">{ti}</small>' if rule(ti) in BIG else f'<strong>{ti}</strong>'+(f'<small class="rl" data-i="{rule(ti)}">{RU(rule(ti))}</small>' if rule(ti) else '')}</span></span><span class="s">{st(g)}<span class="j" data-i="{k}">{RU(k)}</span></span></a></li>'
     if g is NX:
         nx=f'<a class="nx" href="{g["url"]}"><span><small data-i="{NXK}">{RU(NXK)}</small><b><span data-i="d{i}">{RU(f"d{i}")}</span> {dm}, {g["from"]}</b><span class="t">{ti}</span></span><span class="j" data-i="join">{RU("join")}</span></a>'
     if 'ALL LEVELS' in g['title'] and g['free'] and near.count('<a')<3:
@@ -122,7 +124,7 @@ def _g(m):
     return f'<a{a} href="{u}"'+('' if own else ' hreflang="en"')
 for _k in T:  # ссылки на гиды внутри текстов (7: «с ребёнком»)
     if 'data-g=' in T[_k][LANG]: T[_k][LANG]=re.sub(r'<a((?: class="[^"]*")?(?: style="[^"]*")?) data-g="([\w-]+)"',_g,T[_k][LANG])
-R=dict(**PHS,XT=XT,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA='[]',SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,MAPW=wide(RU('h1s'),RU('h1b')),MAPT=tall(RU('h1s'),RU('h1b')),TK=tk,NX=nx,NEAR=near,STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=fin(),
+R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA='[]',SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,MAPW=wide(RU('h1s'),RU('h1b')),MAPT=tall(RU('h1s'),RU('h1b')),TK=tk,NX=nx,NEAR=near,STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=fin(),
  LGU=LANG.upper(),LANGS=''.join(f'<a href="{live.rel(LANG,l)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==LANG else '')+f' aria-label="{pravki.LN[l]}">{l.upper()}</a>' for l in LG),
  HEADX=live.head_extra(LANG,RU('title'),RU('meta'),RU('h1')),MORE=f'{RU("more")} (+{HID})',MAPS=live.MAPS,CONTACT=live.contact_line(),
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url(LANG)}">',

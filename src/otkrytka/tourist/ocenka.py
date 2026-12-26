@@ -5,6 +5,7 @@ HUB-GUIDE общий, HUB-KORT корт, HUB-DERS урок, HUB-TURNUVA турн
 from tr import r
 
 MP='https://v7padel-tur.matchpoint.com.es/Booking/Grid.aspx'
+GRV='https://www.google.com/maps/place/?q=place_id:ChIJU1L3fHCTwxQR-gNscCuNfOg'  # карточка V7 в Google (тот же place_id, что у сторожа отзывов)
 CODES=dict(w0='HUB-GUIDE',w1='HUB-GUIDE',w2='HUB-DERS',w3='HUB-KORT',w4='HUB-KORT',w5='HUB-DERS')
 
 N=dict(
@@ -85,6 +86,8 @@ gm=r('All levels, partners rotate, fine to come alone','Her seviye, eşler deği
 ga=r('All levels','Her seviyeye açık','Все уровни','Alle Niveaus','Todos los niveles','Tous niveaux','Усі рівні','Wszystkie poziomy'),
 lq=r('A coach’s price we’ll tell you on WhatsApp.','Antrenör ücretini WhatsApp’tan söyleriz.','Цену тренера скажем в WhatsApp.','Den Trainerpreis nennen wir per WhatsApp.','El precio del entrenador te lo decimos por WhatsApp.','Le prix du coach, on vous le dit sur WhatsApp.','Ціну тренера скажемо у WhatsApp.','Cenę trenera podamy na WhatsAppie.'),
 lqx=r('Coach for 60 minutes: {x} ₺.','Antrenör, 60 dakika: {x} ₺.','Тренер на 60 минут: {x} ₺.','Trainer für 60 Minuten: {x} ₺.','Entrenador 60 minutos: {x} ₺.','Coach pour 60 minutes : {x} ₺.','Тренер на 60 хвилин: {x} ₺.','Trener na 60 minut: {x} ₺.'),
+tf0=r('Never played? Start with a trial lesson.','Hiç oynamadın mı? Deneme dersiyle başla.','Ни разу не играли? Начните с пробного занятия.','Noch nie gespielt? Beginnen Sie mit einer Probestunde.','¿Nunca has jugado? Empieza con una clase de prueba.','Jamais joué\xa0? Commencez par un cours d’essai.','Жодного разу не грали? Почніть із пробного заняття.','Nigdy nie grałeś? Zacznij od lekcji próbnej.'),
+rv=r('Google reviews','Google yorumları','Отзывы в Google','Google-Bewertungen','Reseñas en Google','Avis Google','Відгуки в Google','Opinie w Google'),
 # 6. нас четверо
 qh=r('We are four, none of us has played','Dört kişiyiz, hiçbirimiz oynamadı','Нас четверо, никто не играл','Wir sind zu viert, keiner hat gespielt','Somos cuatro y nadie ha jugado','Nous sommes quatre, aucun n’a joué','Нас четверо, ніхто не грав','Jest nas czworo, nikt nie grał'),
 qp=r('Book a court for the four of you and, if you like, a coach for the first time. Say whether you need rackets.',
@@ -154,6 +157,7 @@ def code(T):
 
 def apply(T,lesson=None):
     for k,v in N.items(): T[k]=v
+    T['y0']=dict(T['y0'],ru='Тренеры и языки',uk='Тренери і мови')  # Hub 09:59 п.5
     T.pop('duz',None)  # точка Düzağaç (Arena) снята с карты
     if lesson:
         T['lp']={l:s[:s.rfind('. ')+2]+T['lpx'][l].replace('{x}',str(lesson)) for l,s in T['lp'].items()}  # последняя фраза «цену назовём в WhatsApp» → цена
