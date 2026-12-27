@@ -16,7 +16,8 @@ cd ..
 if ! git diff --quiet HEAD -- docs/ || [ -n "$(git ls-files --others --exclude-standard docs/otk docs/tournaments.json)" ]; then  # с HEAD: после отказа хука файлы уже в индексе (Dev 27.12)
     git add docs/tournaments-antalya-this-week docs/tr/tournaments-antalya-this-week \
             docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week \
-            docs/index.html docs/{tr,ru,de,es,fr,uk,pl}/index.html docs/otk docs/tournaments.json
+            docs/index.html docs/{tr,ru,de,es,fr,uk,pl}/index.html docs/otk
+    [ -f docs/tournaments.json ] && git add docs/tournaments.json   # снимок старше 6 ч до первого файла — его нет (Dev P3)
     # Хуки коммита работают (27.12: --no-verify снят — хук SSoT больше не путает цену реестра с хардкодом;
     # проверено на пересборке турниров и недельной). Проверки гида гоняем и явно: понятная ошибка до коммита.
     python3 src/check_phones.py --staged

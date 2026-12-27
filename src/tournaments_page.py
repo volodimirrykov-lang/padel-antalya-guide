@@ -138,42 +138,26 @@ def render(lang, events, gen):
     return turniry.render(lang, events, gen)
 
 
-PRICES = SNAP.parent / "prices.json"
 JSON_OUT = DOCS / "tournaments.json"
-JSON_KEEP_H = 3   # без изменений файл всё равно переписывается раз в 3 ч: у v7padel.com правило «старше 6 ч — без чисел»
-
-
-def _norm(x):
-    return re.sub(r"\s+", " ", re.sub(r"[^\w\s+]", "", x)).strip().upper()
-
-
-def price_of(title, formats):
-    """Цена участия из data/tournaments/prices.json по названию формата (без эмодзи и регистра). Нет — None."""
-    k = {_norm(n): n for n in formats}.get(_norm(title))
-    if not k:
-        return None
-    f = formats[k]
-    p = {x: f.get(x) for x in ("regular", "vip", "club") if isinstance(f.get(x), (int, float))}
-    return p or None
+# Без изменений файл всё равно переписывается раз в час (с новым generated_at): у v7padel.com места числом
+# показываются, только если данные моложе 2 ч (CMO 27.12 10:46). 50 мин — чтобы ежечасный крон не проскакивал.
+JSON_KEEP_MIN = 50
 
 
 def feed(events, gen):
     """Открытый файл ближайших турниров для v7padel.com (Hub 27.12 10:37, CMO 10:39). Без участников (ПД):
-    только название, время, места, ссылка записи racket.id и цена участия, TRY."""
-    try:
-        formats = json.loads(PRICES.read_text()).get("formats") or {}
-    except Exception:
-        formats = {}
+    название, время, места, ссылка записи racket.id. Цены нет: та, что видит гость в racket.id, в снимок
+    не попадает, а prices.json с ней не сверен (Hub, Dev, hub-agents 27.12 10:45–10:47) — отдельной правкой."""
     return {"generated_at": gen.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
-            "club": V7["name"], "currency": "TRY",
+            "club": V7["name"],
             "events": [{"title": e["title"], "date": e["start"].strftime("%Y-%m-%dT%H:%M:00+03:00"),
                         "end_time": e["end"] or None, "slots": e["slots"], "participants_count": e["taken"],
-                        "free": e["free"], "full": e["full"], "product_id": e["pid"] or None, "link": e["link"],
-                        "price": price_of(e["title"], formats)} for e in events]}
+                        "free": e["free"], "full": e["full"], "product_id": e["pid"] or None,
+                        "link": e["link"]} for e in events]}
 
 
 def write_feed(events, gen, now=None):
-    """Пишет docs/tournaments.json, только если поменялись события или места, либо прошлый старше JSON_KEEP_H.
+    """Пишет docs/tournaments.json, только если поменялись события или места, либо прошлый старше JSON_KEEP_MIN.
     → True, если файл переписан."""
     new = feed(events, gen)
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -183,7 +167,7 @@ def write_feed(events, gen, now=None):
         old_t = dt.datetime.fromisoformat(old["published_at"])
     except Exception:
         same, old_t = False, None
-    if same and old_t and now - old_t < dt.timedelta(hours=JSON_KEEP_H):
+    if same and old_t and now - old_t < dt.timedelta(minutes=JSON_KEEP_MIN):
         return False
     new["published_at"] = now.isoformat(timespec="seconds")
     JSON_OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n")
