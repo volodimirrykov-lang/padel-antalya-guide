@@ -139,9 +139,6 @@ def render(lang, events, gen):
 
 
 JSON_OUT = DOCS / "tournaments.json"
-# Без изменений файл всё равно переписывается раз в час (с новым generated_at): у v7padel.com места числом
-# показываются, только если данные моложе 2 ч (CMO 27.12 10:46). 50 мин — чтобы ежечасный крон не проскакивал.
-JSON_KEEP_MIN = 50
 
 
 def feed(events, gen):
@@ -157,18 +154,16 @@ def feed(events, gen):
 
 
 def write_feed(events, gen, now=None):
-    """Пишет docs/tournaments.json, только если поменялись события или места, либо прошлый старше JSON_KEEP_MIN.
+    """Пишет docs/tournaments.json, только если поменялись события или места (Hub 27.12 10:53: коммит в main —
+    только при изменении данных). generated_at — время снимка, на котором данные последний раз менялись.
     → True, если файл переписан."""
     new = feed(events, gen)
     now = now or dt.datetime.now(dt.timezone.utc)
     try:
-        old = json.loads(JSON_OUT.read_text())
-        same = old.get("events") == new["events"]
-        old_t = dt.datetime.fromisoformat(old["published_at"])
+        if json.loads(JSON_OUT.read_text()).get("events") == new["events"]:
+            return False
     except Exception:
-        same, old_t = False, None
-    if same and old_t and now - old_t < dt.timedelta(minutes=JSON_KEEP_MIN):
-        return False
+        pass
     new["published_at"] = now.isoformat(timespec="seconds")
     JSON_OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n")
     return True

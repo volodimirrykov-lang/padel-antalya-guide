@@ -1,5 +1,5 @@
 """docs/tournaments.json для v7padel.com (Hub 27.12 10:37, CMO 10:39/10:46): без участников и без цены,
-публикация при изменении или раз в час (generated_at свежий)."""
+публикация только при изменении данных (Hub 27.12 10:53)."""
 import datetime as dt
 import json
 import sys
@@ -28,15 +28,13 @@ def test_feed_has_no_participants_and_no_price():
     assert "price" not in json.dumps(d)
 
 
-def test_write_only_on_change_or_hourly(monkeypatch, tmp_path):
+def test_write_only_on_change(monkeypatch, tmp_path):
     out = tmp_path / "tournaments.json"
     monkeypatch.setattr(tp, "JSON_OUT", out)
     t0 = dt.datetime(2026, 12, 27, 8, 0, tzinfo=UTC)
     assert tp.write_feed([ev()], GEN, t0) is True
-    assert tp.write_feed([ev()], GEN, t0 + dt.timedelta(minutes=20)) is False                       # то же — не трогаем
-    assert tp.write_feed([ev(taken=4)], GEN, t0 + dt.timedelta(minutes=25)) is True                 # места поменялись
-    t1 = json.loads(out.read_text())["published_at"]
-    later = GEN + dt.timedelta(hours=1)
-    assert tp.write_feed([ev(taken=4)], later, t0 + dt.timedelta(minutes=80)) is True                # час без изменений
-    d = json.loads(out.read_text())
-    assert d["published_at"] != t1 and d["generated_at"] == later.isoformat(timespec="seconds")
+    later = GEN + dt.timedelta(hours=5)
+    assert tp.write_feed([ev()], later, t0 + dt.timedelta(hours=5)) is False      # данные те же — коммита нет
+    assert json.loads(out.read_text())["generated_at"] == GEN.isoformat(timespec="seconds")
+    assert tp.write_feed([ev(taken=4)], later, t0 + dt.timedelta(hours=5)) is True  # места поменялись
+    assert json.loads(out.read_text())["generated_at"] == later.isoformat(timespec="seconds")
