@@ -112,6 +112,7 @@ def load_events():
                        "end": (t.get("end_time") or "")[:5],
                        "slots": slots, "taken": taken, "free": max(slots - taken, 0),
                        "full": slots > 0 and taken >= slots, "pid": pid if PRODUCT_ID.fullmatch(pid) else "",
+                       "price_line": t.get("price_line"),
                        # нет id или он странный — кнопки нет, остаётся WhatsApp (битая ссылка хуже)
                        "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None})
     events.sort(key=lambda e: e["start"])
@@ -139,18 +140,41 @@ def render(lang, events, gen):
 
 
 JSON_OUT = DOCS / "tournaments.json"
+PRICES = SNAP.parent / "prices.json"
+# «💰 Regular – 1500 TL / VIP & Club – 300 TL» (price_line снимка, ai_comm_service #136) → 1500
+REGULAR = re.compile(r"Regular[^–\-/]*[–-]\s*([\d.,]+)\s*(?:TL|₺)", re.I)
+
+
+def _norm(x):
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s+]", "", x or "")).strip().upper()
+
+
+def guest_price(title, price_line, formats):
+    """Цена для гостя (Hub 27.12 10:46/10:53): та, что гость видит в racket.id, и только если она совпала
+    с prices.json (regular того же формата). Нет строки, нет формата, не совпало — None (на сайте пусто)."""
+    m = REGULAR.search(price_line or "")
+    if not m:
+        return None
+    rid = int(re.sub(r"[.,]", "", m.group(1)))
+    k = {_norm(n): n for n in formats}.get(_norm(title))
+    reg = (formats.get(k) or {}).get("regular") if k else None
+    return rid if isinstance(reg, (int, float)) and int(reg) == rid else None
 
 
 def feed(events, gen):
     """Открытый файл ближайших турниров для v7padel.com (Hub 27.12 10:37, CMO 10:39). Без участников (ПД):
-    название, время, места, ссылка записи racket.id. Цены нет: та, что видит гость в racket.id, в снимок
-    не попадает, а prices.json с ней не сверен (Hub, Dev, hub-agents 27.12 10:45–10:47) — отдельной правкой."""
+    название, время, места, ссылка записи racket.id и цена для гостя (только сверенная, см. guest_price)."""
+    try:
+        formats = json.loads(PRICES.read_text()).get("formats") or {}
+    except Exception:
+        formats = {}
     return {"generated_at": gen.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
-            "club": V7["name"],
+            "club": V7["name"], "currency": "TRY",
             "events": [{"title": e["title"], "date": e["start"].strftime("%Y-%m-%dT%H:%M:00+03:00"),
                         "end_time": e["end"] or None, "slots": e["slots"], "participants_count": e["taken"],
                         "free": e["free"], "full": e["full"], "product_id": e["pid"] or None,
-                        "link": e["link"]} for e in events]}
+                        "link": e["link"], "price": guest_price(e["title"], e.get("price_line"), formats)}
+                       for e in events]}
 
 
 def write_feed(events, gen, now=None):
