@@ -118,16 +118,72 @@ def load_events():
     return events, gen, age_h
 
 
-def event_schema(events):
+# Hub 27.12 11:15: Google прислал замечания по разметке турниров — нет image, description, endDate, offers, organizer.
+# Фото — клуб без людей (снимков турниров без узнаваемых гостей нет); цена в offers не ставится, пока её нет
+# на самой странице; performer не ставим (имена игроков не публикуем — честного значения нет).
+EVENT_IMAGE = "https://padelantalya.org/otk/t/img/club.webp"
+EVENT_DESC = {
+    "en": "{fmt}: padel tournament at V7 Padel Antalya, Konyaaltı. {d}, {t1}–{t2}.{lvl} Sign-up in Racket ID.",
+    "tr": "{fmt}: V7 Padel Antalya, Konyaaltı'da padel turnuvası. {d}, {t1}–{t2}.{lvl} Kayıt Racket ID'de.",
+    "ru": "{fmt}: турнир по паделу в V7 Padel Antalya, Коньяалты. {d}, {t1}–{t2}.{lvl} Запись в Racket ID.",
+    "uk": "{fmt}: турнір з паделу у V7 Padel Antalya, Коньяалти. {d}, {t1}–{t2}.{lvl} Запис у Racket ID.",
+}
+EVENT_LVL = {  # уровень — только если он прямо в названии формата
+    "all": {"en": " All levels.", "tr": " Tüm seviyeler.", "ru": " Любой уровень.", "uk": " Будь-який рівень."},
+    "to": {"en": " Rating up to {n}.", "tr": " {n} puana kadar.", "ru": " Рейтинг до {n}.", "uk": " Рейтинг до {n}."},
+    "from": {"en": " Rating {n}+.", "tr": " {n}+ puan.", "ru": " Рейтинг {n}+.", "uk": " Рейтинг {n}+."},
+}
+
+
+def _level(title, lang):
+    t = title.upper()
+    if "ALL LEVELS" in t:
+        return EVENT_LVL["all"][lang]
+    m = re.search(r"\bTO\s+(\d{3,4})\b", t)
+    if m:
+        return EVENT_LVL["to"][lang].format(n=m.group(1))
+    m = re.search(r"\b(\d{3,4})\s*\+", t)
+    return EVENT_LVL["from"][lang].format(n=m.group(1)) if m else ""
+
+
+def _end(e):
+    """endDate — только из времени окончания racket.id (end_time снимка); нет — None, не выдумываем."""
+    if not re.fullmatch(r"\d{2}:\d{2}", e.get("end") or ""):
+        return None
+    h, m = map(int, e["end"].split(":"))
+    end = e["start"].replace(hour=h, minute=m)
+    if end <= e["start"]:
+        end += dt.timedelta(days=1)
+    return end
+
+
+def event_schema(events, lang="en"):
+    lang = lang if lang in EVENT_DESC else "en"
     nodes = []
     for e in events:
-        nodes.append({
+        end = _end(e)
+        node = {
             "@type": "SportsEvent", "name": e["title"],
             "startDate": e["start"].strftime("%Y-%m-%dT%H:%M:00+03:00"),
             "sport": "Padel",
             "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "image": [EVENT_IMAGE],
+            "description": EVENT_DESC[lang].format(fmt=e["title"], d=e["start"].strftime("%d.%m.%Y"),
+                                                    t1=e["start"].strftime("%H:%M"),
+                                                    t2=end.strftime("%H:%M") if end else "",
+                                                    lvl=_level(e["title"], lang)).replace("–.", "."),
             "location": {"@type": "SportsActivityLocation", "name": V7["name"],
-                         "address": V7.get("address", "Konyaaltı, Antalya, Turkey")}})
+                         "address": V7.get("address", "Konyaaltı, Antalya, Turkey")},
+            "organizer": {"@type": "Organization", "name": V7["name"],
+                          "url": V7.get("website") or "https://www.v7padel.com"}}
+        if end:
+            node["endDate"] = end.strftime("%Y-%m-%dT%H:%M:00+03:00")
+        if e.get("link"):
+            node["offers"] = {"@type": "Offer", "url": e["link"],
+                              "availability": "https://schema.org/SoldOut" if e.get("full")
+                              else "https://schema.org/InStock"}
+        nodes.append(node)
     return {"@context": "https://schema.org", "@graph": nodes}
 
 
