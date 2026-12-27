@@ -123,3 +123,10 @@ DAY={'2026-12-26':r('Sat','Cmt','Сб','Sa','Sáb','Sam','Сб','Sob'),'2026-12-
 for i,k in enumerate(DAY): T[f'd{i}']=DAY[k]
 import re
 for v in T.values(): v['fr']=re.sub(r' (?=[:?!»])|(?<=«) ','\u00a0',v['fr'])
+
+# часы — из clubs_data.json (синк реестра на дату), не строкой: 26.12 владелец «у нас же до 23», в тексте было 23:30
+import json as _j, re as _r
+from pathlib import Path as _P
+_CLUBS = _j.loads((_P(__file__).resolve().parents[2] / "clubs_data.json").read_text(encoding="utf-8"))["clubs"]
+_o, _c = _r.match(r"(\d{2}:\d{2})–(\d{2}:\d{2})", next(c["hours"] for c in _CLUBS if c.get("primary"))).groups()
+T['hrs']={l:s.replace('08:00–23:30',f'{_o}–{_c}') for l,s in T['hrs'].items()}
