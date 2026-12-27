@@ -110,8 +110,8 @@ def load_events():
         pid = str(t.get("product_id") or "")
         events.append({"title": t["title"].strip(), "start": start,
                        "end": (t.get("end_time") or "")[:5],
-                       "slots": slots, "free": max(slots - taken, 0),
-                       "full": slots > 0 and taken >= slots,
+                       "slots": slots, "taken": taken, "free": max(slots - taken, 0),
+                       "full": slots > 0 and taken >= slots, "pid": pid if PRODUCT_ID.fullmatch(pid) else "",
                        # нет id или он странный — кнопки нет, остаётся WhatsApp (битая ссылка хуже)
                        "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None})
     events.sort(key=lambda e: e["start"])
@@ -136,6 +136,58 @@ def render(lang, events, gen):
     sys.path[:0] = [p for p in [str(Path(__file__).parent / "otkrytka" / "inner")] if p not in sys.path]
     import turniry  # здесь, а не сверху: turniry сам берёт тексты отсюда
     return turniry.render(lang, events, gen)
+
+
+PRICES = SNAP.parent / "prices.json"
+JSON_OUT = DOCS / "tournaments.json"
+JSON_KEEP_H = 3   # без изменений файл всё равно переписывается раз в 3 ч: у v7padel.com правило «старше 6 ч — без чисел»
+
+
+def _norm(x):
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s+]", "", x)).strip().upper()
+
+
+def price_of(title, formats):
+    """Цена участия из data/tournaments/prices.json по названию формата (без эмодзи и регистра). Нет — None."""
+    k = {_norm(n): n for n in formats}.get(_norm(title))
+    if not k:
+        return None
+    f = formats[k]
+    p = {x: f.get(x) for x in ("regular", "vip", "club") if isinstance(f.get(x), (int, float))}
+    return p or None
+
+
+def feed(events, gen):
+    """Открытый файл ближайших турниров для v7padel.com (Hub 27.12 10:37, CMO 10:39). Без участников (ПД):
+    только название, время, места, ссылка записи racket.id и цена участия, TRY."""
+    try:
+        formats = json.loads(PRICES.read_text()).get("formats") or {}
+    except Exception:
+        formats = {}
+    return {"generated_at": gen.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
+            "club": V7["name"], "currency": "TRY",
+            "events": [{"title": e["title"], "date": e["start"].strftime("%Y-%m-%dT%H:%M:00+03:00"),
+                        "end_time": e["end"] or None, "slots": e["slots"], "participants_count": e["taken"],
+                        "free": e["free"], "full": e["full"], "product_id": e["pid"] or None, "link": e["link"],
+                        "price": price_of(e["title"], formats)} for e in events]}
+
+
+def write_feed(events, gen, now=None):
+    """Пишет docs/tournaments.json, только если поменялись события или места, либо прошлый старше JSON_KEEP_H.
+    → True, если файл переписан."""
+    new = feed(events, gen)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    try:
+        old = json.loads(JSON_OUT.read_text())
+        same = old.get("events") == new["events"]
+        old_t = dt.datetime.fromisoformat(old["published_at"])
+    except Exception:
+        same, old_t = False, None
+    if same and old_t and now - old_t < dt.timedelta(hours=JSON_KEEP_H):
+        return False
+    new["published_at"] = now.isoformat(timespec="seconds")
+    JSON_OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n")
+    return True
 
 
 def status_text(e, t):
@@ -168,6 +220,8 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html)
         print("  built", url)
+    if not a.check:
+        print("  tournaments.json:", "переписан" if write_feed(events, gen) else "без изменений")
     return 0
 
 

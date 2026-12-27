@@ -1,6 +1,7 @@
 #!/bin/bash
 # Пересборка автостраницы турниров (src/tournaments_page.py) + push + IndexNow.
-# Cron 3 раза в день: страница живая, протухшие данные хуже отсутствия страницы.
+# Cron раз в час 07–22 (Hub 27.12 10:40; было 3 раза в день): страница и docs/tournaments.json для v7padel.com живые,
+# протухшие данные хуже отсутствия страницы. Публикация только при изменении (git diff пуст — пуша нет).
 # Если снапшот racket.id старше 6ч — генератор сам НЕ перезаписывает страницу,
 # и push не происходит (git diff пуст). Задача 260817-1007-c585a6.
 set -e
@@ -12,10 +13,10 @@ python3 tournaments_page.py
 # (predvypusk п.154). Снимок старше 6 ч — build_home сам ничего не пишет.
 PYTHONDONTWRITEBYTECODE=1 python3 otkrytka/build_home.py ../docs --release
 cd ..
-if ! git diff --quiet HEAD -- docs/ || [ -n "$(git ls-files --others --exclude-standard docs/otk)" ]; then  # с HEAD: после отказа хука файлы уже в индексе (Dev 27.12)
+if ! git diff --quiet HEAD -- docs/ || [ -n "$(git ls-files --others --exclude-standard docs/otk docs/tournaments.json)" ]; then  # с HEAD: после отказа хука файлы уже в индексе (Dev 27.12)
     git add docs/tournaments-antalya-this-week docs/tr/tournaments-antalya-this-week \
             docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week \
-            docs/index.html docs/{tr,ru,de,es,fr,uk,pl}/index.html docs/otk
+            docs/index.html docs/{tr,ru,de,es,fr,uk,pl}/index.html docs/otk docs/tournaments.json
     # Хуки коммита работают (27.12: --no-verify снят — хук SSoT больше не путает цену реестра с хардкодом;
     # проверено на пересборке турниров и недельной). Проверки гида гоняем и явно: понятная ошибка до коммита.
     python3 src/check_phones.py --staged
