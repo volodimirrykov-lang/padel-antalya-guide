@@ -115,6 +115,15 @@ def load_events():
                        # нет id или он странный — кнопки нет, остаётся WhatsApp (битая ссылка хуже)
                        "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None})
     events.sort(key=lambda e: e["start"])
+    # Hub 27.12 10:53 / Codex P2: новый снимок с теми же событиями не должен давать коммит. Метку «обновлено»
+    # в страницах и главных берём со времени последнего изменения данных (generated_at прошлого файла),
+    # иначе одна минута в HTML каждый час сдвигала бы main. age_h (сторож 6 ч) — по снимку, как было.
+    try:
+        prev = json.loads(JSON_OUT.read_text())
+        if prev.get("events") == feed(events, gen)["events"]:
+            gen = dt.datetime.fromisoformat(prev["generated_at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
     return events, gen, age_h
 
 
