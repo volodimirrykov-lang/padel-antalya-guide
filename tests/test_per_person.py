@@ -110,3 +110,11 @@ def test_price_table_holidays_two_versions(holidays, monkeypatch):
     monkeypatch.setattr(cp, "HOLIDAYS", holidays)
     for lang, word in (("en", "holidays"), ("ru", "праздники"), ("tr", "tatil"), ("uk", "свята"), ("de", "Feiertag"), ("pl", "święta")):
         assert (word in build.price_table(lang)) == holidays, lang
+
+
+def test_three_price_terms_say_weekday_at_17():
+    # Delivery 28.12 10:27: в выходные в 17:00 цена не меняется — «через 17:00» только «в будни»
+    import build
+    word = {"en": "on a weekday", "tr": "hafta içi 17", "ru": "в будни через 17", "de": "werktags", "pl": "w dni robocze", "uk": "в будні через 17"}
+    for lang, w in word.items():
+        assert w in build.PRICE_PERIODS_THREE[lang][3], lang

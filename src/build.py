@@ -556,17 +556,17 @@ PRICE_EVE_NO_HOLIDAYS = {
 }
 PRICE_PERIODS_THREE = {
     "en": ("Before 10:00, every day", "Weekdays 10:00–17:00", "Weekdays from 17:00, weekends and public holidays from 10:00",
-           "Prices include VAT and are valid from {d}. If a booking crosses 10:00 or 17:00, the price is calculated by time."),
+           "Prices include VAT and are valid from {d}. If a booking crosses 10:00, or 17:00 on a weekday, the price is calculated by time."),
     "tr": ("Her gün 10:00'a kadar", "Hafta içi 10:00–17:00", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde 10:00'dan itibaren",
-           "Fiyatlara KDV dahildir. Fiyatlar {d} tarihinden itibaren geçerlidir. 10:00'ı veya 17:00'yi aşan rezervasyonlarda ücret, ilgili zaman dilimlerine göre hesaplanır."),
+           "Fiyatlara KDV dahildir. Fiyatlar {d} tarihinden itibaren geçerlidir. 10:00'ı veya hafta içi 17:00'yi aşan rezervasyonlarda ücret, ilgili zaman dilimlerine göre hesaplanır."),
     "ru": ("До 10:00, каждый день", "Будни 10:00–17:00", "Будни с 17:00, выходные и праздники с 10:00",
-           "Цены с KDV, действуют с {d}. Если бронь переходит через 10:00 или 17:00, цена считается по времени."),
+           "Цены с KDV, действуют с {d}. Если бронь переходит через 10:00 или в будни через 17:00, цена считается по времени."),
     "de": ("Täglich vor 10:00 Uhr", "Mo–Fr 10:00–17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende und an Feiertagen ab 10:00 Uhr",
-           "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung über 10:00 oder 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
+           "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung über 10:00 Uhr oder werktags über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
     "pl": ("Codziennie do 10:00", "Dni robocze 10:00–17:00", "Dni robocze od 17:00, weekendy i święta od 10:00",
-           "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja przekracza 10:00 lub 17:00, cena jest liczona według godzin."),
+           "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja przekracza 10:00 lub w dni robocze 17:00, cena jest liczona według godzin."),
     "uk": ("До 10:00, щодня", "Будні 10:00–17:00", "Будні з 17:00, вихідні та свята з 10:00",
-           "Ціни з KDV, діють з {d}. Якщо бронювання переходить через 10:00 або 17:00, ціна рахується за часом."),
+           "Ціни з KDV, діють з {d}. Якщо бронювання переходить через 10:00 або в будні через 17:00, ціна рахується за часом."),
 }
 
 
