@@ -212,6 +212,24 @@ def render(lang, events, gen):
     return turniry.render(lang, events, gen)
 
 
+# Пока в списке есть V7 Open с открытой записью, подсказка называет и MatchPoint (Hub 28.12 09:55); потом прежняя
+HOW_OPEN = {
+    "en": ("where free spots are live,", "where free spots are live (V7 Antalya Open: in MatchPoint),"),
+    "tr": ("boş yerler orada canlı —", "boş yerler orada canlı, V7 Antalya Open için MatchPoint'ten —"),
+    "ru": ("racket.id — там свободные места видны вживую.", "racket.id, где свободные места видны вживую, а на V7 Antalya Open — в MatchPoint."),
+    "uk": ("racket.id — там вільні місця видно наживо.", "racket.id, де вільні місця видно наживо, а на V7 Antalya Open — у MatchPoint."),
+}
+
+
+def open_signup(events):
+    return any(e.get("signup") == "matchpoint" and not e.get("closed") for e in events)
+
+
+def how_text(lang, events):
+    text = L10N[lang]["how_text"]
+    return text.replace(*HOW_OPEN[lang]) if open_signup(events) else text
+
+
 def status_text(e, t):
     """Число мест — только когда занята хотя бы половина; иначе «запись открыта» (Hub 25.12 21:32,
     предложение CMO): «8 из 8 свободно» выглядит пустым турниром и не помогает записаться."""
