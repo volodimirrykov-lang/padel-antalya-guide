@@ -109,6 +109,12 @@ def prices():
     return _rows(pr, "_day") if court_prices.two_prices(pr) else _rows(pr)
 
 
+def prices_early():
+    """Цена до 10:00 каждый день [(минуты, с человека, корт)] (с 01.01.2027, Демид 28.12); нет утренней — None."""
+    pr = _pricing()
+    return _rows(pr, "_early") if court_prices.three_prices(pr) else None
+
+
 def prices_eve():
     """Цена с 17:00, в выходные и праздники [(минуты, с человека, корт)]; одна цена в данных — None."""
     pr = _pricing()
@@ -129,6 +135,23 @@ PERIODS = {
 }
 
 
+# Подпись утренней цены (третья цена, с 01.01.2027): одинакова во все дни
+EARLY = {"en": "Before 10:00, every day", "tr": "Her gün 10:00'a kadar", "ru": "До 10:00, каждый день",
+         "uk": "До 10:00, щодня", "de": "Täglich vor 10:00 Uhr", "pl": "Codziennie do 10:00",
+         "es": "Todos los días antes de las 10:00", "fr": "Tous les jours avant 10\u00a0h"}
+# при трёх ценах дневная — с 10:00, остальное время — вечер будней и весь день выходных с 10:00
+PERIODS_THREE = {
+    "en": ("Weekdays 10:00–17:00", "Other times"),
+    "tr": ("Hafta içi 10:00–17:00", "Diğer saatlerde"),
+    "ru": ("Будни 10:00–17:00", "В остальное время"),
+    "uk": ("Будні 10:00–17:00", "В інший час"),
+    "de": ("Mo–Fr 10:00–17:00 Uhr", "Zu allen anderen Zeiten"),
+    "pl": ("Dni robocze 10:00–17:00", "W pozostałych godzinach"),
+    "es": ("De lunes a viernes de 10:00 a 17:00", "El resto del tiempo"),
+    "fr": ("En semaine de 10\u00a0h à 17\u00a0h", "Le reste du temps"),
+}
+
+
 # корт и налог рядом с обеими ценами (CMO 27.12, условия Legal: «вчетвером», цена корта тем же размером, KDV)
 COURT_W = {"en": "court", "tr": "kort", "ru": "корт", "uk": "корт", "de": "Platz", "pl": "kort", "es": "pista", "fr": "terrain"}
 VAT = {"en": "VAT included", "tr": "KDV dahil", "ru": "С KDV", "uk": "З KDV", "de": "Inkl. MwSt", "pl": "Z VAT",
@@ -142,22 +165,29 @@ def two_line(lang):
     if not eve:
         return ""
     (_, dp, dc), (_, ep, ec) = prices()[0], eve[0]
-    day, rest = PERIODS[lang]
+    early = prices_early()
+    day, rest = (PERIODS_THREE if early else PERIODS)[lang]
     k = COURT_W[lang]
-    return (f'<p class="pr2" style="margin:0 0 14px">{day}: <b><span data-q>{dp}</span>&nbsp;₺</b> ({k} <span data-c>{dc}</span>&nbsp;₺). '
+    a = (f'{EARLY[lang]}: <b><span data-a>{early[0][1]}</span>&nbsp;₺</b> ({k} <span data-ac>{early[0][2]}</span>&nbsp;₺). '
+         if early else '')
+    return (f'<p class="pr2" style="margin:0 0 14px">{a}{day}: <b><span data-q>{dp}</span>&nbsp;₺</b> ({k} <span data-c>{dc}</span>&nbsp;₺). '
             f'{rest}: <b><span data-e>{ep}</span>&nbsp;₺</b> ({k} <span data-ec>{ec}</span>&nbsp;₺). {VAT[lang]}.</p>')
 
 
 def two_js(idx):
     """Кусок JS: при смене длительности обновить вечернюю цену и корт; одна цена — пусто."""
-    return (f";$('[data-e]',e=>e.textContent=P[{idx}][3]);$('[data-ec]',e=>e.textContent=P[{idx}][4])"
-            if prices_eve() else "")
+    return ((f";$('[data-e]',e=>e.textContent=P[{idx}][3]);$('[data-ec]',e=>e.textContent=P[{idx}][4])"
+             if prices_eve() else "")
+            + (f";$('[data-a]',e=>e.textContent=P[{idx}][5]);$('[data-ac]',e=>e.textContent=P[{idx}][6])"
+               if prices_early() else ""))
 
 
 def pj_rows():
-    """Строки калькулятора: (минуты, с человека, корт, вечер с человека, вечер корт); при одной цене два последних None."""
-    eve = prices_eve()
-    return [(m, pp, c, *(eve[i][1:] if eve else (None, None))) for i, (m, pp, c) in enumerate(prices())]
+    """Строки калькулятора: (минуты, с человека, корт, вечер с человека, вечер корт, утро с человека, утро корт);
+    нет второй или третьей цены — соответствующие None."""
+    eve, early = prices_eve(), prices_early()
+    return [(m, pp, c, *(eve[i][1:] if eve else (None, None)), *(early[i][1:] if early else (None, None)))
+            for i, (m, pp, c) in enumerate(prices())]
 
 
 def lesson_price():

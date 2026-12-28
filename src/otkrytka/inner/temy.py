@@ -80,11 +80,11 @@ def cennik(lang):
     if not h: return ''
     cap = re.search(r'<h2>(.*?)</h2>', h, re.S)[1]; note = re.search(r'</table><p>(.*?)</p>', h, re.S)[1]
     th = re.findall(r'<th>(.*?)</th>', h, re.S); rows = [re.findall(r'<td>(.*?)</td>', r, re.S) for r in re.findall(r'<tr>(<td>.*?)</tr>', h, re.S)]
-    assert len(rows) == 3 and all(len(r) == len(th) == 3 for r in rows), h[:300]
+    assert len(rows) == 3 and len(th) in (3, 4) and all(len(r) == len(th) for r in rows), h[:300]   # 4 колонки — три цены (с 01.01.2027)
     two = '<br>' in rows[0][1]
     if two: rows = [[r[0]] + [re.sub(r'<strong>([\d.,\s]+TL)', r'<strong><u>\1</u>', x) for x in r[1:]] for r in rows]
     q = lambda s: escape(s, quote=True)
-    tr = ''.join(f'<tr role="row"><td role="cell">{r[0]}</td><td role="cell" class="p" data-l="{q(th[1])}">{r[1]}</td><td role="cell" class="{"p" if two else "k"}" data-l="{q(th[2])}">{r[2]}</td></tr>' for r in rows)
+    tr = ''.join(f'<tr role="row"><td role="cell">{r[0]}</td>' + ''.join(f'<td role="cell" class="{"p" if two or i == 1 else "k"}" data-l="{q(th[i])}">{r[i]}</td>' for i in range(1, len(th))) + '</tr>' for r in rows)
     return (f'<section class="pr perf"><div class="in"><h2>{cap}</h2><table role="table"{" class=two" if two else ""}><thead role="rowgroup"><tr role="row">' + ''.join(f'<th role="columnheader" scope="col">{x}</th>' for x in th)
             + f'</tr></thead><tbody role="rowgroup">{tr}</tbody></table><p class="nt">{note}</p></div></section>')
 
@@ -92,10 +92,11 @@ def bilet(slug, lang, link):
     btn = f'<a class="btn" href="{link}" rel="nofollow">{ob.WI}{esc(b.TOPIC_UI[lang]["wa"])}</a>'
     pr = MAIN.get('pricing') or {}
     if slug == PRICE and pr:
-        b.per_person.check(pr); two = b.court_prices.two_prices(pr); ui = b.PRICE_UI[lang]
-        k = 'court_60_day' if two else 'court_60'
+        b.per_person.check(pr); two = b.court_prices.two_prices(pr); three = b.court_prices.three_prices(pr); ui = b.PRICE_UI[lang]
+        k = 'court_60_early' if three else 'court_60_day' if two else 'court_60'   # три цены — в билете самая ранняя (утро до 10:00)
         lab = b.PRICE_PERIODS[lang][2] if two else ui['pp']
-        a = f'<i>{esc(ui["rows"][0])}</i><b>{pr[k + "_pp"]} TL</b><span>{esc(lab)}' + (f'<br>{esc(b.PRICE_PERIODS[lang][0])}' if two else '') + '</span>'
+        when = (b.PRICE_PERIODS_THREE[lang][0] if three else b.PRICE_PERIODS[lang][0]) if two else ''
+        a = f'<i>{esc(ui["rows"][0])}</i><b>{pr[k + "_pp"]} TL</b><span>{esc(lab)}' + (f'<br>{esc(when)}' if two else '') + '</span>'
     else:
         a = f'<i>V7 Padel Antalya</i><b>{esc(MAIN["hours"].replace(" daily", ""))}</b><span>{esc(MAIN["address"])}</span>'
     return f'<div class="tk"><div class="a">{a}</div><div class="b">{btn}</div></div>'

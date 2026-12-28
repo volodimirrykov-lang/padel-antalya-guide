@@ -4,7 +4,7 @@
 Суммы не меняются, меняется порядок. Рядом всегда «вчетвером», чтобы не обмануть двоих.
 Сумма с человека — из цены корта реестра: сборка отказывает, если в данных
 per_person * 4 не равно per_court (руками сумму с человека не пишем).
-С двумя ценами (будни до 17:00 и остальное время) правило то же.
+С двумя и тремя ценами (утро до 10:00, будни до 17:00, остальное время) правило то же.
 """
 import court_prices
 
@@ -15,7 +15,7 @@ _MINUTES = (60, 90, 120)
 def check(pricing):
     """Отказ сборки, если сумма с человека в данных не равна цене корта на четверых."""
     for m in _MINUTES:
-        for s in ("", "_day"):
+        for s in ("", "_day", "_early"):
             court, pp = pricing.get(f"court_{m}{s}"), pricing.get(f"court_{m}{s}_pp")
             if court is None and pp is None:
                 continue
@@ -67,6 +67,26 @@ LINE_TWO = {
           "17\u00a0h, le week-end et les jours fériés (terrain {ec} TL), TVA comprise",
 }
 
+# Три цены (с 01.01.2027, Демид 28.12): a — до 10:00 каждый день, d — будни 10:00–17:00, e — остальное время
+LINE_THREE = {
+    "en": "{ap} TL per person for 60 minutes when four play before 10:00 every day (court {ac} TL), {dp} TL on weekdays "
+          "10:00–17:00 (court {dc} TL), {ep} TL at other times (court {ec} TL), VAT included",
+    "tr": "dört kişilik oyunda 60 dakika kişi başı her gün 10:00'a kadar {ap} TL (kort {ac} TL), hafta içi 10:00–17:00 arası "
+          "{dp} TL (kort {dc} TL), diğer saatlerde {ep} TL (kort {ec} TL), KDV dahil",
+    "ru": "вчетвером {ap} TL с человека за 60 минут до 10:00 каждый день (корт {ac} TL), {dp} TL в будни 10:00–17:00 "
+          "(корт {dc} TL), {ep} TL в остальное время (корт {ec} TL), с KDV",
+    "uk": "вчотирьох {ap} TL з людини за 60 хвилин до 10:00 щодня (корт {ac} TL), {dp} TL у будні 10:00–17:00 "
+          "(корт {dc} TL), {ep} TL в інший час (корт {ec} TL), з KDV",
+    "de": "zu viert {ap} TL pro Person für 60 Minuten täglich vor 10:00 Uhr (Platz {ac} TL), {dp} TL montags bis freitags "
+          "10:00–17:00 Uhr (Platz {dc} TL), {ep} TL zu allen anderen Zeiten (Platz {ec} TL), inkl. MwSt.",
+    "pl": "w czwórkę {ap} TL od osoby za 60 minut codziennie do 10:00 (kort {ac} TL), {dp} TL w dni robocze 10:00–17:00 "
+          "(kort {dc} TL), {ep} TL w pozostałych godzinach (kort {ec} TL), z VAT",
+    "es": "{ap} TL por persona por 60 minutos jugando cuatro, todos los días antes de las 10:00 (pista {ac} TL); {dp} TL de "
+          "lunes a viernes de 10:00 a 17:00 (pista {dc} TL); {ep} TL el resto del tiempo (pista {ec} TL), IVA incluido",
+    "fr": "{ap} TL par personne pour 60 minutes à quatre, tous les jours avant 10\u00a0h (terrain {ac} TL)\u00a0; {dp} TL en "
+          "semaine de 10\u00a0h à 17\u00a0h (terrain {dc} TL)\u00a0; {ep} TL le reste du temps (terrain {ec} TL), TVA comprise",
+}
+
 # Описание страницы цен для Google (meta description), только языки тем
 DESC = {
     "en": "Padel in Antalya: at V7 Padel {p60} TL per person for 60 minutes when four play ({c60} TL per court). "
@@ -97,6 +117,21 @@ DESC_TWO = {
           "w weekendy i święta {ep} TL). Ceny kortu z VAT i rezerwacja.",
 }
 
+DESC_THREE = {
+    "en": "Padel in Antalya: at V7 Padel from {ap} TL per person for 60 minutes when four play (before 10:00 every day; "
+          "weekdays 10:00–17:00 {dp} TL, other times {ep} TL). Court prices with VAT and booking.",
+    "tr": "Antalya'da padel: V7 Padel'de dört kişilik oyunda 60 dakika kişi başı her gün 10:00'a kadar {ap} TL, "
+          "hafta içi 10:00–17:00 arası {dp} TL, diğer saatlerde {ep} TL. KDV dahil kort fiyatları ve rezervasyon.",
+    "ru": "Падел в Анталье: в V7 Padel вчетвером от {ap} TL с человека за 60 минут (до 10:00 каждый день; "
+          "будни 10:00–17:00 — {dp} TL, остальное время — {ep} TL). Цены корта с KDV и бронь.",
+    "uk": "Падел в Анталії: у V7 Padel вчотирьох від {ap} TL з людини за 60 хвилин (до 10:00 щодня; "
+          "будні 10:00–17:00 — {dp} TL, інший час — {ep} TL). Ціни корту з KDV і бронювання.",
+    "de": "Padel in Antalya: bei V7 Padel zu viert ab {ap} TL pro Person für 60 Minuten (täglich vor 10:00 Uhr; "
+          "Mo–Fr 10:00–17:00 Uhr {dp} TL, sonst {ep} TL). Platzpreise inkl. MwSt. und Buchung.",
+    "pl": "Padel w Antalyi: w V7 Padel w czwórkę od {ap} TL od osoby za 60 minut (codziennie do 10:00; "
+          "dni robocze 10:00–17:00 {dp} TL, pozostałe godziny {ep} TL). Ceny kortu z VAT i rezerwacja.",
+}
+
 
 def _fields(pricing, lang):
     check(pricing)
@@ -107,6 +142,8 @@ def _fields(pricing, lang):
     if court_prices.two_prices(pricing):
         f.update(dp=_n(pricing["court_60_day_pp"], lang), dc=_n(pricing["court_60_day"], lang),
                  ep=_n(pricing["court_60_pp"], lang), ec=_n(pricing["court_60"], lang))
+    if court_prices.three_prices(pricing):
+        f.update(ap=_n(pricing["court_60_early_pp"], lang), ac=_n(pricing["court_60_early"], lang))
     return f
 
 
@@ -114,8 +151,8 @@ def line(lang, pricing):
     """Строка цены для главной, карточки клуба и llms.txt. Нет данных — пустая строка."""
     if not pricing:
         return ""
-    two = court_prices.two_prices(pricing)
-    tpl = (LINE_TWO if two else LINE)
+    tpl = (LINE_THREE if court_prices.three_prices(pricing) else
+           LINE_TWO if court_prices.two_prices(pricing) else LINE)
     return tpl.get(lang, tpl["en"]).format(**_fields(pricing, lang))
 
 
@@ -123,5 +160,6 @@ def desc(lang, pricing):
     """Описание страницы цен для Google; None — оставить описание темы."""
     if not pricing or lang not in DESC:
         return None
-    tpl = DESC_TWO if court_prices.two_prices(pricing) else DESC
+    tpl = (DESC_THREE if court_prices.three_prices(pricing) else
+           DESC_TWO if court_prices.two_prices(pricing) else DESC)
     return tpl[lang].format(**_fields(pricing, lang))

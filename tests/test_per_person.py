@@ -67,3 +67,46 @@ def test_line_puts_person_first_and_says_four(lang):
 @pytest.mark.parametrize("lang", ["en", "tr", "ru", "uk", "de", "pl"])
 def test_price_page_description_from_registry(lang):
     assert "500" in pp.desc(lang, ONE) and "550" in pp.desc(lang, TWO) and "625" in pp.desc(lang, TWO)
+
+
+THREE = {**TWO, "court_60_early": 1600, "court_60_early_pp": 400, "court_90_early": 2400, "court_90_early_pp": 600,
+         "court_120_early": 3200, "court_120_early_pp": 800}
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_three_prices_line_morning_first(lang):
+    s = pp.line(lang, THREE)
+    assert s.index("400") < s.index("550") < s.index("625") and "10" in s, s
+    if lang in pp.DESC:
+        d = pp.desc(lang, THREE)
+        assert d.index("400") < d.index("550") < d.index("625"), d
+
+
+def test_wrong_early_per_person_stops_build():
+    with pytest.raises(SystemExit):
+        pp.check({**THREE, "court_90_early_pp": 601})
+
+
+@pytest.mark.parametrize("lang", ["en", "tr", "ru", "uk", "de", "pl"])
+def test_price_table_three_columns_and_ticket(lang, monkeypatch):
+    import build
+    sys.path.insert(0, str(SRC / "otkrytka" / "inner"))
+    import temy
+    clubs = [{**c, "pricing": THREE} if c.get("primary") else c for c in build.CLUBS]
+    monkeypatch.setattr(build, "CLUBS", clubs)
+    h = build.price_table(lang)
+    early, day, eve, _ = build.PRICE_PERIODS_THREE[lang]
+    eve = eve if cp.HOLIDAYS else build.PRICE_EVE_NO_HOLIDAYS[lang]
+    assert h.count("<th>") == 4 and h.index(early) < h.index(day) < h.index(eve), h[:400]
+    assert h.index("400 TL") < h.index("550 TL") < h.index("625 TL")
+    assert "<td>" in temy.cennik(lang) or "data-l" in temy.cennik(lang)
+
+
+@pytest.mark.parametrize("holidays", [False, True])
+def test_price_table_holidays_two_versions(holidays, monkeypatch):
+    import build
+    clubs = [{**c, "pricing": THREE} if c.get("primary") else c for c in build.CLUBS]
+    monkeypatch.setattr(build, "CLUBS", clubs)
+    monkeypatch.setattr(cp, "HOLIDAYS", holidays)
+    for lang, word in (("en", "holidays"), ("ru", "праздники"), ("tr", "tatil"), ("uk", "свята"), ("de", "Feiertag"), ("pl", "święta")):
+        assert (word in build.price_table(lang)) == holidays, lang
