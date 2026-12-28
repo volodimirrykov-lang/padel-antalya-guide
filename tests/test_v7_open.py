@@ -61,3 +61,18 @@ def test_home_games_skip_closed():
             live.dt.datetime = live_real
             live.tp.load_events = real
         assert len(got) == want, (day, got)
+
+
+def test_schema_names_signup_place():
+    # описание для Google: Open пишет в MatchPoint до 7.01, потом «закрыто»; еженедельные — в Racket ID (Codex P2 28.12)
+    closed = {"en": "Registration closed.", "tr": "Kayıt kapandı.", "ru": "Запись закрыта.", "uk": "Запис закрито."}
+    weekly = {"title": "MEXICANO ALL LEVELS", "start": dt.datetime(2027, 1, 7, 10), "end": "12:00", "link": "https://racket.id/x"}
+    for lang, shut in closed.items():
+        for day, want, offers in (((2027, 1, 7), "MatchPoint", True), ((2027, 1, 8), shut, False)):
+            ev = [e for e in _events(day) if e["title"].startswith("V7 Antalya Open")]
+            nodes = tp.event_schema(ev + [weekly], lang)["@graph"]
+            assert len(nodes) == 5
+            for n in nodes[:4]:
+                assert want in n["description"] and "Racket" not in n["description"], n["description"]
+                assert ("MatchPoint" in n["description"]) == offers == ("offers" in n)
+            assert "Racket ID" in nodes[4]["description"] and "MatchPoint" not in nodes[4]["description"]

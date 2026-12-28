@@ -122,7 +122,7 @@ def load_events():
         start = dt.datetime.strptime(t["date"], "%Y-%m-%d %H:%M:%S")
         if today <= start.date() <= today + dt.timedelta(days=7):
             events.append({"title": t["title"], "start": start, "end": t.get("end_time", ""),
-                           "slots": 0, "free": 0, "full": False,
+                           "slots": 0, "free": 0, "full": False, "signup": "matchpoint",
                            "closed": today > dt.date.fromisoformat(t["signup_until"]),
                            "link": None if today > dt.date.fromisoformat(t["signup_until"]) else t["link"]})
     events.sort(key=lambda e: e["start"])
@@ -134,10 +134,16 @@ def load_events():
 # на самой странице; performer не ставим (имена игроков не публикуем — честного значения нет).
 EVENT_IMAGE = "https://padelantalya.org/otk/t/img/club.webp"
 EVENT_DESC = {
-    "en": "{fmt}: padel tournament at V7 Padel Antalya, Konyaaltı. {d}, {t1}–{t2}.{lvl} Sign-up in Racket ID.",
-    "tr": "{fmt}: V7 Padel Antalya, Konyaaltı'da padel turnuvası. {d}, {t1}–{t2}.{lvl} Kayıt Racket ID'de.",
-    "ru": "{fmt}: турнир по паделу в V7 Padel Antalya, Коньяалты. {d}, {t1}–{t2}.{lvl} Запись в Racket ID.",
-    "uk": "{fmt}: турнір з паделу у V7 Padel Antalya, Коньяалти. {d}, {t1}–{t2}.{lvl} Запис у Racket ID.",
+    "en": "{fmt}: padel tournament at V7 Padel Antalya, Konyaaltı. {d}, {t1}–{t2}.{lvl}{su}",
+    "tr": "{fmt}: V7 Padel Antalya, Konyaaltı'da padel turnuvası. {d}, {t1}–{t2}.{lvl}{su}",
+    "ru": "{fmt}: турнир по паделу в V7 Padel Antalya, Коньяалты. {d}, {t1}–{t2}.{lvl}{su}",
+    "uk": "{fmt}: турнір з паделу у V7 Padel Antalya, Коньяалти. {d}, {t1}–{t2}.{lvl}{su}",
+}
+# где запись: V7 Open — в MatchPoint, остальное — в racket.id; после signup_until приглашать некуда
+EVENT_SIGNUP = {
+    "racket": {"en": " Sign-up in Racket ID.", "tr": " Kayıt Racket ID'de.", "ru": " Запись в Racket ID.", "uk": " Запис у Racket ID."},
+    "matchpoint": {"en": " Sign-up in MatchPoint.", "tr": " Kayıt MatchPoint'te.", "ru": " Запись в MatchPoint.", "uk": " Запис у MatchPoint."},
+    "closed": {"en": " Registration closed.", "tr": " Kayıt kapandı.", "ru": " Запись закрыта.", "uk": " Запис закрито."},
 }
 EVENT_LVL = {  # уровень — только если он прямо в названии формата
     "all": {"en": " All levels.", "tr": " Tüm seviyeler.", "ru": " Любой уровень.", "uk": " Будь-який рівень."},
@@ -183,7 +189,8 @@ def event_schema(events, lang="en"):
             "description": EVENT_DESC[lang].format(fmt=e["title"], d=e["start"].strftime("%d.%m.%Y"),
                                                     t1=e["start"].strftime("%H:%M"),
                                                     t2=end.strftime("%H:%M") if end else "",
-                                                    lvl=_level(e["title"], lang)).replace("–.", "."),
+                                                    lvl=_level(e["title"], lang),
+                                                    su=EVENT_SIGNUP["closed" if e.get("closed") else e.get("signup", "racket")][lang]).replace("–.", "."),
             "location": {"@type": "SportsActivityLocation", "name": V7["name"],
                          "address": V7.get("address", "Konyaaltı, Antalya, Turkey")},
             "organizer": {"@type": "Organization", "name": V7["name"],
