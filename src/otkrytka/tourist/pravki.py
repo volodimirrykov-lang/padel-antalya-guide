@@ -125,7 +125,7 @@ sca=r('3 courts under a roof, 1 open-air court','3 kort üstü kapalı, 1 kort a
 fp=r('Tell us when you want to play and how many of you there are. We’ll suggest a court, a tournament or people to play with.',
  'Ne zaman ve kaç kişi oynamak istediğinizi yazın. Kort, turnuva ya da oyun arkadaşı önerelim.',
  'Напишите, когда хотите играть и сколько вас. Подскажем корт, турнир или игру с другими.',
- 'Schreiben Sie uns, wann Sie spielen möchten und zu wievielt. Wir schlagen Ihnen einen Platz, ein Turnier oder Mitspieler vor.',
+ 'Schreiben Sie uns, wann und mit wie vielen Personen Sie spielen möchten. Wir schlagen Ihnen einen Platz, ein Turnier oder Mitspieler vor.',
  'Dinos cuándo quieres jugar y cuántos sois. Te proponemos pista, torneo o gente con quien jugar.',
  'Dites-nous quand vous voulez jouer et combien vous serez. On vous propose un terrain, un tournoi ou des partenaires de jeu.',
  'Напишіть, коли хочете грати і скільки вас. Підкажемо корт, турнір або гру з іншими.',
