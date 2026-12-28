@@ -118,3 +118,12 @@ def test_three_price_terms_say_weekday_at_17():
     word = {"en": "on a weekday", "tr": "hafta içi 17", "ru": "в будни через 17", "de": "werktags", "pl": "w dni robocze", "uk": "в будні через 17"}
     for lang, w in word.items():
         assert w in build.PRICE_PERIODS_THREE[lang][3], lang
+
+
+@pytest.mark.parametrize("lang", ["en", "tr", "ru", "uk", "de", "pl"])
+def test_every_per_person_price_has_court_nearby(lang):
+    # владелец 28.12 (1016), Delivery 10:38: цена с человека, рядом (в скобках или ниже) — весь корт
+    d = pp.desc(lang, THREE)
+    for person, court in (("400", "1"), ("550", "2"), ("625", "2")):
+        tail = d[d.index(person + " TL"):]
+        assert re.search(r"\(\D*" + court + r"[ .,\u00a0]?\d00\)", tail[:60]), (lang, person, d)
