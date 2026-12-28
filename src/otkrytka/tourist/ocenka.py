@@ -59,7 +59,7 @@ m4p=r('Rackets and balls are included in a lesson and can be rented for a game. 
  'Raquettes et balles sont comprises dans le cours\xa0; pour jouer, elles se louent. Prévoyez juste des chaussures de sport.',
  'На уроці ракетки й м’ячі входять у ціну, для гри їх можна взяти напрокат. Потрібне лише спортивне взуття.',
  'Na lekcji rakiety i piłki są w cenie, do gry możesz je wypożyczyć. Wystarczą buty sportowe.'),
-mb=r('Plan my first lesson','İlk dersi planla','Записаться на первый урок','Erste Stunde planen','Reservar mi primera clase','Planifier mon premier cours','Записатися на перший урок','Zaplanuj pierwszą lekcję'),
+mb=r('Plan my first lesson','İlk dersinizi planlayın','Записаться на первый урок','Erste Stunde planen','Reservar mi primera clase','Planifier mon premier cours','Записатися на перший урок','Zaplanuj pierwszą lekcję'),
 # predvypusk 26.12 п.131: в реестре только tr и en (trial_lesson.coach_languages); остальные — после ответа клуба
 mc=r('Coaches speak English and Turkish. Need another language? Ask us on WhatsApp.',
  'Antrenörler Türkçe ve İngilizce konuşur. Başka bir dil mi lazım? WhatsApp’tan sor.',
@@ -76,7 +76,7 @@ y3=r('Sarısu','Sarısu','Сарысу','Sarısu','Sarısu','Sarısu','Сари�
 # 3. игры
 more=r('All games this week','Bu haftanın tüm oyunları','Все игры недели','Alle Spiele der Woche','Todos los partidos de la semana','Toutes les parties de la semaine','Усі ігри тижня','Wszystkie gry tygodnia'),
 tf=r('Never played? Start with a trial lesson or a beginners’ tournament.',
- 'Hiç oynamadınız mı? Deneme dersiyle ya da yeni başlayanlar turnuvasıyla başla.',
+ 'Hiç oynamadınız mı? Deneme dersiyle ya da yeni başlayanlar turnuvasıyla başlayın.',
  'Ни разу не играли? Начните с пробного занятия или турнира для новичков.',
  'Noch nie gespielt? Beginnen Sie mit einer Probestunde oder einem Anfängerturnier.',
  '¿Nunca has jugado? Empieza con una clase de prueba o un torneo para principiantes.',

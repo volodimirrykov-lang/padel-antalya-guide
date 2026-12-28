@@ -27,3 +27,14 @@ def test_tr_home_uses_siz(tmp_path):
     assert not left, left
     for btn in ("Kort ayırt", "WhatsApp’tan yaz"):
         assert btn in h
+
+
+# People 28.12: в исходнике были строки на «sen», которых нет на странице сегодня, но они могут появиться.
+SEN_SRC = ["İlk dersi planla", "turnuvasıyla başla.'", "Akşamını seç", "partnerin baştan", "rakiplerin seviyene"]
+
+
+def test_tr_sources_use_siz():
+    files = [ROOT / "src" / "otkrytka" / "tr" / "build.py", ROOT / "src" / "otkrytka" / "tr" / "tr.py",
+             ROOT / "src" / "otkrytka" / "tourist" / "ocenka.py"]
+    left = [(f.name, p) for f in files for p in SEN_SRC if p in f.read_text(encoding="utf-8")]
+    assert not left, left
