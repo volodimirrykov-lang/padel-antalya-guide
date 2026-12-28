@@ -40,3 +40,11 @@ a_ball='Top sepetinden top alan bir el',a_one='Kortta raketleriyle yan yana iki 
 a_four='File önünde beşlik çakan dört oyuncu',a_l1='Gülümseyerek servisi bekleyen mavi gözlüklü kadın',a_l2='Topu karşılamaya hazır, siyah şapkalı bir adam',a_f1='Akşam kort kenarında şezlonglarda sohbet eden arkadaşlar',a_f2='Kahve masasında gülümseyen bir kadın')
 DAY={'2026-12-26':'Cumartesi','2026-12-27':'Pazar','2026-12-28':'Pazartesi','2026-12-29':'Salı','2026-12-30':'Çarşamba'}
 LG=['en','tr','ru','de','es','fr','uk','pl']
+
+# часы — из clubs_data.json (синк реестра на дату), не строкой: 26.12 владелец «у нас же до 23», в тексте было 23:30
+import json as _j, re as _r
+from pathlib import Path as _P
+_CLUBS = _j.loads((_P(__file__).resolve().parents[2] / "clubs_data.json").read_text(encoding="utf-8"))["clubs"]
+_o, _c = _r.match(r"(\d{2}:\d{2})–(\d{2}:\d{2})", next(c["hours"] for c in _CLUBS if c.get("primary"))).groups()
+T['hrs']=T['hrs'].replace('08:00–23:30',f'{_o}–{_c}')
+T['ep']=T['ep'].replace('23:30’a',_c+('’a' if _c.endswith('30') else '’e'))

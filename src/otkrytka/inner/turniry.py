@@ -100,7 +100,7 @@ def render(lang, events, gen):
     h1 = t['h1'].split(' ', 1)
     telo = SYM + week + ob.oborot(lang, t['how'], how, fon='beach', prev='paper') + ob.marki(lang, ['tl','solo','pravila'], prev='sand', ssylki=[g('best-padel-antalya','x0'), g('padel-court-prices-antalya','x1')])
     html = ob.stranica(lang, t['title'], t['desc'], adresa, ob.oblozhka(lang, SLOVO.get(lang, h1[0]), h1[1], hero, h1=t['h1'] if lang in SLOVO else ''), telo, wa_text, aktiv='t',
-                       schema=tp.event_schema([{**e, 'title': clean(e['title'])} for e in events]), css=ob.css('turniry.css'), js=JS, turniry='#nd')
+                       schema=tp.event_schema([{**e, 'title': clean(e['title'])} for e in events], lang), css=ob.css('turniry.css'), js=JS, turniry='#nd')
     return adresa[lang], html
 
 JS = '''(function(d){var n=d.getElementById('nx'),K=d.getElementById('nd'),q=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
