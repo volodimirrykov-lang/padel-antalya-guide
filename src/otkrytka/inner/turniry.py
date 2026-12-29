@@ -66,7 +66,7 @@ def render(lang, events, gen):
         lab = (t['waitlist'] if e['full'] else t['signup']) if e['link'] else t['wa_short']
         return k, tx, tm, st, esc(lab), esc(e['link'] or WA)
     # верхний билет
-    nx = next((e for e in events if opened(e)), None) or next((e for e in events if not e['full']), None); hero = ''
+    nx = next((e for e in events if opened(e)), None) or next((e for e in events if not e['full'] and not e.get('closed')), None); hero = ''
     if nx:
         k, tx, tm, st, lab, href = parts(nx); d = nx['start']
         hero = (f'<div class="big" id="nx" data-any="{esc(w("nxt_any"))}" data-all="{esc(w("nxt"))}"><article class="bt"><div class="m"><small class="nl">{esc(w("nxt") if opened(nx) else w("nxt_any"))}</small>'
@@ -84,7 +84,7 @@ def render(lang, events, gen):
         li = ''
         for e in ev:
             k, tx, tm, st, lab, href = parts(e)
-            li += (f'<li data-start="{iso(e)}" data-free="{0 if e["full"] else 1}"{" data-open" if opened(e) else ""}><article class="tkt{" x" if e["full"] else ""}" style="--c:{c}"><div class="b"><div class="w">{tm}{tx}</div>{ico(k)}</div>'
+            li += (f'<li data-start="{iso(e)}" data-free="{0 if e["full"] or e.get("closed") else 1}"{" data-open" if opened(e) else ""}><article class="tkt{" x" if e["full"] else ""}" style="--c:{c}"><div class="b"><div class="w">{tm}{tx}</div>{ico(k)}</div>'
                    f'<div class="s">{st}{seats(e)}<a href="{href}" class="j" rel="nofollow">{lab}</a>'
                    + (f'<a class="jw" href="{WA}" rel="nofollow" aria-label="{esc(t["wa_short"])}"><span>{esc(t["wa_short"])}</span></a>' if e["full"] and e["link"] else '') + '</div></article></li>\n')
         days += (f'<section class="day" id="{idd}" data-date="{d}" data-wd="{wds[wd]}" data-dm="{d:%d}.{d:%m}"><div class="smp{" dk" if wd in dni.DARK else ""}" aria-hidden="true"><div class="sa"><svg viewBox="0 0 160 210" preserveAspectRatio="xMidYMax slice">{dni.stamp(wd)}</svg><b>{d.day}</b></div></div>'

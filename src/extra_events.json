@@ -1,0 +1,33 @@
+{
+  "_why": "Турниры клуба, которых нет в racket.id (запись в MatchPoint). Без них список недели покажет «игр нет» в дни турнира. Факты — Events 27.12.2026 00:37/00:43. Прошедшие отсекаются окном 7 дней в load_events. signup_until: после этой даты статус «запись закрыта» и без кнопки записи (Events 27.12 00:49).",
+  "events": [
+    {
+      "title": "V7 Antalya Open · Ladies",
+      "date": "2027-01-09 10:00:00",
+      "end_time": "15:00",
+      "link": "https://v7padel-tur.matchpoint.com.es/tournaments",
+      "signup_until": "2027-01-07"
+    },
+    {
+      "title": "V7 Antalya Open · Intermediate",
+      "date": "2027-01-09 15:00:00",
+      "end_time": "20:00",
+      "link": "https://v7padel-tur.matchpoint.com.es/tournaments",
+      "signup_until": "2027-01-07"
+    },
+    {
+      "title": "V7 Antalya Open · Mixed",
+      "date": "2027-01-10 10:00:00",
+      "end_time": "15:00",
+      "link": "https://v7padel-tur.matchpoint.com.es/tournaments",
+      "signup_until": "2027-01-07"
+    },
+    {
+      "title": "V7 Antalya Open · Advanced",
+      "date": "2027-01-10 15:00:00",
+      "end_time": "20:00",
+      "link": "https://v7padel-tur.matchpoint.com.es/tournaments",
+      "signup_until": "2027-01-07"
+    }
+  ]
+}

@@ -32,7 +32,17 @@ def test_tournament_signup_is_racket_id():
     """Турниры (в т.ч. Mexicano) записываются в racket.id, не через Matchpoint (Events 26.12 09:15)."""
     bad = re.compile(r"(?:Mexicano|tournament|turnuva|турнир|турнір|Turnier|turniej)[^\"]{0,400}Matchpoint", re.I)
     t = (SRC / "topics.json").read_text(encoding="utf-8")
-    assert not [m[0][:80] for m in bad.finditer(t)]
+    # исключение — только эти четыре фразы о V7 Antalya Open 9–10.01.2027 (запись в MatchPoint, Events 27.12; Codex P3)
+    ok = ["Registration is open until 7 January on the club's MatchPoint tournament page.",
+          "Kayıtlar 7 Ocak'a kadar kulübün MatchPoint turnuva sayfasında açık.",
+          "Запись открыта до 7 января на странице турниров клуба в MatchPoint.",
+          "Запис відкрито до 7 січня на сторінці турнірів клубу в MatchPoint."]
+    spans = [(i, i + len(p)) for p in ok for i in [t.find(p)] if i >= 0]
+    word = re.compile(r"(?:Mexicano|tournament|turnuva|турнир|турнір|Turnier|turniej)[^\"]{0,400}$", re.I)
+    # каждое «Matchpoint» отдельно: жадный поиск иначе прячет еженедельный рядом с фразой об Open
+    hits = [m.start() for m in re.finditer("Matchpoint", t, re.I)
+            if word.search(t[max(0, m.start() - 420):m.start()]) and not any(a <= m.start() < b for a, b in spans)]
+    assert not [t[max(0, i - 60):i + 10] for i in hits]
 
 
 def test_tr_tennis_first_try_not_below_court_share():
