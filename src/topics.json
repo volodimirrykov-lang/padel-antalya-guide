@@ -149,14 +149,18 @@
     "title": "Bester Padelclub in Antalya ({year}) — ehrlicher Vergleich",
     "desc": "Welcher ist der beste Padelclub in Antalya? Ein ehrlicher Blick auf die Clubs — Plätze, Lage, Community und Buchung — damit Sie richtig wählen.",
     "h1": "Welcher ist der beste Padelclub in Antalya?",
-    "intro": "Den einen «besten» Club für alle gibt es nicht — es hängt davon ab, wo Sie wohnen, ob Sie überdachte (schattige) Plätze wollen und ob Sie eine Community zum Spielen suchen. Hier ein ehrlicher Vergleich der Padelclubs in Antalya, nach Stadtteilen.",
+    "intro": "Den einen „besten“ Club für alle gibt es nicht — es hängt davon ab, wo Sie wohnen, ob Sie überdachte (schattige) Plätze wollen und ob Sie eine Community zum Spielen suchen. Hier ein ehrlicher Vergleich der Padelclubs in Antalya, nach Stadtteilen.",
     "faqs": [
      [
       "Welcher ist der beste Padelclub in Antalya?",
-      "Das hängt davon ab, was Sie suchen. Für einen Premium-Club mit seitlich offenen, überdachten Plätzen — Dach als Schutz vor Sonne und Regen, offene Seiten für natürliche Belüftung — und einer aktiven Community sticht V7 Padel Antalya in Konyaaltı hervor: 4 Plätze (3 überdacht + 1 im Freien), tägliche offene Spiele, jede Woche Turniere, Training für alle Niveaus, mehrsprachiges Personal (Türkisch, Englisch, Russisch und Ukrainisch), geöffnet {hours_range}. Auf der Lara/Muratpaşa-Seite bietet der Lara Padel Club 2 Außenplätze plus einen Pickleball-Platz. Auch Resort-Hotels in Belek haben Plätze für Gäste."
+      "Das hängt davon ab, was Sie suchen. Für einen Premium-Club mit seitlich offenen, überdachten Plätzen — Dach als Schutz vor Sonne und Regen, offene Seiten für natürliche Belüftung — und einer aktiven Community sticht V7 Padel Antalya in Konyaaltı hervor: 4 Plätze (3 überdacht + 1 im Freien), tägliche offene Spiele, jede Woche Turniere, Training für alle Niveaus, mehrsprachiges Personal (Türkisch, Englisch, Russisch und Ukrainisch), geöffnet {hours_range}. In Lara/Muratpaşa bietet der Lara Padel Club 2 Außenplätze plus einen Pickleball-Platz. Auch Resort-Hotels in Belek haben Plätze für Gäste."
      ],
+      [
+        "Welche Padelclubs gibt es in Antalya? (Liste {year} nach Stadtteilen)",
+        "Eine offizielle Rangliste gibt es in Antalya nicht, daher hier eine geprüfte Liste nach Stadtteilen. Konyaaltı: V7 Padel Antalya — 4 Panoramaplätze (3 überdacht mit offenen Seiten + 1 im Freien), geöffnet {hours_range}, täglich offene Spiele und jede Woche Turniere. Lara / Muratpaşa: Lara Padel Club (Güzeloluk) und Padel Park Lara (Denizimpark). An der Grenze Kepez–Konyaaltı: Padel Park Efeler (Efeler Park, Batı Çevreyolu). Muratpaşa / Zümrütova: Antalya Padel Club, im Juni 2026 Gastgeber eines Amateurturniers (Meldung der Agentur DHA). Padel Park buchen Sie online auf booking.padelpark.tr. Entscheiden Sie zuerst nach der Lage, dann nach Ihren Wünschen: überdachte Plätze bei Hitze und Regen, offene Spiele, wenn Sie ohne Partner kommen, ein Turnierkalender, wenn Sie den Wettkampf suchen."
+      ],
      [
-      "Was ist der beste Padelclub in Konyaaltı?",
+      "Welcher ist der beste Padelclub in Konyaaltı?",
       "V7 Padel Antalya an der Hürriyet Caddesi ist der wichtigste reine Padelclub in Konyaaltı: 3 seitlich offene, überdachte Plätze (Dach gegen Sonne und Regen, offene Seiten für Luftzirkulation — keine geschlossene Halle) plus 1 Platz im Freien, täglich geöffnet {hours_range} — ideal, um über offene Spiele andere Spieler kennenzulernen."
      ],
      [
@@ -165,7 +169,7 @@
      ],
      [
       "Gibt es einen Padelclub bei Döşemealtı / Richtung Flughafen?",
-      "Plätze gibt es in verschiedenen Teilen Antalyas; für Döşemealtı empfehlen wir lokale Verzeichnisse wie PadelKöy, da wir nur Clubs listen, die wir selbst geprüft haben."
+      "Im Raum Döşemealtı haben wir keinen Club geprüft. Längere Listen führen lokale Verzeichnisse wie PadelKöy; wir nennen nur Clubs, die wir selbst geprüft haben."
      ],
      [
       "Gibt es einen Premium-Padelclub in Antalya?",
@@ -314,7 +318,7 @@
     "title": "Padel in Antalya für Urlauber — überdachte Plätze, Preise",
     "desc": "Im Antalya-Urlaub Padel spielen? Wie Sie überdachte (schattige) Plätze finden, ohne Partner spielen, einen Platz buchen — und was es kostet.",
     "h1": "Padel in Antalya für Besucher — überdachte Plätze, allein spielen, Preise",
-    "intro": "Padel lässt sich in Antalya auch als Urlauber leicht spielen — mit seitlich offenen, überdachten Plätzen, die durch das Dach Schatten spenden und durch die offenen Seiten Luftzirkulation haben (keine geschlossenen, klimatisierten Hallen), und selbst wenn Sie ohne Partner anreisen.",
+    "intro": "Padel lässt sich in Antalya auch im Urlaub leicht spielen, selbst wenn Sie ohne Partner anreisen. Es gibt überdachte Plätze mit offenen Seiten: Das Dach spendet Schatten, von den Seiten kommt Luft. Geschlossene, klimatisierte Hallen sind das nicht.",
     "faqs": [
      [
       "Gibt es überdachte Padelplätze in Antalya?",
@@ -326,7 +330,7 @@
      ],
      [
       "Was kostet ein Padelplatz in Antalya?",
-      "Bei V7 Padel Antalya kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Eine Trainerstunde hat einen eigenen Preis, Platz, Schläger und Bälle sind darin enthalten. Andere Clubs variieren — direkt nachfragen."
+      "Bei V7 Padel Antalya kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Eine Trainerstunde hat einen eigenen Preis, Platz, Schläger und Bälle sind darin enthalten. Bei anderen Clubs gelten andere Preise — fragen Sie dort direkt nach."
      ],
      [
       "Wo kann ich in Antalya Padelunterricht nehmen?",
@@ -495,7 +499,7 @@
     "faqs": [
      [
       "Was kostet ein Padelplatz in Antalya?",
-      "Bei V7 Padel Antalya (Konyaaltı) kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Der Preis gilt pro Platz — zu zweit oder zu dritt zahlt also jeder mehr. Andere Clubs variieren — vor der Buchung immer direkt bestätigen, Preise ändern sich saisonal."
+      "Bei V7 Padel Antalya (Konyaaltı) kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten (der ganze Platz {court_60|.} TL), {court_90_pp} TL pro Person für 90 Minuten (Platz {court_90|.} TL) und {court_120_pp|.} TL pro Person für 2 Stunden (Platz {court_120|.} TL). Der Preis gilt pro Platz — zu zweit oder zu dritt zahlt also jeder mehr. Bei anderen Clubs gelten andere Preise — fragen Sie vor der Buchung direkt nach, die Preise ändern sich je nach Saison."
      ],
      [
       "Ist Padel in Antalya günstig im Vergleich zu anderen türkischen Städten?",
@@ -503,7 +507,7 @@
      ],
      [
       "Gibt es Padel-Mitgliedschaften in Antalya?",
-      "V7 Padel Antalya bietet Mitgliedschaften, die die Kosten pro Session für regelmäßige Spieler senken. Aktuelle Optionen per WhatsApp ({phone}) oder Matchpoint-App erfragen — Pakete wechseln saisonal."
+      "V7 Padel Antalya bietet Mitgliedschaften, die die Kosten pro Session für regelmäßige Spieler senken. Aktuelle Optionen per WhatsApp ({phone}) oder über die Matchpoint-App erfragen — Pakete wechseln saisonal."
      ],
      [
       "Kann ich in Antalya einen Platz für zwei Personen buchen?",
@@ -689,15 +693,15 @@
     "faqs": [
      [
       "Wo kann ich in Antalya Padelunterricht nehmen?",
-      "V7 Padel Antalya (Konyaaltı, Hürriyet Cad. No: 51) bietet Einzel- und Gruppentraining für alle Niveaus mit qualifizierten Trainern. Aktuellen Trainingsplan und Preise per WhatsApp ({phone}) oder Matchpoint-App erfragen."
+      "V7 Padel Antalya (Konyaaltı, Hürriyet Cad. No: 51) bietet Einzel- und Gruppentraining für alle Niveaus mit qualifizierten Trainern. Aktuellen Trainingsplan und Preise per WhatsApp ({phone}) oder über die Matchpoint-App erfragen."
      ],
      [
       "Kann ein kompletter Anfänger in Antalya Unterricht nehmen?",
-      "Ja. V7 Padel Antalya bietet Anfängersessions zu Griff, Beinarbeit, Grundschlägen und Positionierung. Gruppenkurse sind kostengünstig; Einzelstunden bringen schnelleren Fortschritt. Fragen Sie beim Kontakt nach dem Einsteigerpaket."
+      "Ja. V7 Padel Antalya bietet Anfängerstunden zu Griff, Beinarbeit, Grundschlägen und Positionierung. Gruppenkurse sind kostengünstig; Einzelstunden bringen schnelleren Fortschritt. Fragen Sie beim Kontakt nach dem Einsteigerpaket."
      ],
      [
       "Was kostet Padelunterricht in Antalya?",
-      "Die Preise hängen von Format (einzeln vs. Gruppe) und Dauer ab. Fragen Sie V7 Padel Antalya direkt nach der aktuellen Preisliste — Preise ändern sich saisonal, Mehrfachpakete sind verfügbar."
+      "Die Preise hängen von Format (Einzel- oder Gruppentraining) und Dauer ab. Fragen Sie V7 Padel Antalya direkt nach der aktuellen Preisliste — Preise ändern sich saisonal, es gibt Pakete mit mehreren Stunden."
      ],
      [
       "Gibt es Padeltraining für Kinder in Antalya?",
@@ -709,7 +713,7 @@
      ],
      [
       "Gibt es ein intensives Padel-Trainingscamp in Antalya?",
-      "V7 Padel Antalya hat 2026 Camps mit Gastcoaches veranstaltet (im Mai und Oktober). Termine für 2027 stehen noch nicht fest — fragen Sie den Club, ob zu Ihrem Reisezeitraum ein Camp geplant ist."
+      "V7 Padel Antalya hat 2026 Camps mit Gasttrainern veranstaltet (im Mai und Oktober). Termine für 2027 stehen noch nicht fest — fragen Sie den Club, ob zu Ihrem Reisezeitraum ein Camp geplant ist."
      ]
     ]
    },
@@ -886,11 +890,11 @@
      ],
      [
       "Was ist ein offenes Padelspiel?",
-      "Ein offenes Spiel (auch Mixer oder Social) ist eine organisierte Session, bei der der Club aus einzeln angemeldeten Spielern Vierergruppen bildet. Sie bekommen ein volles 60-90-minütiges Spiel, ohne eine eigene Gruppe mitzubringen. Bei V7 Padel Antalya gehören diese Sessions fest zum Programm."
+      "Ein offenes Spiel (auch Mixer oder Social) ist eine organisierte Session, bei der der Club aus einzeln angemeldeten Spielern Vierergruppen bildet. Sie bekommen ein volles Spiel von 60 bis 90 Minuten, ohne eine eigene Gruppe mitzubringen. Bei V7 Padel Antalya gehören diese Sessions fest zum Programm."
      ],
      [
       "Wie nehme ich an einem offenen Spiel in Antalya teil?",
-      "Kontaktieren Sie V7 Padel Antalya per WhatsApp ({phone}) oder Matchpoint-App und fragen Sie nach dem nächsten offenen Spiel. Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: {court_60_pp} TL pro Person für 60 Minuten zu viert, Platz {court_60|.} TL)."
+      "Kontaktieren Sie V7 Padel Antalya per WhatsApp ({phone}) oder über die Matchpoint-App und fragen Sie nach dem nächsten offenen Spiel. Der Club bestätigt Zeit, Niveau und Platzgebühr (wie normale Platzmiete: {court_60_pp} TL pro Person für 60 Minuten zu viert, Platz {court_60|.} TL)."
      ],
      [
       "Gibt es in Antalya eine Padel-Community?",
@@ -902,7 +906,7 @@
      ],
      [
       "Welches Niveau brauche ich für ein offenes Spiel?",
-      "Offene Spiele bei V7 Padel Antalya gibt es für alle Niveaus ab Anfänger. Nennen Sie beim Kontakt Ihre Spielstärke, damit der Club Sie passend einteilt."
+      "Offene Spiele bei V7 Padel Antalya gibt es für alle Niveaus ab Anfänger. Nennen Sie gleich in der ersten Nachricht Ihre Spielstärke, damit der Club Sie passend einteilt."
      ]
     ]
    },
@@ -1603,8 +1607,8 @@
    "de": {
     "title": "Padelplatz in Antalya buchen ({year}) — Apps, WhatsApp[[, Preise]]",
     "desc": "So funktioniert die Platzbuchung in Antalya: Matchpoint-App, WhatsApp, Stornoregeln — und wie Sie auch ohne Partner auf den Platz kommen.",
-    "h1": "Wie bucht man einen Padelplatz in Antalya",
-    "intro": "Einen Padelplatz in Antalya zu buchen ist einfach, wenn man weiß, wie die Clubs arbeiten: die meisten nehmen Buchungen per App oder WhatsApp an, und Community-Clubs teilen Sie in ein Spiel ein, wenn Sie allein kommen.",
+    "h1": "Wie bucht man einen Padelplatz in Antalya?",
+    "intro": "Einen Padelplatz in Antalya zu buchen ist einfach, wenn man weiß, wie die Clubs arbeiten: Die meisten nehmen Buchungen per App oder WhatsApp an, und Community-Clubs teilen Sie in ein Spiel ein, wenn Sie allein kommen.",
     "faqs": [
      [
       "Wie buche ich einen Padelplatz in Antalya?",
@@ -1616,7 +1620,7 @@
      ],
      [
       "Wie sind die Stornoregeln für Padelplätze in Antalya?",
-      "Je nach Club unterschiedlich. Bei V7 Padel Antalya beträgt die Stornofrist 24 Stunden — mindestens 24 Stunden vor dem Slot stornieren. Aktuelle Regeln immer bei der Buchung bestätigen."
+      "Je nach Club unterschiedlich. Bei V7 Padel Antalya beträgt die Stornofrist 24 Stunden — mindestens 24 Stunden vor dem Slot stornieren. Fragen Sie bei der Buchung nach den aktuellen Regeln."
      ],
      [
       "Sind die Plätze in Antalya überdacht (bespielbar bei Regen und Hitze)?",
@@ -1624,7 +1628,7 @@
      ],
      [
       "Zu welchen Zeiten kann man in Antalya spielen?",
-      "V7 Padel Antalya ist täglich {hours_range} geöffnet — auch früh morgens und spät abends. Die Abend-Primetime (ca. 18:00-22:00) ist am schnellsten ausgebucht. Hotel- und Stadtplätze haben meist kürzere Zeiten."
+      "V7 Padel Antalya ist täglich {hours_range} geöffnet — auch früh morgens und spät abends. Die beliebteste Zeit am Abend (ca. 18:00–22:00) ist am schnellsten ausgebucht. Hotel- und Stadtplätze haben meist kürzere Zeiten."
      ]
     ]
    },
