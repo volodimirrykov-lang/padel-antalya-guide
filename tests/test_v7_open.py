@@ -89,3 +89,16 @@ def test_hint_names_matchpoint_only_while_open():
             i = html.index('<ol class="sh">'); how = html[i:html.index("</ol>", i)]; pay = html[html.index("</ol>", i):html.index("</p>", i)]
             assert ("MatchPoint" in how) == want and how.count("<li>") == 3, (lang, day, how)
             assert ("MatchPoint" in pay) == want and "racket.id" in pay, (lang, day, pay)
+
+
+def test_signup_words_are_a_link(tmp_path, monkeypatch):
+    # страница турниров: слова о странице записи в MatchPoint нажимаются на всех четырёх языках, один раз
+    import re
+    import build
+    monkeypatch.setattr(build, "DOCS", tmp_path)
+    topic = next(t for t in build.load_topics() if t["slug"] == "padel-tournaments-antalya")
+    for lang in ("en", "tr", "ru", "uk"):
+        url = build.render_topic(topic, lang)
+        page = (tmp_path / url.removeprefix(build.BASE + "/") / "index.html").read_text(encoding="utf-8")
+        found = re.findall(r'<a class="tl" href="https://v7padel-tur\.matchpoint\.com\.es/tournaments">([^<]*)</a>', page)
+        assert len(found) == 1 and "MatchPoint" in found[0], (lang, found)
