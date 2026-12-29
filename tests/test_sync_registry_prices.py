@@ -140,7 +140,11 @@ def test_early_last_day_is_only_a_note(tmp_path):
 @pytest.mark.parametrize("spoil", [lambda p: p["court_90min"].pop("early"),
                                    lambda p: p["court_60min"]["early"].update(_until_hour=11),
                                    lambda p: p["court_60min"]["early"].update(_days="weekdays"),
-                                   lambda p: p["court_120min"]["early"].update(per_person=700)])
+                                   lambda p: p["court_120min"]["early"].update(per_person=700),
+                                   # Codex P3 (#58): int(400.5) * 4 == 1600 — дробь и строка не проходят
+                                   lambda p: p["court_60min"]["early"].update(per_person=400.5),
+                                   lambda p: p["court_60min"]["early"].update(per_person="400"),
+                                   lambda p: p["court_60min"]["early"].update(per_person=True)])
 def test_bad_early_stops_before_write(tmp_path, spoil):
     p = _three()
     spoil(p)

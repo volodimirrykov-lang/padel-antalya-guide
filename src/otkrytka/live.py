@@ -118,7 +118,7 @@ def prices_early():
 
 
 def prices_eve():
-    """Цена с 17:00, в выходные и праздники [(минуты, с человека, корт)]; одна цена в данных — None."""
+    """Цена с 17:00 и в выходные [(минуты, с человека, корт)]; одна цена в данных — None."""
     pr = _pricing()
     return _rows(pr) if court_prices.two_prices(pr) else None
 
@@ -126,14 +126,14 @@ def prices_eve():
 # Подписи двух цен на главной: (крупная цена, строка ниже). Слова — как в таблице цен гида (build.PRICE_PERIODS)
 # и в per_person.LINE_TWO; es/fr — из LINE_TWO, ждут сверки CMO.
 PERIODS = {
-    "en": ("Weekdays before 17:00", "From 17:00, at weekends and on public holidays"),
-    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde"),
-    "ru": ("Будни до 17:00", "С 17:00, в выходные и праздники"),
-    "uk": ("Будні до 17:00", "З 17:00, у вихідні та свята"),
-    "de": ("Mo–Fr vor 17:00 Uhr", "Ab 17:00 Uhr, am Wochenende und an Feiertagen"),
-    "pl": ("Dni robocze do 17:00", "Od 17:00, w weekendy i święta"),
-    "es": ("De lunes a viernes antes de las 17:00", "A partir de las 17:00, fines de semana y festivos"),
-    "fr": ("En semaine avant 17\u00a0h", "À partir de 17\u00a0h, le week-end et les jours fériés"),
+    "en": ("Weekdays before 17:00", "From 17:00, at weekends"),
+    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları"),
+    "ru": ("Будни до 17:00", "С 17:00, в выходные"),
+    "uk": ("Будні до 17:00", "З 17:00, у вихідні"),
+    "de": ("Mo–Fr vor 17:00 Uhr", "Ab 17:00 Uhr, am Wochenende"),
+    "pl": ("Dni robocze do 17:00", "Od 17:00, w weekendy"),
+    "es": ("De lunes a viernes antes de las 17:00", "A partir de las 17:00, fines de semana"),
+    "fr": ("En semaine avant 17\u00a0h", "À partir de 17\u00a0h, le week-end"),
 }
 
 

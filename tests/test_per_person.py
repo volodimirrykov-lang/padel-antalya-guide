@@ -96,20 +96,41 @@ def test_price_table_three_columns_and_ticket(lang, monkeypatch):
     monkeypatch.setattr(build, "CLUBS", clubs)
     h = build.price_table(lang)
     early, day, eve, _ = build.PRICE_PERIODS_THREE[lang]
-    eve = eve if cp.HOLIDAYS else build.PRICE_EVE_NO_HOLIDAYS[lang]
     assert h.count("<th>") == 4 and h.index(early) < h.index(day) < h.index(eve), h[:400]
     assert h.index("400 TL") < h.index("550 TL") < h.index("625 TL")
     assert "<td>" in temy.cennik(lang) or "data-l" in temy.cennik(lang)
 
 
-@pytest.mark.parametrize("holidays", [False, True])
-def test_price_table_holidays_two_versions(holidays, monkeypatch):
+HOLIDAY_WORDS = re.compile(r"holiday|праздн|tatil|свят|Feiertag|święt|festiv|férié", re.I)
+
+
+def test_no_holiday_word_anywhere(monkeypatch):
+    # Delivery и hub-agents 29.12: слова «праздники» нет ни в одном языке (вкл. de, pl) — ни в таблице цен
+    # (две и три цены), ни в строках главных, ни в запасных фразах тем
     import build
-    clubs = [{**c, "pricing": THREE} if c.get("primary") else c for c in build.CLUBS]
-    monkeypatch.setattr(build, "CLUBS", clubs)
-    monkeypatch.setattr(cp, "HOLIDAYS", holidays)
-    for lang, word in (("en", "holidays"), ("ru", "праздники"), ("tr", "tatil"), ("uk", "свята"), ("de", "Feiertag"), ("pl", "święta")):
-        assert (word in build.price_table(lang)) == holidays, lang
+    phrases = json.loads((SRC / "court_prices_2027.json").read_text(encoding="utf-8"))
+    for p in phrases:
+        for k in ("new", "new3"):
+            assert not HOLIDAY_WORDS.search(p[k]), (p["lang"], k, p[k])
+    for name in ("LINE_TWO", "LINE_THREE", "DESC_TWO", "DESC_THREE"):
+        for lang, text in getattr(pp, name, {}).items():
+            assert not HOLIDAY_WORDS.search(text), (name, lang, text)
+    for table in (build.PRICE_PERIODS, build.PRICE_PERIODS_THREE):
+        for lang, cells in table.items():
+            assert not HOLIDAY_WORDS.search(" ".join(cells)), lang
+    for pricing in (TWO, THREE):
+        clubs = [{**c, "pricing": pricing} if c.get("primary") else c for c in build.CLUBS]
+        monkeypatch.setattr(build, "CLUBS", clubs)
+        for lang in ("en", "tr", "ru", "uk", "de", "pl", "es", "fr"):
+            assert not HOLIDAY_WORDS.search(build.price_table(lang)), lang
+            assert not HOLIDAY_WORDS.search(pp.desc(lang, pricing) or ""), lang
+    sys.path.insert(0, str(SRC / "otkrytka"))
+    import live
+    for name, table in vars(live).items():
+        if isinstance(table, dict) and table and all(isinstance(v, tuple) for v in table.values()):
+            for lang, cells in table.items():
+                assert not HOLIDAY_WORDS.search(" ".join(map(str, cells))), (name, lang)
+    assert not hasattr(cp, "HOLIDAYS")
 
 
 def test_three_price_terms_say_weekday_at_17():

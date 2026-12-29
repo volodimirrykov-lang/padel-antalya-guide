@@ -97,7 +97,10 @@ if three:
     if {v.get("_until_hour") for v in early.values()} != {10} or {v.get("_days") for v in early.values()} != {"daily"}:
         sys.exit("утренняя цена в registry не «до 10:00 каждый день», а тексты гида написаны под неё — цены не трогаю")
     for _m, _v in early.items():
-        if int(_v["per_person"]) * 4 != int(_v["per_court"]):
+        # Codex P3 (#58): int() пропустил бы 400.5 — только положительные целые (bool не число)
+        if not all(type(_v.get(f)) is int and _v[f] > 0 for f in ("per_person", "per_court")):
+            sys.exit(f"early {_m}: per_person/per_court не положительные целые ({_v.get('per_person')!r}, {_v.get('per_court')!r}) — цены гида не трогаю")
+        if _v["per_person"] * 4 != _v["per_court"]:
             sys.exit(f"early {_m}: per_person {_v['per_person']} × 4 ≠ per_court {_v['per_court']} — цены гида не трогаю")
 if three:
     price = (f"{early['60']['per_court']} TL / 60 min before 10:00 every day, "
@@ -108,7 +111,7 @@ if three:
              f"2h {early['120']['per_court']} / {day['120']['per_court']} / {p['court_120min']['per_court']} TL, VAT included, from {start:%d.%m.%Y}")
 elif two:
     price = (f"{day['60']['per_court']} TL / 60 min weekdays before 17:00, "
-             f"{p['court_60min']['per_court']} TL evenings, weekends and public holidays "
+             f"{p['court_60min']['per_court']} TL evenings and weekends "
              f"({day['60']['per_person']} / {p['court_60min']['per_person']} TL pp for four); "
              f"90 min {day['90']['per_court']} / {p['court_90min']['per_court']} TL, "
              f"2h {day['120']['per_court']} / {p['court_120min']['per_court']} TL, VAT included, from {start:%d.%m.%Y}")

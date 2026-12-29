@@ -10,10 +10,7 @@ from pathlib import Path
 PHRASES = json.loads((Path(__file__).parent / "court_prices_2027.json").read_text(encoding="utf-8"))
 # длинные раньше: короткая турецкая фраза входит в длинную
 PHRASES.sort(key=lambda p: -len(p["old"]))
-# Праздники в трёх ценах (Delivery 28.12 10:05): Демида спросят 29.12; без ответа до 30.12 18:00 — без слова
-# «праздники». True — в таблице цен «выходные и праздники с 10:00». Фразы тем и строки главных нейтральны
-# («в остальное время») и от этого не зависят.
-HOLIDAYS = False
+# Слово «праздники» в ценах не пишем ни на одном языке (Delivery и hub-agents 29.12): тест test_no_holiday_word_anywhere.
 _SEP = {"en": ",", "tr": ".", "de": ".", "ru": " ", "uk": " ", "pl": " "}
 
 

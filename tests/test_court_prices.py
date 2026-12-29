@@ -43,11 +43,6 @@ def test_no_start_date_leaves_text_untouched():
     assert all(cp.apply(s, undated) == s for s in TOPICS)
 
 
-def test_every_evening_price_names_holidays():
-    word = {"en": "public holidays", "tr": "resmî tatil", "ru": "праздники", "uk": "свята", "de": "Feiertag", "pl": "święta"}
-    assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and word[p["lang"]] not in p["new"]] == []
-
-
 def test_evening_price_names_the_border_not_the_evening():
     border = {"en": "from 17:00", "tr": "17:00'den itibaren", "ru": "с 17:00", "uk": "з 17:00", "de": "ab 17:00", "pl": "od 17:00"}
     assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and border[p["lang"]] not in p["new"]] == []

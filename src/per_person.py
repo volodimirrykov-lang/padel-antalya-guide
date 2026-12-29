@@ -47,24 +47,24 @@ LINE = {
           "(terrain {c90} TL), 2 heures\u00a0: {p120} TL par personne (terrain {c120} TL)",
 }
 
-# Две цены: d — будни до 17:00, e — с 17:00, выходные и праздники; p — с человека, c — корт
+# Две цены: d — будни до 17:00, e — с 17:00, выходные; p — с человека, c — корт
 LINE_TWO = {
     "en": "{dp} TL per person for 60 minutes when four play on weekdays before 17:00 (court {dc} TL), {ep} TL from 17:00, "
-          "at weekends and on public holidays (court {ec} TL), VAT included",
+          "at weekends (court {ec} TL), VAT included",
     "tr": "dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {dp} TL (kort {dc} TL), hafta içi 17:00'den itibaren, "
-          "hafta sonları ve resmî tatillerde {ep} TL (kort {ec} TL), KDV dahil",
-    "ru": "вчетвером {dp} TL с человека за 60 минут в будни до 17:00 (корт {dc} TL), {ep} TL с 17:00, в выходные и праздники "
+          "hafta sonları {ep} TL (kort {ec} TL), KDV dahil",
+    "ru": "вчетвером {dp} TL с человека за 60 минут в будни до 17:00 (корт {dc} TL), {ep} TL с 17:00, в выходные "
           "(корт {ec} TL), с KDV",
-    "uk": "вчотирьох {dp} TL з людини за 60 хвилин у будні до 17:00 (корт {dc} TL), {ep} TL з 17:00, у вихідні та свята "
+    "uk": "вчотирьох {dp} TL з людини за 60 хвилин у будні до 17:00 (корт {dc} TL), {ep} TL з 17:00, у вихідні "
           "(корт {ec} TL), з KDV",
     "de": "zu viert {dp} TL pro Person für 60 Minuten montags bis freitags vor 17:00 Uhr (Platz {dc} TL), {ep} TL ab 17:00 Uhr, "
-          "am Wochenende und an Feiertagen (Platz {ec} TL), inkl. MwSt.",
-    "pl": "w czwórkę {dp} TL od osoby za 60 minut w dni robocze do 17:00 (kort {dc} TL), {ep} TL od 17:00, w weekendy i święta "
+          "am Wochenende (Platz {ec} TL), inkl. MwSt.",
+    "pl": "w czwórkę {dp} TL od osoby za 60 minut w dni robocze do 17:00 (kort {dc} TL), {ep} TL od 17:00, w weekendy "
           "(kort {ec} TL), z VAT",
     "es": "{dp} TL por persona por 60 minutos jugando cuatro, de lunes a viernes antes de las 17:00 (pista {dc} TL); {ep} TL a partir "
-          "de las 17:00, fines de semana y festivos (pista {ec} TL), IVA incluido",
+          "de las 17:00, fines de semana (pista {ec} TL), IVA incluido",
     "fr": "{dp} TL par personne pour 60 minutes à quatre, en semaine avant 17\u00a0h (terrain {dc} TL)\u00a0; {ep} TL à partir de "
-          "17\u00a0h, le week-end et les jours fériés (terrain {ec} TL), TVA comprise",
+          "17\u00a0h, le week-end (terrain {ec} TL), TVA comprise",
 }
 
 # Три цены (с 01.01.2027, Демид 28.12): a — до 10:00 каждый день, d — будни 10:00–17:00, e — остальное время
@@ -104,17 +104,17 @@ DESC = {
 }
 DESC_TWO = {
     "en": "Padel in Antalya: at V7 Padel from {dp} TL per person for 60 minutes when four play (weekdays before 17:00; "
-          "from 17:00, at weekends and on public holidays {ep} TL). Court prices with VAT and booking.",
+          "from 17:00, at weekends {ep} TL). Court prices with VAT and booking.",
     "tr": "Antalya'da padel: V7 Padel'de dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {dp} TL, "
-          "17:00'den itibaren, hafta sonları ve resmî tatillerde {ep} TL. KDV dahil kort fiyatları ve rezervasyon.",
+          "17:00'den itibaren, hafta sonları {ep} TL. KDV dahil kort fiyatları ve rezervasyon.",
     "ru": "Падел в Анталье: в V7 Padel вчетвером от {dp} TL с человека за 60 минут (будни до 17:00; с 17:00, "
-          "в выходные и праздники {ep} TL). Цены корта с KDV и бронь.",
+          "в выходные {ep} TL). Цены корта с KDV и бронь.",
     "uk": "Падел в Анталії: у V7 Padel вчотирьох від {dp} TL з людини за 60 хвилин (будні до 17:00; з 17:00, "
-          "у вихідні та свята {ep} TL). Ціни корту з KDV і бронювання.",
+          "у вихідні {ep} TL). Ціни корту з KDV і бронювання.",
     "de": "Padel in Antalya: bei V7 Padel zu viert ab {dp} TL pro Person für 60 Minuten (Mo–Fr vor 17:00 Uhr; "
-          "ab 17:00 Uhr, am Wochenende und an Feiertagen {ep} TL). Platzpreise inkl. MwSt. und Buchung.",
+          "ab 17:00 Uhr, am Wochenende {ep} TL). Platzpreise inkl. MwSt. und Buchung.",
     "pl": "Padel w Antalyi: w V7 Padel w czwórkę od {dp} TL od osoby za 60 minut (dni robocze do 17:00; od 17:00, "
-          "w weekendy i święta {ep} TL). Ceny kortu z VAT i rezerwacja.",
+          "w weekendy {ep} TL). Ceny kortu z VAT i rezerwacja.",
 }
 
 DESC_THREE = {  # владелец 28.12 (1016): у каждой цены с человека — цена корта рядом (Delivery 10:38)
@@ -124,8 +124,8 @@ DESC_THREE = {  # владелец 28.12 (1016): у каждой цены с ч�
           "hafta içi 10–17 {dp} TL (kort {dc}), diğer saatlerde {ep} TL (kort {ec}). KDV dahil.",
     "ru": "Падел в Анталье, V7 Padel, 60 мин вчетвером: {ap} TL с человека (корт {ac}) до 10:00 каждый день, "
           "{dp} TL (корт {dc}) в будни 10–17, {ep} TL (корт {ec}) в остальное время. С KDV.",
-    "uk": "Падел в Анталії, V7 Padel, 60 хв учотирьох: {ap} TL з людини (корт {ac}) до 10:00 щодня, "
-          "{dp} TL (корт {dc}) у будні 10–17, {ep} TL (корт {ec}) в інший час. З KDV.",
+    "uk": "Падел в Анталії, V7 Padel, 60 хв учотирьох: щодня до 10:00 – {ap} TL з людини (корт {ac}), "
+          "у будні 10–17 – {dp} TL (корт {dc}), в інший час – {ep} TL (корт {ec}). ПДВ (KDV) включено.",
     "de": "Padel in Antalya, V7 Padel, 60 Min. zu viert: {ap} TL p. P. (Platz {ac}) täglich vor 10 Uhr, "
           "{dp} TL (Platz {dc}) Mo–Fr 10–17 Uhr, {ep} TL (Platz {ec}) sonst. Inkl. MwSt.",
     "pl": "Padel w Antalyi, V7 Padel, 60 min w czwórkę: {ap} TL od osoby (kort {ac}) codziennie do 10:00, "

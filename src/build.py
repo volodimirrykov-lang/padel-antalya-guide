@@ -532,40 +532,33 @@ PRICE_COURT = {"en": "per court", "tr": "kort başına", "ru": "за корт", 
                "es": "por pista", "fr": "par terrain"}
 
 PRICE_PERIODS = {
-    "en": ("Weekdays before 17:00", "Weekdays from 17:00, weekends and public holidays", "per person, four players",
+    "en": ("Weekdays before 17:00", "Weekdays from 17:00, weekends", "per person, four players",
            "Prices include VAT and are valid from {d}. If a weekday booking runs past 17:00, the price is calculated by time."),
-    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde", "kişi başı (4 oyuncu)",
+    "tr": ("Hafta içi 17:00'ye kadar", "Hafta içi 17:00'den itibaren, hafta sonları", "kişi başı (4 oyuncu)",
            "Fiyatlara KDV dahildir. Fiyatlar {d} tarihinden itibaren geçerlidir. Hafta içi 17:00'den önce başlayıp 17:00'den sonra biten rezervasyonlarda ücret, ilgili zaman dilimlerine göre hesaplanır."),
-    "ru": ("Будни до 17:00", "Будни с 17:00, выходные и праздники", "с человека вчетвером",
+    "ru": ("Будни до 17:00", "Будни с 17:00, выходные", "с человека вчетвером",
            "Цены с KDV, действуют с {d}. Если в будни бронь переходит через 17:00, цена считается по времени."),
-    "de": ("Mo–Fr vor 17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende und an Feiertagen", "pro Person zu viert",
+    "de": ("Mo–Fr vor 17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende", "pro Person zu viert",
            "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung an Werktagen über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
-    "pl": ("Dni robocze do 17:00", "Dni robocze od 17:00, weekendy i święta", "od osoby w czwórkę",
+    "pl": ("Dni robocze do 17:00", "Dni robocze od 17:00, weekendy", "od osoby w czwórkę",
            "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja w dzień roboczy przekracza 17:00, cena jest liczona według godzin."),
-    "uk": ("Будні до 17:00", "Будні з 17:00, вихідні та свята", "з людини вчотирьох",
+    "uk": ("Будні до 17:00", "Будні з 17:00, вихідні", "з людини вчотирьох",
            "Ціни з KDV, діють з {d}. Якщо в будні бронювання переходить через 17:00, ціна рахується за часом."),
 }
 
 # три цены (с 01.01.2027, Демид 28.12): утро до 10:00 каждый день, будни 10:00–17:00, остальное время.
-# Праздники: Демид не сказал (Delivery 10:05) — текст в двух видах, включается court_prices.HOLIDAYS;
-# без ответа до 30.12 18:00 — без слова «праздники» (по умолчанию).
-PRICE_EVE_NO_HOLIDAYS = {
-    "en": "Weekdays from 17:00, weekends from 10:00", "tr": "Hafta içi 17:00'den itibaren, hafta sonları 10:00'dan itibaren",
-    "ru": "Будни с 17:00, выходные с 10:00", "de": "Mo–Fr ab 17:00 Uhr, am Wochenende ab 10:00 Uhr",
-    "pl": "Dni robocze od 17:00, weekendy od 10:00", "uk": "Будні з 17:00, вихідні з 10:00",
-}
 PRICE_PERIODS_THREE = {
-    "en": ("Before 10:00, every day", "Weekdays 10:00–17:00", "Weekdays from 17:00, weekends and public holidays from 10:00",
+    "en": ("Before 10:00, every day", "Weekdays 10:00–17:00", "Weekdays from 17:00, weekends from 10:00",
            "Prices include VAT and are valid from {d}. If a booking crosses 10:00, or 17:00 on a weekday, the price is calculated by time."),
-    "tr": ("Her gün 10:00'a kadar", "Hafta içi 10:00–17:00", "Hafta içi 17:00'den itibaren, hafta sonları ve resmî tatillerde 10:00'dan itibaren",
+    "tr": ("Her gün 10:00'a kadar", "Hafta içi 10:00–17:00", "Hafta içi 17:00'den itibaren, hafta sonları 10:00'dan itibaren",
            "Fiyatlara KDV dahildir. Fiyatlar {d} tarihinden itibaren geçerlidir. 10:00'ı veya hafta içi 17:00'yi aşan rezervasyonlarda ücret, ilgili zaman dilimlerine göre hesaplanır."),
-    "ru": ("До 10:00, каждый день", "Будни 10:00–17:00", "Будни с 17:00, выходные и праздники с 10:00",
+    "ru": ("До 10:00, каждый день", "Будни 10:00–17:00", "Будни с 17:00, выходные с 10:00",
            "Цены с KDV, действуют с {d}. Если бронь переходит через 10:00 или в будни через 17:00, цена считается по времени."),
-    "de": ("Täglich vor 10:00 Uhr", "Mo–Fr 10:00–17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende und an Feiertagen ab 10:00 Uhr",
+    "de": ("Täglich vor 10:00 Uhr", "Mo–Fr 10:00–17:00 Uhr", "Mo–Fr ab 17:00 Uhr, am Wochenende ab 10:00 Uhr",
            "Preise inkl. MwSt., gültig ab {d}. Geht eine Buchung über 10:00 Uhr oder werktags über 17:00 Uhr hinaus, wird der Preis nach Uhrzeit berechnet."),
-    "pl": ("Codziennie do 10:00", "Dni robocze 10:00–17:00", "Dni robocze od 17:00, weekendy i święta od 10:00",
+    "pl": ("Codziennie do 10:00", "Dni robocze 10:00–17:00", "Dni robocze od 17:00, weekendy od 10:00",
            "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja przekracza 10:00 lub w dni robocze 17:00, cena jest liczona według godzin."),
-    "uk": ("До 10:00, щодня", "Будні 10:00–17:00", "Будні з 17:00, вихідні та свята з 10:00",
+    "uk": ("До 10:00, щодня", "Будні 10:00–17:00", "Будні з 17:00, вихідні з 10:00",
            "Ціни з KDV, діють з {d}. Якщо бронювання переходить через 10:00 або в будні через 17:00, ціна рахується за часом."),
 }
 
@@ -575,8 +568,6 @@ def _two_price_table(pr, ui, lang):
     three = court_prices.three_prices(pr)
     if three:
         early, day, eve, terms = PRICE_PERIODS_THREE.get(lang, PRICE_PERIODS_THREE["en"])
-        if not court_prices.HOLIDAYS:
-            eve = PRICE_EVE_NO_HOLIDAYS.get(lang, PRICE_EVE_NO_HOLIDAYS["en"])
     court = PRICE_COURT.get(lang, PRICE_COURT["en"])
     # крупно — с человека, ниже — корт (владелец 25.12 20:57)
     cell = lambda k: (f'<td><strong>{pr[k + "_pp"]} TL {pp}</strong>'
