@@ -67,6 +67,8 @@ def games(days=5):
     for e in events:
         if (e["start"].date() - first).days >= days:
             continue
+        if e.get("closed"):  # запись закрыта (V7 Open после signup_until): на главных не приглашаем вовсе (Codex P2 #127731)
+            continue
         known = e["slots"] > 0
         out.append({
             "date": e["start"].strftime("%Y-%m-%d"), "from": e["start"].strftime("%H:%M"),

@@ -59,14 +59,19 @@ CHTENIE = dict(en='Breadcrumb', tr='Sayfa yolu', ru='Путь к страниц�
 
 def shirina(w): return max(len(w) + (len(re.findall('[ЮЖШЩФМ]', w)) if len(w) > 9 else 0), 4)   # длинное слово с широкими буквами мельчает раньше
 
+# слова о странице записи V7 Open нажимаются (Growth 29.12), текст прежний
+MP_TURNIRY = 'https://v7padel-tur.matchpoint.com.es/tournaments'
+MP_SLOVA = "club(?:'|&#x27;|&#39;)s MatchPoint tournament page|kulübün MatchPoint turnuva sayfasında|странице турниров клуба в MatchPoint|сторінці турнірів клубу в MatchPoint"
+
 def tx(s, link):
     """Телефон и «1 000 TL» не рвутся между строк, номер клуба и адрес сайта клуба нажимаются; сам текст не меняется."""
     def one(m):
         w = m[0]
         if w.startswith('http'): return f'<a class="tl" href="{w}">{w}</a>'
+        if 'MatchPoint' in w: return f'<a class="tl" href="{MP_TURNIRY}">{w}</a>'
         w = f'<span class="nw">{w}</span>'
         return f'<a class="tl" href="{link}" rel="nofollow">{w}</a>' if m[0][0] == '+' and ob.cp.digits(m[0]) == ob.cp.digits(ob.live.CLUB['phone']) else w
-    return re.sub(r'https://v7padel\.com(?:/\w+)*|\+90[\d ]{9,}\d|\d{1,3}(?:[,.\s]\d{3})+ TL|\d+ TL', one, esc(s))
+    return re.sub(MP_SLOVA + r'|https://v7padel\.com(?:/\w+)*|\+90[\d ]{9,}\d|\d{1,3}(?:[,.\s]\d{3})+ TL|\d+ TL', one, esc(s))
 
 def rayony(h):
     """Список клубов по районам: каждый район с новой строки и жирным. Слова те же."""
