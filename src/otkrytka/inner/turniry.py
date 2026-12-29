@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 DAY = dict(en=('today','tomorrow'), tr=('bugün','yarın'), ru=('сегодня','завтра'), uk=('сьогодні','завтра'))
 SLOVO = dict(en='TOURNAMENTS', tr='TURNUVALAR')   # первое слово заголовка тут не о теме; ru и uk начинаются с «Турниры»
 DENGI = dict(ru='Запись на racket.id; у турниров своя цена участия, она указана там.', uk='Запис на racket.id; у турнірів своя ціна участі, її вказано там.')
+OPEN_MP = dict(ru=', на V7 Antalya Open — в MatchPoint;', uk=', на V7 Antalya Open — у MatchPoint;', en=', for V7 Antalya Open in MatchPoint;', tr=', V7 Antalya Open için MatchPoint’te;')
 NET = dict(en='no games', tr='oyun yok', ru='игр нет', uk='ігор немає')
 
 # ---------- значки игр 80×80: один контур 3,5
@@ -93,8 +94,10 @@ def render(lang, events, gen):
     week = (f'<div class="wk" id="nd" data-today="{DAY[lang][0]}" data-tomorrow="{DAY[lang][1]}" data-none="{NET[lang]}">' + (f'<nav class="days perf0" aria-label="{esc(w("th"))}"><div class="in">{lent}</div></nav>' if lent and events else '')
             + f'<div class="in lst">{lead}<p class="none"{" hidden" if events else ""} data-t="{esc(t["none"])}">{"" if events else esc(t["none"])}</p>\n{days}</div></div>')
     # как участвовать
-    dengi = DENGI.get(lang) or re.split(r'(?<=\.)\s+', w('tp'))[1]; q, a = w('tf0').split('? ', 1); q += '?'
-    how = ('<ol class="sh">' + ''.join(f'<li>{esc(x)}</li>' for x in shagi(t['how_text'])) + f'</ol><p class="ex">{esc(dengi)}</p>'
+    dengi = DENGI.get(lang) or re.split(r'(?<=\.)\s+', w('tp'))[1]
+    if tp.open_signup(events): dengi = dengi.replace(';', OPEN_MP[lang], 1)
+    q, a = w('tf0').split('? ', 1); q += '?'
+    how = ('<ol class="sh">' + ''.join(f'<li>{esc(x)}</li>' for x in shagi(tp.how_text(lang, events))) + f'</ol><p class="ex">{esc(dengi)}</p>'
            f'<a class="btn" href="{WA}" rel="nofollow">{ob.WI}<span>{esc(t["cta"])}</span></a><p class="tf">{esc(q)} <a href="{live.guide_href("padel-lessons-antalya", lang)[0]}">{esc(a)}</a></p>')
     g = lambda s, k: (live.guide_href(s, lang)[0], w(k))
     h1 = t['h1'].split(' ', 1)

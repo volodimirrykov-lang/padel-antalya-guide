@@ -76,3 +76,16 @@ def test_schema_names_signup_place():
                 assert want in n["description"] and "Racket" not in n["description"], n["description"]
                 assert ("MatchPoint" in n["description"]) == offers == ("offers" in n)
             assert "Racket ID" in nodes[4]["description"] and "MatchPoint" not in nodes[4]["description"]
+
+
+def test_hint_names_matchpoint_only_while_open():
+    # подсказка «Как участвовать»: MatchPoint называем, пока на Open пишут; вне окна и после 7.01 текст прежний
+    for lang in tp.L10N:
+        for day, want in (((2026, 12, 27), False), ((2027, 1, 5), True), ((2027, 1, 7), True), ((2027, 1, 8), False)):
+            events = _events(day)
+            text = tp.how_text(lang, events)
+            assert ("MatchPoint" in text) == want and "racket.id" in text, (lang, day, text)
+            html = tp.render(lang, events, dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc))[1]
+            i = html.index('<ol class="sh">'); how = html[i:html.index("</ol>", i)]; pay = html[html.index("</ol>", i):html.index("</p>", i)]
+            assert ("MatchPoint" in how) == want and how.count("<li>") == 3, (lang, day, how)
+            assert ("MatchPoint" in pay) == want and "racket.id" in pay, (lang, day, pay)
