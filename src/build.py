@@ -368,8 +368,9 @@ def _location_node(c):
     if c.get("primary") and c.get("closed_days"):
         # особые дни (clubs_data closed_days: {"2027-01-01": {show_from, text}} — тексты строки берёт live.closed_note) — «закрыто» по schema.org: opens=closes=00:00
         node["specialOpeningHoursSpecification"] = [
-            {"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d, "opens": "00:00", "closes": "00:00"}
-            for d in sorted(c["closed_days"])]
+            {"@type": "OpeningHoursSpecification", "validFrom": d, "validThrough": d,
+             "opens": v.get("opens", "00:00"), "closes": v.get("closes", "00:00")}  # сокращённый день — свои часы (31.12 08–17, Демид 30.12)
+            for d, v in sorted(c["closed_days"].items())]
     if c.get("primary"):
         node["priceRange"] = "₺₺"
         node["additionalType"] = "https://schema.org/SportsClub"
