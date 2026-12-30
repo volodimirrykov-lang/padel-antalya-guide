@@ -62,6 +62,8 @@ def render(lang, events, gen):
         ti = clean(e['title']); r, k = rule(ti)
         if r in ('gm','ga'): tx = f'<strong>{esc(w(r))}</strong><small class="tn">{esc(ti)}</small>'
         else: tx = f'<strong>{esc(ti)}</strong>' + (f'<small class="tn">{pair_wa(w(r)) if r == "r_pair" else esc(w(r))}</small>' if r else '')
+        pr = tp.price_text(e)   # 5f14ef: цена видна там же, где в разметке offers
+        if pr: tx += f'<small class="tn pr">{esc(pr)}</small>'
         tm = f'<time datetime="{iso(e)}">{e["start"]:%H:%M}' + (f'–{esc(e["end"])}' if e['end'] else '') + '</time>'
         st = f'<span class="st">{esc(t["full"])}</span>' if e['full'] else f'<span class="f">{esc(tp.status_text(e, t))}</span>'
         lab = (t['waitlist'] if e['full'] else t['signup']) if e['link'] else t['wa_short']

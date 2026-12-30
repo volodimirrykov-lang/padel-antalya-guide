@@ -74,3 +74,33 @@ def test_snapshot_event_carries_price_line(tmp_path, monkeypatch):
     monkeypatch.setattr(tp, "SNAP", f)
     events = [e for e in tp.load_events()[0] if e.get("signup") != "matchpoint"]
     assert [e["prices"] for e in events] == [[("Regular", 1500), ("VIP & Club", 300)], None]
+
+
+# CTO 30.12 11:07: в разметке — только то, что видно на странице; суммы на странице и в offers одинаковые
+def test_page_and_offers_same_amounts():
+    import re
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "otkrytka" / "inner"))
+    import turniry
+    start = dt.datetime.now(tp.ANTALYA).replace(hour=18, minute=0, second=0, microsecond=0, tzinfo=None)
+    base = {"start": start, "end": "20:00", "slots": 8, "free": 8, "full": False}
+    events = [{**base, "title": "PAIR AMERICANO", "link": "https://racket.id/groups/pQ5uN5ZErqRufJ/aaaaaaaa",
+               "prices": tp.prices("Regular – 1700 TL / Club – 900 TL / VIP – 600 TL")},
+              {**base, "title": "OPEN AMERICANO", "link": "https://racket.id/groups/pQ5uN5ZErqRufJ/bbbbbbbb", "prices": None}]
+    gen = dt.datetime.now(dt.timezone.utc)
+    for lang in ("en", "tr", "ru", "uk"):
+        html = turniry.render(lang, events, gen)[1]
+        assert html.count('class="tn pr"') == html.count("Regular 1700 ₺ · Club 900 ₺ · VIP 600 ₺") >= 1
+        ld = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+        nodes = [n for d in ld for n in d.get("@graph", [d]) if n.get("@type") == "SportsEvent"]
+        offers = {n["name"]: n["offers"] for n in nodes}
+        assert [o["price"] for o in offers["PAIR AMERICANO"]] == ["1700", "900", "600"]
+        assert isinstance(offers["OPEN AMERICANO"], dict) and "price" not in offers["OPEN AMERICANO"]
+        assert html.count(" ₺</small>") == html.count('class="tn pr"')   # у события без цены строки нет
+
+
+def test_amount_outside_registry_drops_price(monkeypatch):
+    # check_prices пускает только price_points реестра: иначе автопересборка турниров упадёт на хуке
+    monkeypatch.setitem(tp.V7, "price_points", [300, 1500])
+    assert tp.registry_ok(tp.prices("Regular – 1500 TL / VIP & Club – 300 TL")) == [("Regular", 1500), ("VIP & Club", 300)]
+    assert tp.registry_ok(tp.prices("Regular – 1600 TL / VIP & Club – 300 TL")) is None
+    assert tp.registry_ok(None) is None

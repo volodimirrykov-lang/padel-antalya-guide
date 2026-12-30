@@ -117,7 +117,7 @@ def load_events():
                        "full": slots > 0 and taken >= slots,
                        # нет id или он странный — кнопки нет, остаётся WhatsApp (битая ссылка хуже)
                        "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None,
-                       "prices": prices(t.get("price_line"))})
+                       "prices": registry_ok(prices(t.get("price_line")))})
     # турниры клуба вне racket.id (MatchPoint): ссылка своя, мест не считаем — статус «открыта запись»
     for t in json.loads(EXTRA.read_text(encoding="utf-8"))["events"]:
         start = dt.datetime.strptime(t["date"], "%Y-%m-%d %H:%M:%S")
@@ -147,6 +147,22 @@ def prices(line):
             return None
         out.append((re.sub(r"\s+", " ", m.group(1)).strip(), int(m.group(2))))
     return out
+
+
+def registry_ok(pr):
+    """Сторож цен гида (check_prices, Security 25.12) пускает на страницы и в JSON-LD только суммы из
+    price_points реестра. Сумма турнира вне их — цену события не показываем вовсе: иначе отказ хука
+    остановит автопересборку страницы турниров (refresh_tournaments.sh, set -e)."""
+    allowed = set(V7.get("price_points") or [])
+    return pr if pr and all(n in allowed for _, n in pr) else None
+
+
+def price_text(e):
+    """Видимая строка цены в карточке — те же тарифы и суммы, что в offers (CTO 30.12: в разметке только видимое).
+    Нет ссылки записи или цены — пусто: тогда цены нет ни на странице, ни в разметке."""
+    if not (e.get("link") and e.get("prices")):
+        return ""
+    return " · ".join(f"{name} {price} ₺" for name, price in e["prices"])
 
 
 # Hub 27.12 11:15: Google прислал замечания по разметке турниров — нет image, description, endDate, offers, organizer.
@@ -224,7 +240,7 @@ def event_schema(events, lang="en"):
             # Цена — только разобранная строка цены самого турнира в racket.id; нет её — offers без цены.
             # validFrom не ставим: даты начала записи в источнике нет.
             node["offers"] = ([{**base, "name": name, "price": str(price), "priceCurrency": "TRY"}
-                               for name, price in e["prices"]] if e.get("prices") else base)
+                               for name, price in e["prices"]] if price_text(e) else base)
         nodes.append(node)
     return {"@context": "https://schema.org", "@graph": nodes}
 
