@@ -129,10 +129,15 @@ def test_sarisu_card_is_announcement_only(site, lang):
     assert m, "нет карточки Sarısu"
     card = m.group(1)
     assert "instagram.com/v7padel_sarisu" in card
-    assert "wa.me/" in card
-    # Код Сарысу (CMO 30.12, 7b4ac5): ровно HUB-GUIDE-SARISU, общий HUB-GUIDE в карточке не остаётся
-    codes = re.findall(r"\[(HUB-[A-Z-]+)\]", urllib.parse.unquote(html.unescape(card)))
-    assert codes and set(codes) == {"HUB-GUIDE-SARISU"}, codes
+    # Код Сарысу (CMO 30.12, 7b4ac5; точная проверка — Codex 133589): одна ссылка wa.me, в тексте ровно [HUB-GUIDE-SARISU],
+    # и тот же текст w6 в словаре переключения языка (на tr словаря нет — страница статическая)
+    links = re.findall(r'href="(https://wa\.me/[^"]+)"', card)
+    assert len(links) == 1
+    msg, = urllib.parse.parse_qs(urllib.parse.urlsplit(html.unescape(links[0])).query)["text"]
+    assert re.findall(r"\[[^]]+\]", msg) == ["[HUB-GUIDE-SARISU]"]
+    if lang != "tr":
+        texts, _ = json.JSONDecoder().raw_decode(h.split("const T=", 1)[1])
+        assert 'data-w="w6"' in card and texts["w6"] == [msg]
     text = re.sub(r"<svg.*?</svg>|<[^>]+>", " ", card)
     assert not re.search(r"\d{1,2}[.:]\d{2}|₺|TL|\b20\d\d\b", text), text
     assert not re.search(r"maps\.|booking", card)
