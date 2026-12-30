@@ -68,6 +68,21 @@
     109000
    ],
    "closed_days": {
+    "2026-12-31": {
+     "show_from": "2026-12-30",
+     "opens": "08:00",
+     "closes": "17:00",
+     "text": {
+      "en": "On 31 December open until 17:00.",
+      "tr": "31 Aralık'ta 17:00'ye kadar açığız.",
+      "ru": "31 декабря клуб работает до 17:00.",
+      "de": "Am 31. Dezember bis 17:00 geöffnet.",
+      "es": "El 31 de diciembre abierto hasta las 17:00.",
+      "fr": "Le 31 décembre, ouvert jusqu’à 17:00.",
+      "uk": "31 грудня клуб працює до 17:00.",
+      "pl": "31 grudnia czynne do 17:00."
+     }
+    },
     "2027-01-01": {
      "show_from": "2026-12-28",
      "text": {
