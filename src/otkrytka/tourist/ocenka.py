@@ -1,12 +1,13 @@
 """Шесть переделок по оценке новичков (Hub 26.12 09:40, файл ocenka-1-10.md).
 Порядок столбцов как в tr.py: en tr ru de es fr uk pl.
 Коды в сообщениях WhatsApp — те же, что на нынешнем гиде (wazzup_intake ловит [КОД], канон CMO/config/intake-phrases.json):
-HUB-GUIDE общий, HUB-KORT корт, HUB-DERS урок, HUB-TURNUVA турниры. Новых кодов и служб нет."""
+HUB-GUIDE общий, HUB-KORT корт, HUB-DERS урок, HUB-TURNUVA турниры, HUB-GUIDE-SARISU — кнопка об открытии Сарысу
+(CMO 30.12: приёмник знает код, источник hub_guide_sarisu, клуб v7-antalya-2; Hub 08:08, 7b4ac5). Новых служб нет."""
 from tr import r
 
 MP='https://v7padel-tur.matchpoint.com.es/Booking/Grid.aspx'
 GRV='https://www.google.com/maps/place/?q=place_id:ChIJU1L3fHCTwxQR-gNscCuNfOg'  # карточка V7 в Google (тот же place_id, что у сторожа отзывов)
-CODES=dict(w0='HUB-GUIDE',w1='HUB-GUIDE',w2='HUB-DERS',w3='HUB-KORT',w4='HUB-KORT',w5='HUB-DERS',w6='HUB-GUIDE')
+CODES=dict(w0='HUB-GUIDE',w1='HUB-GUIDE',w2='HUB-DERS',w3='HUB-KORT',w4='HUB-KORT',w5='HUB-DERS',w6='HUB-GUIDE-SARISU')
 
 N=dict(
 # 1. первый экран: одна фраза о паделе, цена ровной строкой

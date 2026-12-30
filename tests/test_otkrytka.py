@@ -5,8 +5,10 @@
 import datetime as dt
 import json
 import os
+import html
 import re
 import subprocess
+import urllib.parse
 import sys
 from pathlib import Path
 
@@ -127,7 +129,10 @@ def test_sarisu_card_is_announcement_only(site, lang):
     assert m, "нет карточки Sarısu"
     card = m.group(1)
     assert "instagram.com/v7padel_sarisu" in card
-    assert "HUB-GUIDE" in card and "wa.me/" in card
+    assert "wa.me/" in card
+    # Код Сарысу (CMO 30.12, 7b4ac5): ровно HUB-GUIDE-SARISU, общий HUB-GUIDE в карточке не остаётся
+    codes = re.findall(r"\[(HUB-[A-Z-]+)\]", urllib.parse.unquote(html.unescape(card)))
+    assert codes and set(codes) == {"HUB-GUIDE-SARISU"}, codes
     text = re.sub(r"<svg.*?</svg>|<[^>]+>", " ", card)
     assert not re.search(r"\d{1,2}[.:]\d{2}|₺|TL|\b20\d\d\b", text), text
     assert not re.search(r"maps\.|booking", card)
