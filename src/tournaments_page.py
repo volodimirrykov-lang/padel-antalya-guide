@@ -116,7 +116,8 @@ def load_events():
                        "slots": slots, "free": max(slots - taken, 0),
                        "full": slots > 0 and taken >= slots,
                        # нет id или он странный — кнопки нет, остаётся WhatsApp (битая ссылка хуже)
-                       "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None})
+                       "link": RACKET_EVENT.format(pid) if PRODUCT_ID.fullmatch(pid) else None,
+                       "prices": prices(t.get("price_line"))})
     # турниры клуба вне racket.id (MatchPoint): ссылка своя, мест не считаем — статус «открыта запись»
     for t in json.loads(EXTRA.read_text(encoding="utf-8"))["events"]:
         start = dt.datetime.strptime(t["date"], "%Y-%m-%d %H:%M:%S")
@@ -129,9 +130,28 @@ def load_events():
     return events, gen, age_h
 
 
+# Hub 30.12 10:57 (5f14ef): Google просит price/priceCurrency в offers. Цена — из строки цены турнира в racket.id
+# (price_line снимка = «💰 …» на странице записи), например «Regular – 1500 TL / VIP & Club – 300 TL».
+# Разбор строгий: любая часть не по образцу — цены нет вовсе (лучше без цены, чем с придуманной).
+PRICE_PART = re.compile(r"\s*([A-Za-z][A-Za-z &]*?)\s*[–—-]\s*(\d{2,6})\s*(?:TL|₺|TRY)\s*")
+
+
+def prices(line):
+    """[(«Regular», 1500), («VIP & Club», 300)] или None."""
+    if not isinstance(line, str) or not line.strip():
+        return None
+    out = []
+    for part in line.split("/"):
+        m = PRICE_PART.fullmatch(part)
+        if not m:
+            return None
+        out.append((re.sub(r"\s+", " ", m.group(1)).strip(), int(m.group(2))))
+    return out
+
+
 # Hub 27.12 11:15: Google прислал замечания по разметке турниров — нет image, description, endDate, offers, organizer.
 # Фото — клуб без людей (снимков турниров без узнаваемых гостей нет); цена в offers не ставится, пока её нет
-# на самой странице; performer не ставим (имена игроков не публикуем — честного значения нет).
+# на самой странице (с 30.12 — из строки цены racket.id, см. prices); performer не ставим (имена игроков не публикуем — честного значения нет).
 EVENT_IMAGE = "https://padelantalya.org/otk/t/img/club.webp"
 EVENT_DESC = {
     "en": "{fmt}: padel tournament at V7 Padel Antalya, Konyaaltı. {d}, {t1}–{t2}.{lvl}{su}",
@@ -198,9 +218,13 @@ def event_schema(events, lang="en"):
         if end:
             node["endDate"] = end.strftime("%Y-%m-%dT%H:%M:00+03:00")
         if e.get("link"):
-            node["offers"] = {"@type": "Offer", "url": e["link"],
-                              "availability": "https://schema.org/SoldOut" if e.get("full")
-                              else "https://schema.org/InStock"}
+            base = {"@type": "Offer", "url": e["link"],
+                    "availability": "https://schema.org/SoldOut" if e.get("full")
+                    else "https://schema.org/InStock"}
+            # Цена — только разобранная строка цены самого турнира в racket.id; нет её — offers без цены.
+            # validFrom не ставим: даты начала записи в источнике нет.
+            node["offers"] = ([{**base, "name": name, "price": str(price), "priceCurrency": "TRY"}
+                               for name, price in e["prices"]] if e.get("prices") else base)
         nodes.append(node)
     return {"@context": "https://schema.org", "@graph": nodes}
 
