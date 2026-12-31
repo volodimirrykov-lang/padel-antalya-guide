@@ -113,4 +113,4 @@ def test_home_descriptions_price_word_only_in_switch():
         assert inside and "V7" in inside and "Lara" not in inside, m
     for p in [ROOT / "docs" / "index.html"] + [ROOT / "docs" / l / "index.html" for l in ("tr", "ru", "de", "es", "fr", "uk", "pl")]:
         d = re.search(r'<meta name="description" content="([^"]*)"', p.read_text(encoding="utf-8")).group(1)
-        assert bool("V7" in d and word.search(d)) == bool(build._NEW_PRICE) or not build._NEW_PRICE and not word.search(d), (p, d)
+        assert ("V7" in d and word.search(d)) == bool(build._NEW_PRICE) or not build._NEW_PRICE and not word.search(d), (p, d)

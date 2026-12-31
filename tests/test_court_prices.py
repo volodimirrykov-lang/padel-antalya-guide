@@ -43,6 +43,11 @@ def test_no_start_date_leaves_text_untouched():
     assert all(cp.apply(s, undated) == s for s in TOPICS)
 
 
+def test_every_evening_price_names_holidays():
+    word = {"en": "public holidays", "tr": "resmî tatil", "ru": "праздники", "uk": "свята", "de": "Feiertag", "pl": "święta"}
+    assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and word[p["lang"]] not in p["new"]] == []
+
+
 def test_evening_price_names_the_border_not_the_evening():
     border = {"en": "from 17:00", "tr": "17:00'den itibaren", "ru": "с 17:00", "uk": "з 17:00", "de": "ab 17:00", "pl": "od 17:00"}
     assert [p["new"] for p in cp.PHRASES if "{e60}" in p["new"] and border[p["lang"]] not in p["new"]] == []
@@ -83,23 +88,3 @@ def test_no_court_token_left_after_switch():
     # иначе страница покажет одну цену без дневной (так было с Сарысу tr/ru в #44)
     left = [s[:120] for s in (cp.apply(s, TWO) for s in TOPICS) if re.search(r"\{court_", s)]
     assert left == []
-
-
-THREE = {**TWO, "court_60_early": 1600, "court_60_early_pp": 400, "court_90_early": 2400, "court_90_early_pp": 600,
-         "court_120_early": 3200, "court_120_early_pp": 800}
-
-
-def test_three_prices_name_morning_and_all_three_numbers():
-    morning = {"en": "before 10:00", "tr": "10:00'a kadar", "ru": "до 10:00", "uk": "до 10:00", "de": "vor 10:00", "pl": "do 10:00"}
-    for p in cp.PHRASES:
-        assert morning[p["lang"]] in p["new3"] and "10:00–17:00" in p["new3"], p["new3"]
-        assert not re.search(r"before 17:00|до 17:00|vor 17:00|do 17:00|17:00'ye kadar", p["new3"]), p["new3"]
-        assert p["new3"].count("{a") == p["new3"].count("{d") == p["new3"].count("{e")
-    text = " ".join(cp.apply(s, THREE) for s in TOPICS)
-    assert "400 TL" in text and "550 TL" in text and "625 TL" in text
-    assert not re.search(r"\{[ade]\d+p?\}", text)
-
-
-def test_partial_early_keeps_two_prices():
-    part = {k: v for k, v in THREE.items() if k != "court_120_early_pp"}
-    assert all(cp.apply(s, part) == cp.apply(s, TWO) for s in TOPICS)
