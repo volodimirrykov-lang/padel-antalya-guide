@@ -237,7 +237,7 @@
      ],
      [
       "¿Dónde puedo jugar al pádel en la zona de Lara / Muratpaşa?",
-      "Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) tiene 2 pistas de pádel al aire libre y una de pickleball; se reserva con la app BallBall."
+      "Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) tiene 2 pistas de pádel al aire libre y una de pickleball; se reserva con la app BallBall, teléfono {lara_phone}."
      ],
      [
       "¿Hay algún club de pádel cerca de Döşemealtı o de la zona del aeropuerto?",
@@ -273,7 +273,7 @@
      ],
      [
       "Où jouer au padel du côté de Lara / Muratpaşa ?",
-      "Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) a 2 terrains de padel en plein air et un terrain de pickleball ; réservation via l'application BallBall."
+      "Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) a 2 terrains de padel en plein air et un terrain de pickleball ; réservation via l'application BallBall, téléphone {lara_phone}."
      ],
      [
       "Y a-t-il un club de padel près de Döşemealtı ou du côté de l'aéroport ?",
@@ -3087,7 +3087,7 @@
     "faqs": [
      [
       "¿Hay algún club de pádel en Lara?",
-      "Sí. Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) tiene 2 pistas de pádel al aire libre y una de pickleball; se reserva con la app BallBall."
+      "Sí. Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) tiene 2 pistas de pádel al aire libre y una de pickleball; se reserva con la app BallBall, teléfono {lara_phone}."
      ],
      [
       "¿Hay pistas de pádel con techo cerca de Lara?",
@@ -3111,7 +3111,7 @@
     "faqs": [
      [
       "Y a-t-il un club de padel à Lara ?",
-      "Oui. Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) a 2 terrains de padel en plein air et un terrain de pickleball ; réservation via l'application BallBall."
+      "Oui. Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) a 2 terrains de padel en plein air et un terrain de pickleball ; réservation via l'application BallBall, téléphone {lara_phone}."
      ],
      [
       "Y a-t-il des terrains de padel couverts près de Lara ?",

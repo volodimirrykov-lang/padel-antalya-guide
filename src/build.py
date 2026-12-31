@@ -484,6 +484,9 @@ def _fill_facts(text):
     hours_open, _, hours_close = hours_range.partition("–")
     text = (text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
             .replace("{hours_open}", hours_open).replace("{hours_close}", hours_close))
+    # номер Lara Padel Club — тоже из clubs_data (es/fr, Security 31.12: только страницы из NEIGHBOR_PATHS)
+    if "{lara_phone}" in text:
+        text = text.replace("{lara_phone}", next(c for c in CLUBS if c["name"] == "Lara Padel Club")["phone"])
     # две или три цены корта (утро до 10:00 / будни до 17:00 / остальное время) — фразы из court_prices_2027.json, только когда
     # sync_registry принёс дневную цену и дату её начала; иначе остаётся фраза с одной ценой
     text = court_prices.apply(text, v7.get("pricing"))
