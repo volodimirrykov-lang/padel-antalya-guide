@@ -83,3 +83,27 @@ def test_no_double_dot():
     # Codex P3 27.12: «Inkl. MwSt..» — строка сама ставит точку после налога
     import live
     assert all(not v.endswith(".") for v in live.VAT.values())
+
+
+# третья цена (с 01.01.2027): утро до 10:00 каждый день — строкой первой; крупно по-прежнему дневная
+THREE = {**TWO, "court_60_early": 1604, "court_60_early_pp": 401, "court_90_early": 2408, "court_90_early_pp": 602,
+         "court_120_early": 3212, "court_120_early_pp": 803}
+
+
+@pytest.fixture(scope="module")
+def three(tmp_path_factory):
+    return _build(tmp_path_factory.mktemp("three"), THREE)
+
+
+@pytest.mark.parametrize("lang", live.LG)
+def test_three_prices_morning_in_line_and_calculator(three, lang):
+    h = _page(three, lang)
+    day, rest = live.PERIODS_THREE[lang]
+    k = live.COURT_W[lang]
+    assert (f'{live.EARLY[lang]}: <b><span data-a>401</span>&nbsp;₺</b> ({k} <span data-ac>1604</span>&nbsp;₺). '
+            f'{day}: <b><span data-q>551</span>') in h and f'{rest}: <b><span data-e>651<' in h
+    js = json.loads(re.search(r"const P=(\[ ?\[.*?\]\])", h)[1])
+    assert [r[:2] + r[3:] for r in js] == [[551, 2204, 651, 2604, 401, 1604], [827, 3308, 978, 3912, 602, 2408],
+                                           [1103, 4412, 1303, 5212, 803, 3212]]
+    assert "$('[data-a]'" in h
+    assert set(live.EARLY) == set(live.PERIODS_THREE) == set(live.LG)

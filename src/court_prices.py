@@ -1,4 +1,4 @@
-"""Две цены корта (будни до 17:00 и остальное время) в текстах гида.
+"""Две или три цены корта в текстах гида: будни до 17:00 и остальное время; с 2027 ещё утренняя до 10:00.
 
 Тексты тем написаны под одну цену. Пока в registry нет дневной цены, apply() возвращает
 текст без изменений. Как только sync_registry принесёт court_60_day, старые фразы
@@ -10,6 +10,7 @@ from pathlib import Path
 PHRASES = json.loads((Path(__file__).parent / "court_prices_2027.json").read_text(encoding="utf-8"))
 # длинные раньше: короткая турецкая фраза входит в длинную
 PHRASES.sort(key=lambda p: -len(p["old"]))
+# Слово «праздники» в ценах не пишем ни на одном языке (Delivery и hub-agents 29.12): тест test_no_holiday_word_anywhere.
 _SEP = {"en": ",", "tr": ".", "de": ".", "ru": " ", "uk": " ", "pl": " "}
 
 
@@ -19,10 +20,20 @@ def two_prices(pricing):
                                  for m in (60, 90, 120) for s in ("", "_pp"))
 
 
+def three_prices(pricing):
+    """True, если к двум ценам есть утренняя (до 10:00 каждый день) на все три длительности.
+
+    Утренняя цена — проба Демида 28.12 (до 31.03.2027). Блок неполный — утреннюю не называем,
+    тексты остаются на двух ценах (sync_registry это и не пропустит)."""
+    return two_prices(pricing) and all(pricing.get(f"court_{m}_early{s}")
+                                       for m in (60, 90, 120) for s in ("", "_pp"))
+
+
 def _numbers(pricing, lang):
     out = {}
+    pairs = [("d", "_day"), ("e", "")] + ([("a", "_early")] if three_prices(pricing) else [])
     for m in (60, 90, 120):
-        for token, key in ((f"d{m}", f"court_{m}_day"), (f"e{m}", f"court_{m}")):
+        for token, key in ((f"{t}{m}", f"court_{m}{k}") for t, k in pairs):
             for suffix, tail in (("", ""), ("p", "_pp")):
                 out[token + suffix] = f"{pricing[key + tail]:,}".replace(",", _SEP[lang])
     return out
@@ -31,7 +42,8 @@ def _numbers(pricing, lang):
 def apply(text, pricing):
     if not two_prices(pricing):
         return text
+    tpl = "new3" if three_prices(pricing) else "new"
     for p in PHRASES:
         if p["old"] in text:
-            text = text.replace(p["old"], p["new"].format(**_numbers(pricing, p["lang"])))
+            text = text.replace(p["old"], p[tpl].format(**_numbers(pricing, p["lang"])))
     return text

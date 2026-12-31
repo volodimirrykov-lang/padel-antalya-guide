@@ -132,7 +132,7 @@ R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA
  LGU=LANG.upper(),LANGS=''.join(f'<a href="{live.rel(LANG,l)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==LANG else '')+f' aria-label="{pravki.LN[l]}">{l.upper()}</a>' for l in LG),
  HEADX=live.head_extra(LANG,RU('title'),RU('meta'),RU('h1')),MORE=f'{RU("more")} (+{HID})',MAPS=live.MAPS,CONTACT=live.contact_line(),
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url(LANG)}">',
- AP=AP,LG1=LANG,PR2=live.two_line(LANG),PR2JS=live.two_js('dur'),WAJ=json.dumps(WA),PJ=json.dumps([[pp,c,f'm{m}']+([e,ec] if e else []) for m,pp,c,e,ec in live.pj_rows()]).replace('[[','[ ['),Q0=str(PR[0][1]),C0=str(PR[0][2]),
+ AP=AP,LG1=LANG,PR2=live.two_line(LANG),PR2JS=live.two_js('dur'),WAJ=json.dumps(WA),PJ=json.dumps([[pp,c,f'm{m}']+([e,ec] if e else [])+([a,ac] if a else []) for m,pp,c,e,ec,a,ac in live.pj_rows()]).replace('[[','[ ['),Q0=str(PR[0][1]),C0=str(PR[0][2]),
  CRT=RU('crt').replace('{x}',str(PR[0][2])).replace('{l}',RU('m60')).replace(' ₺','&nbsp;₺'),
  TABS=''.join(f'<button aria-pressed="{"true" if i==0 else "false"}"><span data-i="{k}">{RU(k)}</span><b>{p}&nbsp;₺</b><small><span data-i="cw">{RU("cw")}</span> {p*4}&nbsp;₺</small></button>' for i,(k,p) in enumerate((f'm{m}',pp) for m,pp,_ in PR)),
  JSON=json.dumps({k:[v[LANG]] for k,v in T.items()},ensure_ascii=False,separators=(',',':')).replace('</','<\\/'),LGS=json.dumps([LANG]))
