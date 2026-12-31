@@ -110,12 +110,16 @@
     "docs/pl/best-padel-antalya/index.html",
     "docs/ru/best-padel-antalya/index.html",
     "docs/tr/best-padel-antalya/index.html",
-    "docs/uk/best-padel-antalya/index.html"
+    "docs/uk/best-padel-antalya/index.html",
+    "docs/es/padel-lara-antalya/index.html",
+    "docs/fr/padel-lara-antalya/index.html",
+    "docs/es/best-padel-antalya/index.html",
+    "docs/fr/best-padel-antalya/index.html"
    ],
    "kinds": [
     "phone"
    ],
-   "reason": "Security 25.12: проверенный публичный номер Lara Padel Club (phone_verified в clubs_data.json) на страницах про этот клуб и в обзоре клубов, плюс телефон клуба V7. Пути точно, без звёздочки. Любой другой номер отклоняет src/check_phones.py (NEIGHBOR_PATHS)"
+   "reason": "Security 25.12 (es и fr — Security 31.12 19:18): проверенный публичный номер Lara Padel Club (phone_verified в clubs_data.json) на страницах про этот клуб и в обзоре клубов, плюс телефон клуба V7. Пути точно, без звёздочки. Любой другой номер отклоняет src/check_phones.py (NEIGHBOR_PATHS)"
   },
   {
    "paths": [
