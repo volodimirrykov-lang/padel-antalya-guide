@@ -152,8 +152,8 @@
  {
   "lang": "en",
   "old": "As a verified reference point: at V7 Padel Antalya a game for four costs {court_60_pp} TL per person for 60 minutes ({court_60} TL per court), {court_90_pp} TL for 90 minutes ({court_90} TL) and {court_120_pp} TL for 2 hours ({court_120} TL), with rackets and balls for rent at the club.",
-  "new": "A current price example: at V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends (the whole court is {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person ({d90} and {e90} TL per court), 2 hours {d120p} and {e120p} TL per person ({d120} and {e120} TL per court), VAT included. Rackets and balls are available at the club.",
-  "new3": "A current price example: at V7 Padel Antalya a game for four costs {a60p} TL per person for 60 minutes before 10:00 every day, {d60p} TL on weekdays 10:00–17:00 and {e60p} TL at other times (the whole court is {a60}, {d60} and {e60} TL). 90 minutes cost {a90p}, {d90p} and {e90p} TL per person ({a90}, {d90} and {e90} TL per court), 2 hours {a120p}, {d120p} and {e120p} TL per person ({a120}, {d120} and {e120} TL per court), VAT included. Rackets and balls are available at the club."
+  "new": "A current price example: at V7 Padel Antalya a game for four costs {d60p} TL per person for 60 minutes on weekdays before 17:00 and {e60p} TL from 17:00, at weekends (the whole court is {d60} and {e60} TL). 90 minutes cost {d90p} and {e90p} TL per person ({d90} and {e90} TL per court), 2 hours {d120p} and {e120p} TL per person ({d120} and {e120} TL per court), VAT included. Rackets and balls can be rented at the club.",
+  "new3": "A current price example: at V7 Padel Antalya a game for four costs {a60p} TL per person for 60 minutes before 10:00 every day, {d60p} TL on weekdays 10:00–17:00 and {e60p} TL at other times (the whole court is {a60}, {d60} and {e60} TL). 90 minutes cost {a90p}, {d90p} and {e90p} TL per person ({a90}, {d90} and {e90} TL per court), 2 hours {a120p}, {d120p} and {e120p} TL per person ({a120}, {d120} and {e120} TL per court), VAT included. Rackets and balls can be rented at the club."
  },
  {
   "lang": "tr",
@@ -164,8 +164,8 @@
  {
   "lang": "tr",
   "old": "Doğrulanmış referans: V7 Padel Antalya'da dört kişide kişi başı 60 dk {court_60_pp} TL (kort {court_60} TL), 90 dk {court_90_pp} TL (kort {court_90} TL), 2 saat {court_120_pp} TL (kort {court_120} TL); raket ve top kulüpte kiralanır.",
-  "new": "Güncel bir fiyat örneği: V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir. Kulüpte raket ve top mevcuttur.",
-  "new3": "Güncel bir fiyat örneği: V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı her gün 10:00'a kadar {a60p} TL, hafta içi 10:00–17:00 arası {d60p} TL, diğer saatlerde {e60p} TL'dir (kortun tamamı {a60} TL, {d60} TL ve {e60} TL). 90 dakika kişi başı {a90p} TL, {d90p} TL ve {e90p} TL (kort {a90} TL, {d90} TL ve {e90} TL), 2 saat kişi başı {a120p} TL, {d120p} TL ve {e120p} TL'dir (kort {a120} TL, {d120} TL ve {e120} TL). KDV dahildir. Kulüpte raket ve top mevcuttur."
+  "new": "Güncel bir fiyat örneği: V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı hafta içi 17:00'ye kadar {d60p} TL, hafta içi 17:00'den itibaren, hafta sonları {e60p} TL'dir (kortun tamamı {d60} TL ve {e60} TL). 90 dakika kişi başı {d90p} TL ve {e90p} TL (kort {d90} TL ve {e90} TL), 2 saat kişi başı {d120p} TL ve {e120p} TL'dir (kort {d120} TL ve {e120} TL). KDV dahildir. Raket ve top kulüpte kiralanır.",
+  "new3": "Güncel bir fiyat örneği: V7 Padel Antalya'da dört kişilik oyunda 60 dakika kişi başı her gün 10:00'a kadar {a60p} TL, hafta içi 10:00–17:00 arası {d60p} TL, diğer saatlerde {e60p} TL'dir (kortun tamamı {a60} TL, {d60} TL ve {e60} TL). 90 dakika kişi başı {a90p} TL, {d90p} TL ve {e90p} TL (kort {a90} TL, {d90} TL ve {e90} TL), 2 saat kişi başı {a120p} TL, {d120p} TL ve {e120p} TL'dir (kort {a120} TL, {d120} TL ve {e120} TL). KDV dahildir. Raket ve top kulüpte kiralanır."
  },
  {
   "lang": "ru",
@@ -188,8 +188,8 @@
  {
   "lang": "uk",
   "old": "Перевірений орієнтир: у V7 Padel Antalya гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (корт {court_60} TL), {court_90_pp} TL за 90 хвилин (корт {court_90} TL), {court_120_pp} TL за 2 години (корт {court_120} TL); ракетки й м'ячі можна взяти напрокат у клубі.",
-  "new": "Актуальний приклад ціни: у V7 Padel Antalya гра вчотирьох коштує {d60p} TL з людини за 60 хвилин у будні до 17:00 і {e60p} TL з 17:00, у вихідні (весь корт {d60} і {e60} TL). 90 хвилин коштують {d90p} і {e90p} TL з людини (корт {d90} і {e90} TL), 2 години {d120p} і {e120p} TL з людини (корт {d120} і {e120} TL), з KDV. Ракетки й м'ячі є в клубі.",
-  "new3": "Актуальний приклад ціни: у V7 Padel Antalya гра вчотирьох коштує {a60p} TL з людини за 60 хвилин до 10:00 щодня, {d60p} TL у будні 10:00–17:00 і {e60p} TL в інший час (весь корт {a60}, {d60} і {e60} TL). 90 хвилин коштують {a90p}, {d90p} і {e90p} TL з людини (корт {a90}, {d90} і {e90} TL), 2 години {a120p}, {d120p} і {e120p} TL з людини (корт {a120}, {d120} і {e120} TL), з KDV. Ракетки й м'ячі є в клубі."
+  "new": "Актуальний приклад ціни: у V7 Padel Antalya гра вчотирьох коштує {d60p} TL з людини за 60 хвилин у будні до 17:00 і {e60p} TL з 17:00, у вихідні (весь корт {d60} і {e60} TL). 90 хвилин коштують {d90p} і {e90p} TL з людини (корт {d90} і {e90} TL), 2 години {d120p} і {e120p} TL з людини (корт {d120} і {e120} TL), з KDV. Ракетки й м'ячі можна взяти напрокат у клубі.",
+  "new3": "Актуальний приклад ціни: у V7 Padel Antalya гра вчотирьох коштує {a60p} TL з людини за 60 хвилин до 10:00 щодня, {d60p} TL у будні 10:00–17:00 і {e60p} TL в інший час (весь корт {a60}, {d60} і {e60} TL). 90 хвилин коштують {a90p}, {d90p} і {e90p} TL з людини (корт {a90}, {d90} і {e90} TL), 2 години {a120p}, {d120p} і {e120p} TL з людини (корт {a120}, {d120} і {e120} TL), з KDV. Ракетки й м'ячі можна взяти напрокат у клубі."
  },
  {
   "lang": "en",
