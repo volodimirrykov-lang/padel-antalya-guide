@@ -533,7 +533,7 @@ PRICE_UI = {
            "rows": ["60 minutos", "90 minutos", "2 horas"],
            "note": "La pista se reserva entera; el precio por persona es para cuatro jugadores. Las palas y las pelotas se alquilan en el club. Sin descuentos porcentuales."},
     "fr": {"cap": "V7 Padel Antalya — tarifs des terrains (TL)", "dur": "Durée", "court": "Par terrain", "pp": "Par personne (4\u00a0joueurs)",
-           "rows": ["60\u00a0minutes", "90\u00a0minutes", "2\u00a0heures"],
+           "rows": ["60 minutes", "90 minutes", "2 heures"],
            "note": "Le terrain se réserve en entier\u00a0; le prix par personne s'entend pour quatre joueurs. Raquettes et balles se louent au club. Pas de remises en pourcentage."},
 }
 

@@ -11,6 +11,7 @@ b = ob.live._gb                       # src/build.py: единственный �
 esc = b.esc; W = ob.W
 MAIN = next(c for c in b.CLUBS if c.get('primary'))
 PRICE = 'padel-court-prices-antalya'
+NBFR = "\u00a0"   # fr: пробел перед двоеточием, как в остальном тексте (Dev 31.12)
 LGS = ['en'] + b.TOPIC_LANGS
 _w = lambda s: dict(zip(('en', 'tr', 'ru', 'uk', 'de', 'pl', 'es', 'fr'), s.split('|')))
 # slug: слово на открытке (en|tr|ru|uk|de|pl|es|fr), сцена, оттенок неба, раздел шапки, вставки {номер вопроса: (рисунок по его теме, ключ готовой подписи новой главной)}
@@ -102,7 +103,7 @@ def bilet(slug, lang, link):
         when = (b.PRICE_PERIODS_THREE[lang][0] if three else b.PRICE_PERIODS[lang][0]) if two else ''
         # владелец 28.12 (1016): у цены с человека всегда цена корта рядом
         a = (f'<i>{esc(ui["rows"][0])}</i><b>{pr[k + "_pp"]} TL</b><span>{esc(lab)}'
-             + f'<br>{esc(ui["court"])}: {pr[k]} TL' + (f'<br>{esc(when)}' if two else '') + '</span>')
+             + f'<br>{esc(ui["court"])}{NBFR if lang == "fr" else ""}: {pr[k]} TL' + (f'<br>{esc(when)}' if two else '') + '</span>')
     else:
         a = f'<i>V7 Padel Antalya</i><b>{esc(MAIN["hours"].replace(" daily", ""))}</b><span>{esc(MAIN["address"])}</span>'
     return f'<div class="tk"><div class="a">{a}</div><div class="b">{btn}</div></div>'
