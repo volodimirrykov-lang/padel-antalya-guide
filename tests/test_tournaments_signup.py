@@ -24,6 +24,9 @@ def snap(tmp_path, events):
 
 def page(monkeypatch, tmp_path, events, lang="ru"):
     monkeypatch.setattr(tp, "SNAP", snap(tmp_path, events))
+    extra = tmp_path / "extra.json"            # живой extra_events.json (V7 Open) сам входит в окно 7 дней
+    extra.write_text('{"events": []}')
+    monkeypatch.setattr(tp, "EXTRA", extra)
     ev, gen, _ = tp.load_events()
     return ev, tp.render(lang, ev, gen)[1]
 
