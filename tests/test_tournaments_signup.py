@@ -24,6 +24,11 @@ def snap(tmp_path, events):
 
 def page(monkeypatch, tmp_path, events, lang="ru"):
     monkeypatch.setattr(tp, "SNAP", snap(tmp_path, events))
+    # турниры клуба из extra_events.json (V7 Open 09–10.01) не должны попадать в проверку кнопок racket.id:
+    # с 02.01 они вошли в окно 7 дней и дали «Sign up» рядом с «Join the waitlist» (Growth 02.01)
+    extra = tmp_path / "extra_events.json"
+    extra.write_text(json.dumps({"events": []}))
+    monkeypatch.setattr(tp, "EXTRA", extra)
     ev, gen, _ = tp.load_events()
     return ev, tp.render(lang, ev, gen)[1]
 
