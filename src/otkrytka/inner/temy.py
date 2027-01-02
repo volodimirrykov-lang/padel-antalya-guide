@@ -137,7 +137,7 @@ def kluby_sekciya(slug, lang, bg):
     if slug != 'best-padel-antalya' or lang not in kluby.LANGS: return ''
     # те же четыре открытки, что на главной (Hub 12:21); марки — как в списке «Гиды»
     st = {s: ob.marka(*MARK[s][:2])[len('<span class="stp">'):-len('</span>')] for s in ('padel-lara-antalya', 'padel-belek', 'padel-side', 'padel-kemer') if s in MARK}
-    return f'<section class="qs perf" style="--bg:{bg};--prev:{bg}"><div class="in">{kluby.otkrytki(lang, stamps=st)}</div></section>'
+    return f'<section class="qs perf" style="--bg:{bg};--prev:{bg}"><div class="in">{kluby.otkrytki(lang, stamps=st, star=False, notall=True)}</div></section>'
 
 
 def render_inner(topic, lang='en'):
