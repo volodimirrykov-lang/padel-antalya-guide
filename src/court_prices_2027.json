@@ -322,5 +322,53 @@
   "old": "À quatre, cela fait {court_60_pp} TL par personne les 60 minutes, {court_90_pp} TL les 90 minutes et {court_120_pp| } TL les deux heures ; le prix s'entend par terrain : {court_60| }, {court_90| } et {court_120| } TL.",
   "new": "À quatre, les 60 minutes coûtent {d60p} TL par personne en semaine avant 17 h et {e60p} TL à partir de 17 h et le week-end (le terrain entier : {d60} et {e60} TL). Les 90 minutes coûtent {d90p} et {e90p} TL par personne ({d90} et {e90} TL le terrain), les 2 heures {d120p} et {e120p} TL par personne ({d120} et {e120} TL le terrain), TVA comprise.",
   "new3": "À quatre, les 60 minutes coûtent {a60p} TL par personne avant 10 h tous les jours, {d60p} TL en semaine (10:00–17:00) et {e60p} TL le reste du temps (le terrain entier : {a60}, {d60} et {e60} TL). Les 90 minutes coûtent {a90p}, {d90p} et {e90p} TL par personne ({a90}, {d90} et {e90} TL le terrain), les 2 heures {a120p}, {d120p} et {e120p} TL par personne ({a120}, {d120} et {e120} TL le terrain), TVA comprise."
+ },
+ {
+  "lang": "de",
+  "old": "Bei V7 kostet eine Stunde zu viert {court_60_pp} TL pro Person ({court_60} TL für den Platz).",
+  "new": "Bei V7 kostet eine Stunde zu viert {d60p} TL pro Person montags bis freitags vor 17:00 Uhr und {e60p} TL ab 17:00 Uhr, am Wochenende ({d60} und {e60} TL für den Platz), inkl. MwSt.",
+  "new3": "Bei V7 kostet eine Stunde zu viert {a60p} TL pro Person täglich vor 10:00 Uhr, {d60p} TL montags bis freitags 10:00–17:00 Uhr und {e60p} TL zu allen anderen Zeiten ({a60}, {d60} und {e60} TL für den Platz), inkl. MwSt."
+ },
+ {
+  "lang": "de",
+  "old": "Als überprüfter Richtwert: Bei V7 Padel Antalya kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten ({court_60} TL pro Platz), {court_90_pp} TL für 90 Minuten ({court_90} TL) und {court_120_pp} TL für 2 Stunden ({court_120} TL); Schläger und Bälle kann man im Club leihen.",
+  "new": "Ein aktuelles Preisbeispiel: Bei V7 Padel Antalya kostet ein Spiel zu viert {d60p} TL pro Person für 60 Minuten montags bis freitags vor 17:00 Uhr und {e60p} TL ab 17:00 Uhr, am Wochenende (der ganze Platz {d60} und {e60} TL). 90 Minuten kosten {d90p} und {e90p} TL pro Person (Platz {d90} und {e90} TL), 2 Stunden {d120p} und {e120p} TL pro Person (Platz {d120} und {e120} TL), inkl. MwSt. Schläger und Bälle kann man im Club leihen.",
+  "new3": "Ein aktuelles Preisbeispiel: Bei V7 Padel Antalya kostet ein Spiel zu viert {a60p} TL pro Person für 60 Minuten täglich vor 10:00 Uhr, {d60p} TL montags bis freitags 10:00–17:00 Uhr und {e60p} TL zu allen anderen Zeiten (der ganze Platz {a60}, {d60} und {e60} TL). 90 Minuten kosten {a90p}, {d90p} und {e90p} TL pro Person (Platz {a90}, {d90} und {e90} TL), 2 Stunden {a120p}, {d120p} und {e120p} TL pro Person (Platz {a120}, {d120} und {e120} TL), inkl. MwSt. Schläger und Bälle kann man im Club leihen."
+ },
+ {
+  "lang": "de",
+  "old": "In unserem Club V7 Padel Antalya an der Hürriyet Caddesi (Konyaaltı) kostet ein Spiel zu viert {court_60_pp} TL pro Person für 60 Minuten, {court_90_pp} TL für 90 Minuten und {court_120_pp|.} TL für zwei Stunden — der Preis gilt pro Platz ({court_60|.}, {court_90|.} und {court_120|.} TL), geteilt durch bis zu vier Spieler.",
+  "new": "In unserem Club V7 Padel Antalya an der Hürriyet Caddesi (Konyaaltı) kostet ein Spiel zu viert {d60p} TL pro Person für 60 Minuten montags bis freitags vor 17:00 Uhr und {e60p} TL ab 17:00 Uhr, am Wochenende (der ganze Platz {d60} und {e60} TL). 90 Minuten kosten {d90p} und {e90p} TL pro Person (Platz {d90} und {e90} TL), zwei Stunden {d120p} und {e120p} TL (Platz {d120} und {e120} TL). Inkl. MwSt. Der Platz wird als Ganzes gebucht, der Preis wird durch bis zu vier Spieler geteilt.",
+  "new3": "In unserem Club V7 Padel Antalya an der Hürriyet Caddesi (Konyaaltı) kostet ein Spiel zu viert {a60p} TL pro Person für 60 Minuten täglich vor 10:00 Uhr, {d60p} TL montags bis freitags 10:00–17:00 Uhr und {e60p} TL zu allen anderen Zeiten (der ganze Platz {a60}, {d60} und {e60} TL). 90 Minuten kosten {a90p}, {d90p} und {e90p} TL pro Person (Platz {a90}, {d90} und {e90} TL), zwei Stunden {a120p}, {d120p} und {e120p} TL (Platz {a120}, {d120} und {e120} TL). Inkl. MwSt. Der Platz wird als Ganzes gebucht, der Preis wird durch bis zu vier Spieler geteilt."
+ },
+ {
+  "lang": "de",
+  "old": "Zu viert sind es {court_60_pp} TL pro Person für 60 Minuten, {court_90_pp} TL für 90 Minuten und {court_120_pp|.} TL für zwei Stunden — der Preis gilt pro Platz: {court_60|.}, {court_90|.} und {court_120|.} TL.",
+  "new": "Zu viert kosten 60 Minuten {d60p} TL pro Person montags bis freitags vor 17:00 Uhr und {e60p} TL ab 17:00 Uhr, am Wochenende (der ganze Platz {d60} und {e60} TL). 90 Minuten kosten {d90p} und {e90p} TL pro Person (Platz {d90} und {e90} TL), zwei Stunden {d120p} und {e120p} TL (Platz {d120} und {e120} TL). Inkl. MwSt.",
+  "new3": "Zu viert kosten 60 Minuten {a60p} TL pro Person täglich vor 10:00 Uhr, {d60p} TL montags bis freitags 10:00–17:00 Uhr und {e60p} TL zu allen anderen Zeiten (der ganze Platz {a60}, {d60} und {e60} TL). 90 Minuten kosten {a90p}, {d90p} und {e90p} TL pro Person (Platz {a90}, {d90} und {e90} TL), zwei Stunden {a120p}, {d120p} und {e120p} TL (Platz {a120}, {d120} und {e120} TL). Inkl. MwSt."
+ },
+ {
+  "lang": "pl",
+  "old": "W V7 godzina w czwórkę kosztuje {court_60_pp} TL od osoby ({court_60} TL za kort).",
+  "new": "W V7 godzina w czwórkę kosztuje {d60p} TL od osoby w dni robocze do 17:00 i {e60p} TL od 17:00, w weekendy ({d60} i {e60} TL za kort), z VAT.",
+  "new3": "W V7 godzina w czwórkę kosztuje {a60p} TL od osoby codziennie do 10:00, {d60p} TL w dni robocze 10:00–17:00 i {e60p} TL w pozostałych godzinach ({a60}, {d60} i {e60} TL za kort), z VAT."
+ },
+ {
+  "lang": "pl",
+  "old": "Jako sprawdzony punkt odniesienia: w V7 Padel Antalya gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut ({court_60} TL za kort), {court_90_pp} TL za 90 minut ({court_90} TL) i {court_120_pp} TL za 2 godziny ({court_120} TL); rakiety i piłki można wypożyczyć w klubie.",
+  "new": "Aktualny przykład cen: w V7 Padel Antalya gra w czwórkę kosztuje {d60p} TL od osoby za 60 minut w dni robocze do 17:00 i {e60p} TL od 17:00, w weekendy (cały kort {d60} i {e60} TL). 90 minut kosztuje {d90p} i {e90p} TL od osoby (kort {d90} i {e90} TL), 2 godziny {d120p} i {e120p} TL od osoby (kort {d120} i {e120} TL), z VAT. Rakiety i piłki można wypożyczyć w klubie.",
+  "new3": "Aktualny przykład cen: w V7 Padel Antalya gra w czwórkę kosztuje {a60p} TL od osoby za 60 minut codziennie do 10:00, {d60p} TL w dni robocze 10:00–17:00 i {e60p} TL w pozostałych godzinach (cały kort {a60}, {d60} i {e60} TL). 90 minut kosztuje {a90p}, {d90p} i {e90p} TL od osoby (kort {a90}, {d90} i {e90} TL), 2 godziny {a120p}, {d120p} i {e120p} TL od osoby (kort {a120}, {d120} i {e120} TL), z VAT. Rakiety i piłki można wypożyczyć w klubie."
+ },
+ {
+  "lang": "pl",
+  "old": "W naszym klubie V7 Padel Antalya przy Hürriyet Caddesi (Konyaaltı) gra w czwórkę kosztuje {court_60_pp} TL od osoby za 60 minut, {court_90_pp} TL za 90 minut i {court_120_pp} TL za dwie godziny — cena jest za kort ({court_60}, {court_90} i {court_120} TL), dzielona na maksymalnie czterech graczy.",
+  "new": "W naszym klubie V7 Padel Antalya przy Hürriyet Caddesi (Konyaaltı) gra w czwórkę kosztuje {d60p} TL od osoby za 60 minut w dni robocze do 17:00 i {e60p} TL od 17:00, w weekendy (cały kort {d60} i {e60} TL). 90 minut kosztuje {d90p} i {e90p} TL od osoby (kort {d90} i {e90} TL), dwie godziny {d120p} i {e120p} TL (kort {d120} i {e120} TL). Z VAT. Kort rezerwuje się w całości, a cenę dzieli się na maksymalnie czterech graczy.",
+  "new3": "W naszym klubie V7 Padel Antalya przy Hürriyet Caddesi (Konyaaltı) gra w czwórkę kosztuje {a60p} TL od osoby za 60 minut codziennie do 10:00, {d60p} TL w dni robocze 10:00–17:00 i {e60p} TL w pozostałych godzinach (cały kort {a60}, {d60} i {e60} TL). 90 minut kosztuje {a90p}, {d90p} i {e90p} TL od osoby (kort {a90}, {d90} i {e90} TL), dwie godziny {a120p}, {d120p} i {e120p} TL (kort {a120}, {d120} i {e120} TL). Z VAT. Kort rezerwuje się w całości, a cenę dzieli się na maksymalnie czterech graczy."
+ },
+ {
+  "lang": "pl",
+  "old": "Przy grze w czwórkę to {court_60_pp} TL od osoby za 60 minut, {court_90_pp} TL za 90 minut i {court_120_pp} TL za dwie godziny — cena jest za kort: {court_60}, {court_90} i {court_120} TL.",
+  "new": "Przy grze w czwórkę 60 minut kosztuje {d60p} TL od osoby w dni robocze do 17:00 i {e60p} TL od 17:00, w weekendy (cały kort {d60} i {e60} TL). 90 minut kosztuje {d90p} i {e90p} TL od osoby (kort {d90} i {e90} TL), dwie godziny {d120p} i {e120p} TL (kort {d120} i {e120} TL). Z VAT.",
+  "new3": "Przy grze w czwórkę 60 minut kosztuje {a60p} TL od osoby codziennie do 10:00, {d60p} TL w dni robocze 10:00–17:00 i {e60p} TL w pozostałych godzinach (cały kort {a60}, {d60} i {e60} TL). 90 minut kosztuje {a90p}, {d90p} i {e90p} TL od osoby (kort {a90}, {d90} i {e90} TL), dwie godziny {a120p}, {d120p} i {e120p} TL (kort {a120}, {d120} i {e120} TL). Z VAT."
  }
 ]
