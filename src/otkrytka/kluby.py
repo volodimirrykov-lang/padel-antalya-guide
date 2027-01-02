@@ -204,7 +204,7 @@ def chislo_mest():
     return len(drugie) + len(oteli)
 
 
-def otkrytki(lang, page):
+def otkrytki(lang, page='', stamps=None):
     """Блок «Ещё корты по районам» для главной: details-открытки с маркой темы (марку берём со страницы — как в «Гидах»)."""
     v7, drugie, oteli = spisok(); vse = drugie + oteli; e = lambda s: escape(s, quote=False)
     out = f'<div class="kl2" id="kluby"><h3>{e(OTK_H[lang])}</h3>'
@@ -212,11 +212,12 @@ def otkrytki(lang, page):
         ks = [r for r in vse if f(r)]
         if not ks: continue
         m = re.search(r'(?:/|data-g=")' + re.escape(slug) + r'/?"><span class="stp">(.*?)</span>', page, re.S)
+        st = (stamps or {}).get(slug) or (m.group(1) if m else "")
         li = ""
         for r in ks:
             fx = [x for x in (_korty(r["korty"], lang) if r.get("korty") else "", KRYSHA[r["krysha"]][lang] if r.get("krysha") else "") if x]
             li += f'<li id="{kid(r["klub"])}"><b>{e(_name(r, lang))}</b><i>{e(r["rayon"])}</i>' + (f'<span>{e(" · ".join(fx))}</span>' if fx else "") + "</li>"
-        out += (f'<details class="otk"><summary>' + (f'<span class="stp">{m.group(1)}</span>' if m else "")
+        out += (f'<details class="otk"><summary>' + (f'<span class="stp">{st}</span>' if st else "")
                 + f'<span class="ot"><b>{e(h[lang])}</b><small>{e(sub[lang])}</small></span><em>{_mest(len(ks), lang)}</em></summary><ul>{li}</ul></details>')
     js = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#kl-\"]');"
           "if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('details');if(d)d.open=true},true)</script>")   # метка карты открывает свою открытку

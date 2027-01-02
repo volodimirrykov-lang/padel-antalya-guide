@@ -78,7 +78,7 @@ def shapka(lang, adresa, aktiv=''):
     nav = ''.join(f'<a href="{dom(lang)}#{a}"' + (' aria-current="true"' if a == aktiv else '') + f'>{esc(W(k, lang))}</a>' for a, k in RAZDELY)
     ls = ''.join(f'<a href="{u}" lang="{l}" hreflang="{l}"' + (' aria-current="true"' if l == lang else '') + f' aria-label="{pravki.LN[l]}">{l.upper()}</a>' for l, u in adresa.items())
     m = MENU[lang]; kor = f'<small class="kr">{KOR[lang]}</small>' if lang in KOR else ''   # на телефоне длинная подпись не влезает в строку
-    return (f'<div class="in top"><a class="logo" href="{dom(lang)}">{LOGO}<span>Padel Antalya<small>{esc(W("sub", lang))}</small>{kor}</span></a>'
+    return (f'<div class="in top"><a class="logo" href="{dom(lang)}">{LOGO}<span>Padel Antalya</span></a>'
             f'<nav class="nav" aria-label="{m}">{nav}</nav><div class="lang" role="group" aria-label="{YAZ[lang]}">{ls}</div>'
             f'<details class="lm" name="top"><summary aria-label="{YAZ[lang]}: {lang.upper()}">{lang.upper()}<span aria-hidden="true">▾</span></summary><div role="group" aria-label="{YAZ[lang]}">{ls}</div></details>'
             f'<details class="mn" name="top"><summary><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2H19M1 8H19M1 14H19"/></svg>{m}</summary><nav aria-label="{m}">{nav}</nav></details></div>')

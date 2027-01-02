@@ -37,7 +37,7 @@ def test_other_languages_empty_until_translated():
     assert kluby.blok("it") == ""
 
 
-def test_pages_have_block():
+def test_pages_have_block_old():
     for f in ("index.html", "ru/index.html", "tr/index.html", "best-padel-antalya/index.html",
               "ru/best-padel-antalya/index.html", "tr/best-padel-antalya/index.html"):
         assert (ROOT / "docs" / f).read_text(encoding="utf-8").count('id="kluby"') == 1, f
@@ -67,3 +67,11 @@ def test_strong_neighbours_not_listed_and_no_links():
         h = kluby.blok(l)
         assert "Lara Padel Club" not in h and "Antalya Padel Club" not in h
         assert h.count("<a ") == len(re.findall(r'href="https://(?:maps\.google|v7padel)', h)) <= 2
+
+
+def test_title_count_matches_list():
+    """Hub 12:21: «V7 и ещё N мест по районам» — N из данных; снимут место — заголовок не должен врать."""
+    n = str(kluby.chislo_mest())
+    for f in ("index.html", "ru/index.html", "tr/index.html", "de/index.html"):
+        t = re.search(r"<title>([^<]+)", (ROOT / "docs" / f).read_text(encoding="utf-8"))[1]
+        assert f" {n} " in t, (f, t)
