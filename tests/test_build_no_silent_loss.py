@@ -17,3 +17,17 @@ def test_build_fails_without_temy_css(tmp_path):
 def test_sitemap_has_all_pages():
     urls = re.findall(r"<loc>([^<]+)</loc>", (ROOT / "docs" / "sitemap.xml").read_text(encoding="utf-8"))
     assert len(urls) == 176, len(urls)   # +42: темы на es и fr (ea7495, 31.12); +30: 15 тем на de и pl (02.01)
+
+
+def test_card_word_not_empty_on_any_language():
+    """CTO 02.01 (#70): у каждой темы на каждом её языке крупное слово открытки не пустое (de/pl 15 тем были пустыми)."""
+    import json
+    src = (ROOT / "src" / "otkrytka" / "inner" / "temy.py").read_text(encoding="utf-8")
+    words = {m[1]: dict(zip(("en", "tr", "ru", "uk", "de", "pl", "es", "fr"), m[2].split("|")))
+             for m in re.finditer(r"'([a-z0-9-]+)': \(_w\('([^']*)'\)", src)}
+    words["padel-court-prices-antalya"] = dict(zip(("en", "tr", "ru", "uk", "de", "pl", "es", "fr"),
+                                                   re.search(r"PRICE: \(_w\('([^']*)'\)", src)[1].split("|")))
+    topics = json.loads((ROOT / "src" / "topics.json").read_text(encoding="utf-8"))["topics"]
+    empty = [(t["slug"], l) for t in topics for l in ["en"] + [k for k in t if isinstance(t[k], dict)]
+             if not words.get(t["slug"], {}).get(l, "").strip()]
+    assert empty == []
