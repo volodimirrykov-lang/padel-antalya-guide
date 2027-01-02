@@ -36,7 +36,8 @@ def test_tournament_signup_is_racket_id():
     ok = ["Registration is open until 7 January on the club's MatchPoint tournament page.",
           "Kayıtlar 7 Ocak'a kadar kulübün MatchPoint turnuva sayfasında açık.",
           "Запись открыта до 7 января на странице турниров клуба в MatchPoint.",
-          "Запис відкрито до 7 січня на сторінці турнірів клубу в MatchPoint."]
+          "Запис відкрито до 7 січня на сторінці турнірів клубу в MatchPoint.",
+          "Zapisy do 7 stycznia na stronie turnieju klubu w MatchPoint."]  # pl, ea7495 02.01
     spans = [(i, i + len(p)) for p in ok for i in [t.find(p)] if i >= 0]
     word = re.compile(r"(?:Mexicano|tournament|turnuva|турнир|турнір|Turnier|turniej)[^\"]{0,400}$", re.I)
     # каждое «Matchpoint» отдельно: жадный поиск иначе прячет еженедельный рядом с фразой об Open

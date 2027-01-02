@@ -56,6 +56,8 @@ NEIGHBOR_PATHS = ["src/clubs_data.json", "docs/index.html"] + [
     # Security 31.12 19:18: es и fr — ровно эти четыре страницы
     "docs/es/padel-lara-antalya/index.html", "docs/fr/padel-lara-antalya/index.html",
     "docs/es/best-padel-antalya/index.html", "docs/fr/best-padel-antalya/index.html",
+    # Security 02.01 10:15: de и pl — ровно две страницы padel-lara-antalya
+    "docs/de/padel-lara-antalya/index.html", "docs/pl/padel-lara-antalya/index.html",
     # Growth 26.12 (PR #38): карта фактов для ИИ перечисляет те же клубы, что главная
     "docs/llms.txt"]
 VERIFIED_KEYS = ("date", "source", "by", "number")
