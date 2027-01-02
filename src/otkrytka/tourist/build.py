@@ -139,7 +139,7 @@ R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA
 for i in (0,1,2,3,5,6): R[f'W{i}']=WA+quote(RU(f'w{i}'))
 R['W4']=WA+quote(RU('w4').replace('{t}',RU('m60')))
 h=open('src.html',encoding='utf8').read()
-import kluby   # полный список клубов Антальи (владелец 02.01): en, ru, tr
+import kluby   # открытки районов
 R['KLUBY']='<!--KLUBY-->'   # «открытки районов» ставим после сборки: марки тем берём с готовой страницы (макет Hub 12:13)
 R['KLJ']=''   # первый экран как на живом сайте, без пятой кнопки (макет Hub 12:13)
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)

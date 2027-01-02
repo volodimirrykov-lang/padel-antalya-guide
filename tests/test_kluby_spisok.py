@@ -1,4 +1,4 @@
-"""Полный список клубов Антальи в гиде (владелец 02.01.2027): правила CMO, Hub и Legal."""
+"""Список кортов Антальи в гиде (02.01.2027)."""
 import re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,7 +25,7 @@ def test_only_allowed_places_no_prices_no_ratings():
 
 
 def test_unknown_number_not_guessed():
-    """korty пусто — поле скрыто, число не подставляем (Lara Padel Club: 2 или 3); «не указано» не печатаем (CMO 11:53)."""
+    """korty пусто — поле скрыто, число не подставляем ; «не указано» не печатаем."""
     x = next(r for r in kluby.DATA["kluby"] if r["klub"] == "Court Haus Belek")
     assert x["korty"] is None
     li = re.search(r"<li id=\"[^\"]+\"><b>Court Haus Belek</b>.*?</li>", kluby.blok("ru"))[0]
@@ -44,7 +44,7 @@ def test_pages_have_block_old():
 
 
 def test_public_data_has_only_shown_fields():
-    """Репозиторий открытый: внутренние заметки CMO (pometka, источники, «не ставить») в гид не кладём (Codex 02.01)."""
+    """В открытом файле — только показываемые поля."""
     assert set(kluby.DATA) == {"_meta", "kluby"}
     assert all(set(r) <= {"zona", "klub", "rayon", "adres", "karta", "korty", "krysha", "chasy", "sayt", "status", "pri_otele"} and r["status"] != "не ставить" for r in kluby.DATA["kluby"])
 
@@ -62,7 +62,7 @@ def test_every_hash_link_has_target():
 
 
 def test_strong_neighbours_not_listed_and_no_links():
-    """Владелец 02.01 12:07: Lara Padel Club и Antalya Padel Club не продвигаем; у соседей нет ссылок — только у V7."""
+    """Места из SKIP не выводим; ссылки — только у V7."""
     for l in kluby.LANGS:
         h = kluby.blok(l)
         assert "Lara Padel Club" not in h and "Antalya Padel Club" not in h

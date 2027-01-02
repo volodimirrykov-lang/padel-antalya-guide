@@ -132,11 +132,11 @@ def voprosy(faqs, pics, lang, link, shire=False):
     return out, bg
 
 def kluby_sekciya(slug, lang, bg):
-    """Полный список клубов Антальи на «лучших клубах» (владелец 02.01); пока en, ru, tr."""
+    """Открытки районов на «лучших клубах»."""
     sys.path.insert(0, str(HERE.parent)); import kluby
     if slug != 'best-padel-antalya' or lang not in kluby.LANGS: return ''
     # те же четыре открытки, что на главной (Hub 12:21); марки — как в списке «Гиды»
-    st = {s: ob.marka(*MARK[s][:2]).replace("0 6 140 158", "0 16 140 126") for s in ('padel-lara-antalya', 'padel-belek', 'padel-side', 'padel-kemer') if s in MARK}
+    st = {s: ob.marka(*MARK[s][:2])[len('<span class="stp">'):-len('</span>')] for s in ('padel-lara-antalya', 'padel-belek', 'padel-side', 'padel-kemer') if s in MARK}
     return f'<section class="qs perf" style="--bg:{bg};--prev:{bg}"><div class="in">{kluby.otkrytki(lang, stamps=st)}</div></section>'
 
 

@@ -71,7 +71,7 @@ def golova(lang, title, desc, adresa, schema=None, css_extra='', head=''):
 # ---------- шапка
 LOGO = f'<svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true"><clipPath id="lg"><rect x="4" y="4" width="52" height="52" rx="4"/></clipPath><g clip-path="url(#lg)"><rect width="60" height="60" fill="{C["peach"]}"/>{ball(35,26,14,C["coral"],K,2.2)}<path d="M0 36L15 20L25 33L33 27L46 40H60V60H0Z" fill="{C["td"]}"/><path d="M0 46Q8 41 15 46T30 46T45 46T60 46V60H0Z" fill="{C["tl"]}"/></g><rect x="4" y="4" width="52" height="52" rx="4" fill="none" stroke="{K}" stroke-width="4"/></svg>'
 RAZDELY = (('t','tour'),('c','clubs'),('p','price'),('u','lh'),('g','gds'))
-# короткая подпись шапки на телефоне (de, pl, tr — длинная не влезает); «· реклама» владелец 12:07 отменил
+# подпись шапки: короткая для телефона
 KOR = {'de': 'V7 Padel', 'pl': 'V7 Padel', 'tr': 'V7 Padel'}
 def shapka(lang, adresa, aktiv=''):
     """aktiv: 't' турниры, 'c' клубы, 'p' цены, 'u' уроки, 'g' гиды или ''."""
@@ -105,7 +105,7 @@ def scena_pered(korty=True):
 def _sv(o): return f'<svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{o}</svg>'
 def reklama(lang):
     """Полная строка о рекламе (для турецкого пока показывается английская, как на живом гиде)."""
-    return ''   # 02.01 Legal/Hub: строки на первом экране нет — «гид клуба V7 Padel · реклама» в шапке, полная — в подвале
+    return ''   # строки на первом экране нет; полная строка — в подвале
     d = _shown_lang(lang)
     return f'<p class="dis v7-disclosure" role="note"{"" if d == lang else f" lang={d}"}>{esc(DISCLOSURE[d], quote=False)}</p>'
 def oblozhka(lang, slovo, stroka='', bilet='', scena=None, szadi='', h1=''):

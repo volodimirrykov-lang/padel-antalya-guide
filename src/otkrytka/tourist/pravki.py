@@ -44,8 +44,6 @@ r_lady=r('women’s game','kadınlar için','женская игра','Spiel fü
 map_l=r('Open in Google Maps','Yol tarifi al','Открыть на карте','In Google Maps öffnen','Abrir en Google Maps','Ouvrir dans Google Maps','Відкрити на карті','Otwórz w Mapach Google'),
 kon=r('Konyaaltı','Konyaaltı','Коньяалты','Konyaaltı','Konyaaltı','Konyaaltı','Коньяалти','Konyaaltı'),
 # 5. Кто ведёт гид
-# 02.01 12:07 владелец: «гид клуба · реклама» не надо — прежняя подпись; у V7 звёздочка и сноска
-sub=r('padel guide by V7 Padel','V7 Padel’in şehir rehberi','гид клуба V7 Padel','Padel-Guide von V7 Padel','guía de pádel de V7 Padel','guide padel de V7 Padel','гід клубу V7 Padel','przewodnik klubu V7 Padel'),
 disc=r('This guide is run by V7 Padel Antalya, one of the clubs on the map. This is the club’s promotional material.',
  'Bu rehberi, burada anlatılan kulüplerden biri olan V7 Padel Antalya hazırlıyor. Bu içerik reklam niteliğindedir.',
  'Гид ведёт V7 Padel Antalya, один из клубов на карте. Это рекламный материал клуба.',

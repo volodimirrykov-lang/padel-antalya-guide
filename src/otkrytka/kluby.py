@@ -1,6 +1,6 @@
-"""Полный список падел-клубов Антальи для гида (владелец «да» 02.01.2027 11:4x, решение Hub 11:40).
+"""Список падел-кортов Антальи для гида (02.01.2027).
 
-Факты — таблица CMO src/kluby_antalyi.json (источник и дата у каждого места). Правила показа (CMO, Hub, Legal 02.01):
+Факты — src/kluby_antalyi.json. Правила показа:
 - V7 первым, со звёздочкой и сноской внизу; строка о порядке «сначала наш клуб, остальные — по районам»;
 - о других — только нейтральные факты: название, район, адрес, корты, крыша, часы, карта, сайт; без оценок, цен и фото;
 - число кортов и часы — только если поле заполнено (иначе «не указано»), не угадывать;
@@ -13,21 +13,21 @@ from pathlib import Path
 
 DATA = json.loads((Path(__file__).resolve().parents[1] / "kluby_antalyi.json").read_text(encoding="utf-8"))
 LANGS = ("en", "ru", "tr", "de", "es", "fr", "uk", "pl")
-# Ali Bey Resort Sorgun: Google Places 02.01 — «временно закрыто»; гостя туда не ведём, пока CMO не подтвердит
-SKIP = {"Ali Bey Resort Sorgun",   # Google Places 02.01: «временно закрыто» (CMO: не возвращать)
+# места, которые не выводим на страницах
+SKIP = {"Ali Bey Resort Sorgun",
         "Gloria Golf Resort",
-        "Lara Padel Club", "Antalya Padel Club"}   # владелец 02.01 12:07: сильных соседей гид не продвигает     # ни адреса, ни карты, ни сайта — гостю нечего взять (CMO 11:53)
+        "Lara Padel Club", "Antalya Padel Club"}   # не выводим на страницах
 
-ZONA = {"Анталья": {"en": "Antalya", "ru": "Анталья", "tr": "Antalya", "de": "Antalya", "es": "Antalya", "fr": "Antalya", "uk": "Анталья", "pl": "Antalya"},
+ZONA = {"Анталья": {"en": "Antalya", "ru": "Анталья", "tr": "Antalya", "de": "Antalya", "es": "Antalya", "fr": "Antalya", "uk": "Анталія", "pl": "Antalya"},
         "Белек": {"en": "Belek", "ru": "Белек", "tr": "Belek", "de": "Belek", "es": "Belek", "fr": "Belek", "uk": "Белек", "pl": "Belek"},
         "Кемер": {"en": "Kemer", "ru": "Кемер", "tr": "Kemer", "de": "Kemer", "es": "Kemer", "fr": "Kemer", "uk": "Кемер", "pl": "Kemer"},
         "Сиде": {"en": "Side", "ru": "Сиде", "tr": "Side", "de": "Side", "es": "Side", "fr": "Side", "uk": "Сіде", "pl": "Side"},
         "Аланья": {"en": "Alanya", "ru": "Аланья", "tr": "Alanya", "de": "Alanya", "es": "Alanya", "fr": "Alanya", "uk": "Аланья", "pl": "Alanya"}}
-KRYSHA = {"открытые": {"en": "outdoor", "ru": "открытые", "tr": "açık", "de": "im Freien", "es": "al aire libre", "fr": "en plein air", "uk": "відкриті", "pl": "odkryte"},
-          "открытый": {"en": "outdoor", "ru": "открытый", "tr": "açık", "de": "im Freien", "es": "al aire libre", "fr": "en plein air", "uk": "відкритий", "pl": "odkryty"},
-          "под крышей": {"en": "covered", "ru": "под крышей", "tr": "çatılı", "de": "überdacht", "es": "cubiertas", "fr": "couverts", "uk": "під дахом", "pl": "zadaszone"},
-          "открытые, на крыше ТЦ TerraCity": {"en": "outdoor, on the roof of TerraCity mall", "ru": "открытые, на крыше ТЦ TerraCity", "tr": "açık, TerraCity AVM'nin çatısında", "de": "im Freien, auf dem Dach des Einkaufszentrums TerraCity", "es": "al aire libre, en la azotea del centro comercial TerraCity", "fr": "en plein air, sur le toit du centre commercial TerraCity", "uk": "відкриті, на даху ТЦ TerraCity", "pl": "odkryte, na dachu centrum handlowego TerraCity"},
-          "3 под крышей, открыты с боков; 1 открытый": {"en": "3 covered with open sides, 1 outdoor", "ru": "3 под крышей, открыты с боков; 1 открытый", "tr": "3'ü çatılı (yanları açık), 1'i açık", "de": "3 überdacht mit offenen Seiten, 1 im Freien", "es": "3 cubiertas con laterales abiertos, 1 al aire libre", "fr": "3 couverts aux côtés ouverts, 1 en plein air", "uk": "3 під дахом з відкритими боками, 1 відкритий", "pl": "3 zadaszone z otwartymi bokami, 1 odkryty"}}
+KRYSHA = {"открытые": {"en": "outdoor", "ru": "открытые", "tr": "açık hava", "de": "im Freien", "es": "al aire libre", "fr": "en plein air", "uk": "відкриті", "pl": "odkryte"},
+          "открытый": {"en": "outdoor", "ru": "открытый", "tr": "açık hava", "de": "im Freien", "es": "al aire libre", "fr": "en plein air", "uk": "відкритий", "pl": "odkryty"},
+          "под крышей": {"en": "covered", "ru": "под крышей", "tr": "üstü kapalı", "de": "überdacht", "es": "cubiertas", "fr": "couverts", "uk": "під дахом", "pl": "zadaszone"},
+          "открытые, на крыше ТЦ TerraCity": {"en": "outdoor, on the roof of TerraCity mall", "ru": "открытые, на крыше ТЦ TerraCity", "tr": "açık hava, TerraCity AVM'nin çatısında", "de": "im Freien, auf dem Dach des Einkaufszentrums TerraCity", "es": "al aire libre, en la azotea del centro comercial TerraCity", "fr": "en plein air, sur le toit du centre commercial TerraCity", "uk": "відкриті, на даху ТЦ TerraCity", "pl": "odkryte, na dachu centrum handlowego TerraCity"},
+          "3 под крышей, открыты с боков; 1 открытый": {"en": "3 covered with open sides, 1 outdoor", "ru": "3 под крышей, открыты с боков; 1 открытый", "tr": "3'ü üstü kapalı (yanları açık), 1'i açık havada", "de": "3 überdacht mit offenen Seiten, 1 im Freien", "es": "3 cubiertas con laterales abiertos, 1 al aire libre", "fr": "3 couverts aux côtés ouverts, 1 en plein air", "uk": "3 під дахом з відкритими боками, 1 відкритий", "pl": "3 zadaszone z otwartymi bokami, 1 odkryty"}}
 NAME = {"en": r"\1 hotel", "ru": r"отель \1", "tr": r"\1 oteli", "de": r"Hotel \1", "es": r"hotel \1", "fr": r"hôtel \1", "uk": r"готель \1", "pl": r"hotel \1"}   # «отель Akra Antalya» → «Akra Antalya hotel/oteli»
 UI = {
     "en": dict(h="Padel in Antalya: where to play", notall="This is not every club in the city.", order="Our club comes first, the others are listed by area.",
@@ -121,7 +121,7 @@ def _li(r, lang):
     meta = " · ".join(parts)
     links = []
     if not v7: return (f'<li id="{kid(r["klub"])}"><b>{e(_name(r, lang))}</b> <span class="kr">{e(r["rayon"])}</span>'
-                       + (f'<br><span class="ka">{e(r["adres"])}</span>' if r.get("adres") else "") + (f'<br><span class="km">{e(meta)}</span>' if meta else "") + "</li>")   # у соседей — без ссылок на сайт, карту и бронь (владелец 12:07)
+                       + (f'<br><span class="ka">{e(r["adres"])}</span>' if r.get("adres") else "") + (f'<br><span class="km">{e(meta)}</span>' if meta else "") + "</li>")   # у других мест — без ссылок
     if r.get("karta"): links.append(f'<a href="{escape(r["karta"])}" rel="nofollow noopener">{u["karta"]}</a>')
     if r.get("sayt"): links.append(f'<a href="{escape(r["sayt"])}" rel="nofollow noopener">{u["sayt"]}</a>')
     return (f'<li id="{kid(r["klub"])}"><b>{e(_name(r, lang))}</b> <span class="kr">{e(r["rayon"])}</span>'
@@ -148,7 +148,7 @@ def _zona(h, telo, n, svernut):
 
 def blok(lang, svernut=False):
     """HTML блока (без обёртки секции); для языков вне LANGS — пусто.
-    svernut: на главной зоны и отели свёрнуты (владелец f513d5: длинное сворачивать; Dev 02.01 — список ≈5 экранов),
+    svernut: на главной зоны и отели свёрнуты (длинное сворачиваем),
     открыта только зона, где есть метки карты (Анталья); на «лучших клубах» — всё открыто."""
     if lang not in LANGS:
         return ""
@@ -175,7 +175,7 @@ def _t(*v): return dict(zip(L8, v))
 OTK_H = _t("More courts by area", "Ещё корты по районам", "Bölgelere göre diğer kortlar", "Weitere Plätze nach Gegend",
            "Más pistas por zonas", "Autres terrains par secteur", "Ще корти за районами", "Więcej kortów według okolic")
 GRUPPY = (  # заголовок, подпись, марка (слаг темы), отбор
-    (_t("Antalya", "Анталья", "Antalya", "Antalya", "Antalya", "Antalya", "Анталья", "Antalya"),
+    (_t("Antalya", "Анталья", "Antalya", "Antalya", "Antalya", "Antalya", "Анталія", "Antalya"),
      _t("City and Lara", "Город и Лара", "Şehir ve Lara", "Stadt und Lara", "Ciudad y Lara", "Ville et Lara", "Місто і Лара", "Miasto i Lara"),
      "padel-lara-antalya", lambda r: r["zona"] == "Анталья" and not r["pri_otele"]),
     (_t("Belek", "Белек", "Belek", "Belek", "Belek", "Belek", "Белек", "Belek"),
@@ -218,7 +218,8 @@ def otkrytki(lang, page='', stamps=None):
             fx = [x for x in (_korty(r["korty"], lang) if r.get("korty") else "", KRYSHA[r["krysha"]][lang] if r.get("krysha") else "") if x]
             li += f'<li id="{kid(r["klub"])}"><b>{e(_name(r, lang))}</b><i>{e(r["rayon"])}</i>' + (f'<span>{e(" · ".join(fx))}</span>' if fx else "") + "</li>"
         out += (f'<details class="otk"><summary>' + (f'<span class="stp">{st}</span>' if st else "")
-                + f'<span class="ot"><b>{e(h[lang])}</b><small>{e(sub[lang])}</small></span><em>{_mest(len(ks), lang)}</em></summary><ul>{li}</ul></details>')
+                + f'<span class="ot"><b>{e(h[lang])}</b><small>{e(sub[lang])}</small></span><em>{_mest(len(ks), lang)}</em></summary>'
+                + (f'<p class="hn">{e(UI[lang]["hotnote"])}</p>' if all(r.get("pri_otele") for r in ks) else "") + f'<ul>{li}</ul></details>')
     js = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#kl-\"]');"
           "if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('details');if(d)d.open=true},true)</script>")   # метка карты открывает свою открытку
     return out + f'<p class="sn">{e(UI[lang]["star"].rstrip("."))}</p></div>' + js   # как в макете — без точки
@@ -230,4 +231,4 @@ CSS2 = (".kl2{margin-top:26px}.kl2 h3{font-size:24px;margin:0 0 12px}.otk{backgr
         ".ot small{display:block;font-size:14px;color:#A8431F;font-weight:600}.otk em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap;background:#105E5E;color:#FFF6E3;border-radius:6px;padding:7px 10px}"
         ".otk ul{list-style:none;margin:0;padding:2px 16px 12px;border-top:2px dashed #E2C896}.otk li{padding:11px 0;border-bottom:1px solid #EAD9B4}.otk li:last-child{border:0}"
         ".otk li b{display:block;font-size:16px}.otk li i{font-style:normal;font-size:14px;color:#A8431F;font-weight:600;display:block}.otk li span{font-size:14px}"
-        ".sn{font-size:13px;margin:12px 0 0}@media(min-width:900px){.kl2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.kl2 h3,.sn{grid-column:1/-1}}")
+        ".otk .hn{font-size:13px;margin:0;padding:10px 16px 0;border-top:2px dashed #E2C896}.otk .hn+ul{border-top:0}.sn{font-size:13px;margin:12px 0 0}@media(min-width:900px){.kl2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.kl2 h3,.sn{grid-column:1/-1}}")
