@@ -58,3 +58,30 @@ def test_inner_facts_date_is_checked_date_not_build_date():
         m = re.search(r'<p class="fc">.*?<span class="nw">([^<]+)</span>', p.read_text(encoding="utf-8"))
         if m:
             assert m.group(1) == live.FACTS_CHECKED, p
+
+
+def test_menu_and_head_changes_keep_date(tmp_path, monkeypatch):
+    """02.01: меню языков, hreflang и подвал меняются у всех страниц разом — это не изменение текста (Hub 11:39)."""
+    monkeypatch.setattr(b, "DOCS", tmp_path)
+    monkeypatch.setattr(b, "LASTMOD_FILE", tmp_path / "lm.json")
+    (tmp_path / "a").mkdir()
+    page = tmp_path / "a" / "index.html"
+    u = "https://padelantalya.org/a/"
+    page.write_text('<head><link hreflang="en"></head><nav>EN TR</nav><main><p>текст</p></main><footer>x</footer>')
+    assert b.honest_lastmod([u], today="2027-01-01")[u] == "2027-01-01"
+    page.write_text('<head><link hreflang="en"><link hreflang="de"></head><nav>EN TR DE</nav><main class="k"><p>текст</p></main><footer>y</footer>')
+    assert b.honest_lastmod([u], today="2027-01-02")[u] == "2027-01-01"
+    page.write_text('<head></head><main><p>новый текст</p></main>')
+    assert b.honest_lastmod([u], today="2027-01-03")[u] == "2027-01-03"
+
+
+def test_old_store_entry_keeps_date(tmp_path, monkeypatch):
+    """Переход на отпечаток текста не ставит всем сегодняшнюю дату: старая запись [отпечаток, дата] сохраняет дату."""
+    monkeypatch.setattr(b, "DOCS", tmp_path)
+    monkeypatch.setattr(b, "LASTMOD_FILE", tmp_path / "lm.json")
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "index.html").write_text("<main><p>текст</p></main>")
+    u = "https://padelantalya.org/a/"
+    (tmp_path / "lm.json").write_text(json.dumps({u: ["старый-отпечаток-html", "2026-12-26"]}))
+    assert b.honest_lastmod([u], today="2027-01-02")[u] == "2026-12-26"
+    assert json.loads((tmp_path / "lm.json").read_text())[u][2] == b.FP_VERSION
