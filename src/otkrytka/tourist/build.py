@@ -139,7 +139,14 @@ R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA
 for i in (0,1,2,3,5,6): R[f'W{i}']=WA+quote(RU(f'w{i}'))
 R['W4']=WA+quote(RU('w4').replace('{t}',RU('m60')))
 h=open('src.html',encoding='utf8').read()
+import kluby   # открытки районов
+R['KLUBY']='<!--KLUBY-->'   # «открытки районов» ставим после сборки: марки тем берём с готовой страницы (макет Hub 12:13)
+R['KLJ']=''   # первый экран как на живом сайте, без пятой кнопки (макет Hub 12:13)
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)
+h=h.replace('<!--KLUBY-->',kluby.otkrytki(LANG,h)).replace('<h3>V7 Padel Antalya</h3>','<h3>V7 Padel Antalya*</h3>',1)
+if R['KLUBY']: h=h.replace('</style>',kluby.CSS2+'</style>',1)
+if R['KLUBY']: h=re.sub(r'<article class="oc" id="c[23]">.*?</article>\n?','',h,flags=re.S)
+if R['KLUBY']: h=h.replace('href="#c2"','href="#'+kluby.kid('Padel Park Lara')+'"').replace('href="#c3"','href="#'+kluby.kid('Padel Park Efeler Arena')+'"')   # метки карты — на строку клуба (Dev 12:07)   # Padel Park Lara и Efeler — только в полном списке (Hub 11:55)
 h=re.sub(r'\{\{(\w+)\}\}',lambda m:RU(m[1]),h)
 h=re.sub(r'<a((?: class="[^"]*")?(?: style="[^"]*")?) data-g="([\w-]+)"',_g,h)
 assert 'data-g=' not in h and '{{' not in h

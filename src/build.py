@@ -321,7 +321,7 @@ def club_card(club, t, lang="en"):
     if club.get("hours"):
         rows.append((L["hours"], club_field(club, "hours", lang)))
     # чужой клуб — ссылка на ЕГО номер; WhatsApp V7 с intake-кодом только у primary
-    # (до 10.10 карточка Lara подписывала их номер, а вела в WhatsApp V7)
+    # (до 10.10 карточка соседа подписывала его номер, а вела в WhatsApp V7)
     if not club.get("phone"):
         phone_html = ""
     elif club.get("primary"):
@@ -458,21 +458,21 @@ def render(code, path, native):
 
 TOPIC_LANGS = ["tr", "ru", "uk", "de", "pl", "es", "fr"]  # de/pl добавлены 17.08: топ-2 и топ-4 туристов Антальи  # варианты помимо en; контент — ключи topic["tr"], topic["ru"], topic["uk"]
 TOPIC_UI = {
-    "en": {"back": "← Antalya padel guide", "back_url": "/", "see": 'See the full <a href="{home}">Antalya padel guide</a> for all clubs, prices and how to book.',
+    "en": {"back": "← Antalya padel guide", "back_url": "/", "see": 'See the <a href="{home}">Antalya padel guide</a> for clubs, prices and how to book.',
            "footer": "Padel Antalya Guide — maintained by the V7 Padel Antalya team · Facts last checked: {d}", "wa": "WhatsApp — book a court / ask a question"},
-    "tr": {"back": "← Antalya padel rehberi", "back_url": "/tr/", "see": 'Tüm kulüpler, fiyatlar ve rezervasyon için <a href="{home}">Antalya padel rehberine</a> bakın.',
+    "tr": {"back": "← Antalya padel rehberi", "back_url": "/tr/", "see": 'Kulüpler, fiyatlar ve rezervasyon için <a href="{home}">Antalya padel rehberine</a> bakın.',
            "footer": "Padel Antalya Rehberi — V7 Padel Antalya ekibi tarafından hazırlanır · Bilgiler son kontrol: {d}", "wa": "WhatsApp — kort ayırtın / soru sorun"},
-    "ru": {"back": "← Гид по паделу в Анталье", "back_url": "/ru/", "see": 'Все клубы, цены и бронирование — в <a href="{home}">гиде по паделу в Анталье</a>.',
+    "ru": {"back": "← Гид по паделу в Анталье", "back_url": "/ru/", "see": 'Клубы, цены и бронирование — в <a href="{home}">гиде по паделу в Анталье</a>.',
            "footer": "Padel Antalya Guide — ведёт команда V7 Padel Antalya · Факты проверены: {d}", "wa": "WhatsApp — забронировать корт / задать вопрос"},
-    "de": {"back": "← Padel-Guide Antalya", "back_url": "/de/", "see": 'Alle Clubs, Preise und Buchung im <a href="{home}">Antalya-Padel-Guide</a>.',
+    "de": {"back": "← Padel-Guide Antalya", "back_url": "/de/", "see": 'Clubs, Preise und Buchung im <a href="{home}">Antalya-Padel-Guide</a>.',
            "footer": "Padel Antalya Guide — gepflegt vom Team von V7 Padel Antalya · Fakten zuletzt geprüft: {d}", "wa": "WhatsApp — Platz buchen / Frage stellen"},
-    "pl": {"back": "← Przewodnik po padlu w Antalyi", "back_url": "/pl/", "see": 'Wszystkie kluby, ceny i rezerwacje — w <a href="{home}">przewodniku po padlu w Antalyi</a>.',
+    "pl": {"back": "← Przewodnik po padlu w Antalyi", "back_url": "/pl/", "see": 'Kluby, ceny i rezerwacje — w <a href="{home}">przewodniku po padlu w Antalyi</a>.',
            "footer": "Padel Antalya Guide — prowadzony przez zespół V7 Padel Antalya · Fakty sprawdzone: {d}", "wa": "WhatsApp — zarezerwuj kort / zadaj pytanie"},
-    "uk": {"back": "← Гід із падела в Анталії", "back_url": "/uk/", "see": 'Усі клуби, ціни та бронювання — у <a href="{home}">гіді з падела в Анталії</a>.',
+    "uk": {"back": "← Гід із падела в Анталії", "back_url": "/uk/", "see": 'Клуби, ціни та бронювання — у <a href="{home}">гіді з падела в Анталії</a>.',
            "footer": "Padel Antalya Guide — веде команда V7 Padel Antalya · Факти перевірено: {d}", "wa": "WhatsApp — забронювати корт / поставити запитання"},
-    "es": {"back": "← Guía de pádel en Antalya", "back_url": "/es/", "see": 'Todos los clubes, precios y cómo reservar, en la <a href="{home}">guía de pádel en Antalya</a>.',
+    "es": {"back": "← Guía de pádel en Antalya", "back_url": "/es/", "see": 'Clubes, precios y cómo reservar, en la <a href="{home}">guía de pádel en Antalya</a>.',
            "footer": "Padel Antalya Guide — mantenida por el equipo de V7 Padel Antalya · Datos verificados: {d}", "wa": "WhatsApp — reservar pista / hacer una pregunta"},
-    "fr": {"back": "← Guide du padel à Antalya", "back_url": "/fr/", "see": 'Tous les clubs, les tarifs et la réservation\u00a0: voir le <a href="{home}">guide du padel à Antalya</a>.',
+    "fr": {"back": "← Guide du padel à Antalya", "back_url": "/fr/", "see": 'Clubs, tarifs et réservation\u00a0: voir le <a href="{home}">guide du padel à Antalya</a>.',
            "footer": "Padel Antalya Guide — tenu par l'équipe de V7 Padel Antalya · Informations vérifiées le\u00a0: {d}", "wa": "WhatsApp — réserver un terrain / poser une question"},
 }
 
@@ -484,9 +484,6 @@ def _fill_facts(text):
     hours_open, _, hours_close = hours_range.partition("–")
     text = (text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
             .replace("{hours_open}", hours_open).replace("{hours_close}", hours_close))
-    # номер Lara Padel Club — тоже из clubs_data (es/fr, Security 31.12: только страницы из NEIGHBOR_PATHS)
-    if "{lara_phone}" in text:
-        text = text.replace("{lara_phone}", next(c for c in CLUBS if c["name"] == "Lara Padel Club")["phone"])
     # две или три цены корта (утро до 10:00 / будни до 17:00 / остальное время) — фразы из court_prices_2027.json, только когда
     # sync_registry принёс дневную цену и дату её начала; иначе остаётся фраза с одной ценой
     text = court_prices.apply(text, v7.get("pricing"))

@@ -131,6 +131,15 @@ def voprosy(faqs, pics, lang, link, shire=False):
         out += f'<section class="qs{" f" if not j else " perf"}" style="--bg:{bg};--prev:{FON[(j-1) % 3][0]}"><div class="in"><div class="qg">{g}</div></div></section>'
     return out, bg
 
+def kluby_sekciya(slug, lang, bg):
+    """Открытки районов на «лучших клубах»."""
+    sys.path.insert(0, str(HERE.parent)); import kluby
+    if slug != 'best-padel-antalya' or lang not in kluby.LANGS: return ''
+    # те же четыре открытки, что на главной (Hub 12:21); марки — как в списке «Гиды»
+    st = {s: ob.marka(*MARK[s][:2])[len('<span class="stp">'):-len('</span>')] for s in ('padel-lara-antalya', 'padel-belek', 'padel-side', 'padel-kemer') if s in MARK}
+    return f'<section class="qs perf" style="--bg:{bg};--prev:{bg}"><div class="in">{kluby.otkrytki(lang, stamps=st)}</div></section>'
+
+
 def render_inner(topic, lang='en'):
     slug = topic['slug']; t = b.topic_facts(topic, lang); ui = b.TOPIC_UI[lang]; words, scn, neb, akt, pics = TEMY[slug]; pics = INACHE.get((slug, lang), pics); slovo = words[lang]
     adresa = ob.adresa_temy(slug, ['en'] + [l for l in b.TOPIC_LANGS if l in topic])
@@ -156,8 +165,8 @@ def render_inner(topic, lang='en'):
     gd = (f'<section class="gd perf" style="--prev:{bg}"><div class="in"><div class="gt"><h2>{esc(b.NAV_UI[lang][0])}</h2><p class="see">{ui["see"].format(home=home)}</p></div><ul class="mrk">{svoi}</ul>'
           + (f'<h3>{esc(note[0].upper() + note[1:])}</h3><ul class="mrk">{angl}</ul>' if angl else '') + '</div></section>')
     back = ob.oborot(lang, W('fh', lang), f'<p>{esc(W("fp", lang))}</p><a class="btn" href="{link}" rel="nofollow">{ob.WI}{esc(ui["wa"])}</a>', prev='tl', zakryto=False)
-    h = ob.stranica(lang, t['title'], t['desc'], adresa, hero, crumbs + (cennik(lang) if slug == PRICE else '') + qa + gd + back,
-                    unquote(link.split('text=', 1)[1]), aktiv=akt, css=CSS, head=head, data=False, zakryto=False)
+    h = ob.stranica(lang, t['title'], t['desc'], adresa, hero, crumbs + (cennik(lang) if slug == PRICE else '') + qa + kluby_sekciya(slug, lang, bg) + gd + back,
+                    unquote(link.split('text=', 1)[1]), aktiv=akt, css=CSS + (__import__('kluby').CSS2 if kluby_sekciya(slug, lang, bg) else ''), head=head, data=False, zakryto=False)
     h = h.replace('</style></head><body>', '</style></head><body class="tm">', 1).replace('<footer><div class="in"><div>', f'<footer><div class="in"><div><p class="fc">{ui["footer"].replace("{d}", f'<span class="nw">{ob.live.FACTS_CHECKED}</span>')}</p>', 1)
     a, z = h.split('<style>', 1); h = a.replace('&#x27;', "'") + '<style>' + z   # апостроф в title и описаниях как на живых страницах
     assert 'class="tm"' in h and 'class="fc"' in h
