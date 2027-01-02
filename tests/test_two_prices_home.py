@@ -1,4 +1,5 @@
-"""Две цены корта на 8 главных (Dev 18:31 26.12): будни до 17:00 крупно, с 17:00 и в выходные строкой ниже.
+"""Две-три цены корта на 8 главных. С 02.01.2027 (Hub 09:47): крупно вечер и выходные с подписью времени и кортом,
+дневная и утренняя — рядом, каждая со своим временем (было с 26.12: дневная крупно без времени).
 
 Пока в данных одна цена — главные те же, что раньше (нет строки, нет лишнего JS).
 Цены подменяются через OTK_PRICING; числа на странице только из данных.
@@ -54,23 +55,27 @@ def _page(site, lang):
 def test_one_price_page_unchanged(one, lang):
     h = _page(one, lang)
     assert 'class="pr2"' not in h and "data-e" not in h
+    assert 'class="pst2"' not in h and 'class="mlab"' not in h and 'class="tlab"' not in h
     js = json.loads(re.search(r"const P=(\[ ?\[.*?\]\])", h)[1])
     assert [r[:2] for r in js] == [[500, 2000], [750, 3000], [1000, 4000]] and all(len(r) == 3 for r in js)
 
 
 @pytest.mark.parametrize("lang", live.LG)
-def test_two_prices_day_big_evening_below(two, lang):
+def test_two_prices_evening_big_day_below(two, lang):
+    # 02.01.2027 (Hub 09:47, слово владельца о паре): крупно — вечер с подписью времени, дневная строкой ниже со своим временем
     h = _page(two, lang)
     day, rest = live.PERIODS[lang]
-    # крупно и в калькуляторе — дневная, корт — дневной
-    assert "data-q>551<" in h and "data-c>2204<" in h
+    assert "data-q>651<" in h and "data-c>2604<" in h
     k, vat = live.COURT_W[lang], live.VAT[lang]
-    assert (f'<p class="pr2" style="margin:0 0 14px">{day}: <b><span data-q>551</span>&nbsp;₺</b> ({k} <span data-c>2204</span>&nbsp;₺). '
-            f'{rest}: <b><span data-e>651</span>&nbsp;₺</b> ({k} <span data-ec>2604</span>&nbsp;₺). {vat}.</p>') in h
+    assert (f'<p class="pr2" style="margin:0 0 14px">{day}: <b><span data-e>551</span>&nbsp;₺</b> ({k} <span data-ec>2204</span>&nbsp;₺). '
+            f'{rest}: <b><span data-q>651</span>&nbsp;₺</b> ({k} <span data-c>2604</span>&nbsp;₺). {vat}.</p>') in h
     js = json.loads(re.search(r"const P=(\[ ?\[.*?\]\])", h)[1])
-    assert [r[:2] + r[3:] for r in js] == [[551, 2204, 651, 2604], [827, 3308, 978, 3912], [1103, 4412, 1303, 5212]]
-    assert "$('[data-e]'" in h  # при смене длительности вечерняя цена меняется
-    # старой одной цены на главной не осталось
+    assert [r[:2] + r[3:] for r in js] == [[651, 2604, 551, 2204], [978, 3912, 827, 3308], [1303, 5212, 1103, 4412]]
+    assert "$('[data-e]'" in h  # при смене длительности дневная цена меняется
+    # время видно у крупной цены, в первом экране и над кнопками 60/90/120
+    assert f'class="mlab"' in h and f'>{rest}</p>' in h
+    assert f'{rest} · {k} 2604&nbsp;₺' in h and f'{day}: 551&nbsp;₺ ({k} 2204&nbsp;₺)' in h
+    assert f'class="tlab"' in h and f'>{rest}:</p>' in h
     for old in ("data-q>500<", ">500&nbsp;₺", " 2000 ₺", ">2000<"):
         assert old not in h, old
 
@@ -101,9 +106,11 @@ def test_three_prices_morning_in_line_and_calculator(three, lang):
     day, rest = live.PERIODS_THREE[lang]
     k = live.COURT_W[lang]
     assert (f'{live.EARLY[lang]}: <b><span data-a>401</span>&nbsp;₺</b> ({k} <span data-ac>1604</span>&nbsp;₺). '
-            f'{day}: <b><span data-q>551</span>') in h and f'{rest}: <b><span data-e>651<' in h
+            f'{day}: <b><span data-e>551</span>') in h and f'{rest}: <b><span data-q>651<' in h
     js = json.loads(re.search(r"const P=(\[ ?\[.*?\]\])", h)[1])
-    assert [r[:2] + r[3:] for r in js] == [[551, 2204, 651, 2604, 401, 1604], [827, 3308, 978, 3912, 602, 2408],
-                                           [1103, 4412, 1303, 5212, 803, 3212]]
+    assert [r[:2] + r[3:] for r in js] == [[651, 2604, 551, 2204, 401, 1604], [978, 3912, 827, 3308, 602, 2408],
+                                           [1303, 5212, 1103, 4412, 803, 3212]]
     assert "$('[data-a]'" in h
     assert set(live.EARLY) == set(live.PERIODS_THREE) == set(live.LG)
+    # первый экран: утро и день мелко, каждая со своим временем и кортом
+    assert f'{live.EARLY[lang]}: 401&nbsp;₺ ({k} 1604&nbsp;₺) · {day}: 551&nbsp;₺ ({k} 2204&nbsp;₺)' in h
