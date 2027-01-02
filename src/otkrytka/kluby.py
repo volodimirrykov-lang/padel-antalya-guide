@@ -251,6 +251,10 @@ RAYONY = {  # слаг темы: подпись, отбор
 }
 
 
+RYADOM_NA = _t("There may be other courts nearby.", "Рядом могут быть и другие корты.", "Yakında başka kortlar da olabilir.", "In der Nähe kann es weitere Plätze geben.",
+               "Puede haber otras pistas cerca.", "Il peut y avoir d’autres terrains à proximité.", "Поруч можуть бути й інші корти.", "W pobliżu mogą być też inne korty.")
+
+
 def ryadom(slug, lang, stamp=""):
     """Открытка «Корты рядом» на странице района: открыта, без ссылок у других мест; при отелях — строка-предупреждение."""
     if slug not in RAYONY or lang not in LANGS: return ""
@@ -265,4 +269,4 @@ def ryadom(slug, lang, stamp=""):
     return (f'<div class="kl2 kr" id="kluby"><h3>{e(RAYON_H[lang])}</h3><details class="otk" open><summary>'
             + (f'<span class="stp">{stamp}</span>' if stamp else "")
             + f'<span class="ot"><b>{e(sub[lang])}</b></span><em>{_mest(len(ks), lang)}</em></summary>{hn}<ul>{li}</ul></details>'
-            + '</div>')   # «не все клубы города» здесь не ставим: страница не о городе
+            + f'<p class="na">{e(RYADOM_NA[lang])}</p></div>')   # не «не все клубы города»: страница не о городе (CMO)
