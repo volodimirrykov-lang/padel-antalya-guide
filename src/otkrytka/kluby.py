@@ -266,7 +266,7 @@ def ryadom(slug, lang, stamp=""):
         fx = [x for x in (_korty(r["korty"], lang) if r.get("korty") else "", KRYSHA[r["krysha"]][lang] if r.get("krysha") else "") if x]
         li += f'<li><b>{e(_name(r, lang))}</b><i>{e(r["rayon"])}</i>' + (f'<span>{e(" · ".join(fx))}</span>' if fx else "") + "</li>"
     hn = f'<p class="hn">{e(UI[lang]["hotnote"])}</p>' if any(r.get("pri_otele") for r in ks) else ""
-    return (f'<div class="kl2 kr" id="kluby"><h3>{e(RAYON_H[lang])}</h3><details class="otk" open><summary>'
+    return (f'<div class="kl2 kr" id="kluby"><h3>{e(RAYON_H[lang])}</h3><details class="otk"><summary>'
             + (f'<span class="stp">{stamp}</span>' if stamp else "")
             + f'<span class="ot"><b>{e(sub[lang])}</b></span><em>{_mest(len(ks), lang)}</em></summary>{hn}<ul>{li}</ul></details>'
             + f'<p class="na">{e(RYADOM_NA[lang])}</p></div>')   # не «не все клубы города»: страница не о городе (CMO)
