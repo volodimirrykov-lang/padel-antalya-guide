@@ -43,7 +43,7 @@ def shagi(s):
     """Три шага из существующей строки how_text: по предложениям, а если их два, последнее делится у «или»."""
     p = re.split(r'(?<=[.!])\s+', s.strip())
     if len(p) == 2:
-        m = re.search(r'(?:,| —)\s+(or|veya|или|або|oder|lub|o|ou)\s', p[1])
+        m = re.search(r'(?:,| —)\s+(or|veya|или|або|oder|lub|albo|o|ou)\s', p[1])
         if m: a, b = p[1][:m.start()], p[1][m.start(1):]; p = [p[0], a + '.', b[0].upper() + b[1:]]
     return p
 
