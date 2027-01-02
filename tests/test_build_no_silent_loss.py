@@ -16,7 +16,7 @@ def test_build_fails_without_temy_css(tmp_path):
 
 def test_sitemap_has_all_pages():
     urls = re.findall(r"<loc>([^<]+)</loc>", (ROOT / "docs" / "sitemap.xml").read_text(encoding="utf-8"))
-    assert len(urls) == 176, len(urls)   # +42: темы на es и fr (ea7495, 31.12); +30: 15 тем на de и pl (02.01)
+    assert len(urls) == 180, len(urls)   # +42: темы на es и fr (ea7495, 31.12); +30: 15 тем на de и pl (02.01); +4: uk ×3 и tr ×1 (02.01)
 
 
 def test_card_word_not_empty_on_any_language():

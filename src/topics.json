@@ -772,6 +772,7 @@
      "V7 Padel Antalya ran camps with visiting coaches in 2026 (in May and October). Dates for 2027 have not been announced yet — ask the club whether a camp is planned for your dates."
     ]
    ],
+   "wa_code": "HUB-DERS",
    "tr": {
     "title": "Antalya'da Padel Dersi — Her Seviye İçin Antrenörlük ({year})",
     "desc": "Antalya'da padel dersleri: bireysel ve grup dersleri, başlangıç seviyesi, çocuk programları. Fiyat ve rezervasyon bilgisi.",
@@ -836,7 +837,6 @@
      ]
     ]
    },
-   "wa_code": "HUB-DERS",
    "uk": {
     "title": "Уроки падела в Анталії — тренування для всіх рівнів ({year})",
     "desc": "Де взяти уроки падела в Анталії: приватні та групові тренування, дитячі секції, ціни та як записатися.",
@@ -4335,6 +4335,34 @@
      ]
     ]
    },
+   "uk": {
+    "title": "Падел біля Сарису, Анталія ({year}) — де грати в Коньяалти",
+    "desc": "Відпочиваєте біля пляжу Сарису в Коньяалти? Де поруч грати в падел: корти, ціни, відкриті ігри для тих, хто без пари, і як забронювати.",
+    "h1": "Падел біля Сарису — де грати на боці Коньяалти",
+    "intro": "Сарису — західний край набережної Коньяалти, а до падела недалеко тією ж прибережною дорогою. Нижче — що є поблизу, скільки коштує і як потрапити на корт, якщо ви приїхали без пари.",
+    "faqs": [
+     [
+      "Чи є корт у самому Сарису?",
+      "Поки що ні: у Сарису, на території 4x4 Privé, V7 Padel незабаром відкриває другий клуб. Зараз найближчий клуб — V7 Padel Antalya в Коньяалти, на Hürriyet Caddesi: 4 панорамні корти (три під дахом з відкритими боками, один відкритий), працює щодня {hours_range}."
+     ],
+     [
+      "Чи далеко від пляжу Сарису?",
+      "Це той самий район: від Сарису прибережною дорогою на схід через Коньяалти. Автомобілем — недовго; громадським транспортом підійде трамвай або автобуси Коньяалти в бік центру."
+     ],
+     [
+      "Чи можна пограти ввечері після пляжу?",
+      "Так, клуб працює до {hours_close}. Найзавантаженіший час — з 18:00 до 22:00, влітку краще бронювати за день. Три корти з чотирьох під дахом, що важливо і в спеку, і в осінній дощ."
+     ],
+     [
+      "Скільки коштує корт?",
+      "У Сарису корту поки немає. У V7 Padel Antalya (Коньяалти) гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Ціна за корт цілком, тож удвох чи втрьох кожен платить більше."
+     ],
+     [
+      "Я без компанії, чи зможу зіграти?",
+      "Так. У клубі проводять відкриті ігри, де гравців без пари збирають у четвірку за рівнем. Напишіть у WhatsApp, вкажіть рівень і зручні дні."
+     ]
+    ]
+   },
    "de": {
     "title": "Padel bei Sarısu, Antalya ({year}) — wo spielen",
     "desc": "Sie wohnen am Strand von Sarısu in Konyaaltı? Wo Sie in der Nähe Padel spielen: Plätze, Preise, offene Spiele für Einzelspieler und wie man bucht.",
@@ -4532,6 +4560,34 @@
      ]
     ]
    },
+   "uk": {
+    "title": "Падел-корти в Коньяалти, Анталія ({year}) — де грати, години",
+    "desc": "Падел у Коньяалти: які корти під дахом, скільки коштує година, коли найбільше людей і як потрапити в гру без пари.",
+    "h1": "Падел-корти в Коньяалти — що є і скільки коштує",
+    "intro": "Коньяалти — центр падел-життя Анталії: тут головний профільний клуб міста, довга набережна і постійні гравці, які грають цілий рік.",
+    "faqs": [
+     [
+      "Де грати в падел у Коньяалти?",
+      "Головний профільний клуб — V7 Padel Antalya, Hürriyet Caddesi No: 51: 4 панорамні корти (три під дахом з відкритими боками, один відкритий), щодня {hours_range}, парковка поруч із кортами."
+     ],
+     [
+      "Корти криті?",
+      "Три з чотирьох під дахом, але з відкритими боками: дах дає тінь і захист від дощу, відкриті боки — рух повітря. Це не закритий зал з кондиціонером: у розпал літа під дахом теж спекотно, просто помітно комфортніше, ніж на сонці."
+     ],
+     [
+      "Скільки коштує година?",
+      "У V7 Padel Antalya (Коньяалти) гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Ціна за корт цілком; удвох чи втрьох кожен платить більше."
+     ],
+     [
+      "Коли найбільше людей?",
+      "Увечері, приблизно з 18:00 до 22:00. Влітку найпростіше потрапити зранку до 10:00 і після 22:00 — і це ж найкомфортніший час за погодою."
+     ],
+     [
+      "А новачкам можна?",
+      "Так — є заняття для початківців та індивідуальні тренування, ракетки дають у клубі, тож на перше заняття можна прийти без свого інвентарю."
+     ]
+    ]
+   },
    "de": {
     "title": "Padelplätze in Konyaaltı ({year}): wo spielen, Öffnungszeiten",
     "desc": "Padel in Konyaaltı: welche Plätze überdacht sind, was eine Stunde kostet, wann am meisten los ist und wie man ohne Partner mitspielt.",
@@ -4673,6 +4729,34 @@
      "Prices depend on format (private, pair, small group) and change seasonally — ask the club directly on WhatsApp for the current rate card. The court, rackets and balls are already included in the lesson price."
     ]
    ],
+   "tr": {
+    "title": "Antalya'da İngilizce Konuşan Padel Antrenörü ({year})",
+    "desc": "Antalya'da İngilizce padel dersi mi arıyorsunuz? İngilizce konuşan antrenör nerede bulunur, ilk derste neler var, fiyatlar ve nasıl rezervasyon yapılır.",
+    "h1": "Antalya'da İngilizce konuşan padel antrenörü",
+    "intro": "Antalya'da padel öğrenmek için Türkçe bilmek şart değil. Şehrin ana kulübünde dersler İngilizce ve Türkçe veriliyor; ziyaretçiler tek seferlik dersi üyelik olmadan alabiliyor.",
+    "faqs": [
+     [
+      "Antalya'da İngilizce konuşan padel antrenörü bulabilir miyim?",
+      "Evet. Konyaaltı'ndaki V7 Padel Antalya'da dersler İngilizce ve Türkçe veriliyor. Başka bir dil mi gerekiyor? Rezervasyondan önce WhatsApp'tan sorun."
+     ],
+     [
+      "İlk derste neler yapılıyor?",
+      "Tutuş, kortta pozisyon, temel vuruşlar ve duvarların kullanımı — padeli tenisten ayıran kısım. Çoğu kişi ilk saatin sonunda sayı oynamaya başlıyor."
+     ],
+     [
+      "Kendi raketime ihtiyacım var mı?",
+      "Hayır, ders için raket ve topları kulüp veriyor; ücrete dahil. Kort ayakkabınızı getirin, gerisi oyunu sevdiğinizden emin olana kadar bekleyebilir."
+     ],
+     [
+      "Turist olarak tek bir ders alabilir miyim?",
+      "Evet — tek seferlik bireysel ve grup dersleri üyelik olmadan alınabiliyor. Yazın birkaç gün önceden rezervasyon yapın: kısıtlayan kort değil, antrenörün programı."
+     ],
+     [
+      "Dersler ne kadar?",
+      "Fiyat formata (bireysel, ikili, küçük grup) göre değişiyor ve sezona göre güncelleniyor — güncel fiyat listesini WhatsApp'tan kulübe sorun. Kort, raket ve toplar ders ücretine zaten dahil."
+     ]
+    ]
+   },
    "ru": {
     "title": "Тренер по паделу с английским в Анталье ({year})",
     "desc": "Нужен тренер по паделу, говорящий по-английски? Где найти в Анталье, что на первом занятии, цены и как записаться.",
@@ -4698,6 +4782,34 @@
      [
       "Сколько стоит занятие?",
       "Зависит от формата (индивидуально, вдвоём, мини-группа) и меняется по сезону — актуальный прайс лучше спросить в клубе в WhatsApp. Корт, ракетки и мячи уже входят в цену занятия."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Англомовний тренер з падела в Анталії ({year})",
+    "desc": "Потрібен тренер з падела, який говорить англійською? Де знайти в Анталії, що на першому занятті, ціни і як записатися.",
+    "h1": "Англомовний тренер з падела в Анталії",
+    "intro": "Щоб вчитися паделу в Анталії, турецька не потрібна: у головному клубі міста тренують англійською і турецькою, а разове заняття беруть без жодного членства.",
+    "faqs": [
+     [
+      "Чи є в Анталії тренер, який говорить англійською?",
+      "Так. У V7 Padel Antalya в Коньяалти тренують англійською і турецькою. Потрібна інша мова? Запитайте у WhatsApp до запису."
+     ],
+     [
+      "Що буде на першому занятті?",
+      "Хват, положення на корті, базові удари і робота зі стінками — те, чим падел відрізняється від тенісу. Зазвичай до кінця першої години людина вже розігрує очки."
+     ],
+     [
+      "Чи потрібна своя ракетка?",
+      "Ні, ракетки і м'ячі на занятті дає клуб, вони входять у ціну. Візьміть кросівки для корту, решту можна купувати пізніше, коли зрозумієте, що гра ваша."
+     ],
+     [
+      "Чи можуть туристи взяти одне заняття?",
+      "Так, разові індивідуальні та групові заняття доступні без абонемента. Влітку краще записатися за кілька днів: обмеження — розклад тренера, а не корти."
+     ],
+     [
+      "Скільки коштує заняття?",
+      "Залежить від формату (індивідуально, удвох, міні-група) і змінюється за сезоном — актуальний прайс краще запитати в клубі у WhatsApp. Корт, ракетки і м'ячі вже входять у ціну заняття."
      ]
     ]
    },
