@@ -160,9 +160,25 @@ VAT = {"en": "VAT included", "tr": "KDV dahil", "ru": "С KDV", "uk": "З KDV", 
        "es": "IVA incluido", "fr": "TVA comprise"}
 
 
+# подпись крупной цены при трёх ценах (CMO 02.01 09:55): «с 17:00, в выходные» читалось как «все выходные 600»,
+# а до 10:00 в выходные — утренняя цена. При двух ценах утра нет — там PERIODS[lang][1].
+MAIN_THREE = {
+    "en": "Weekdays from 17:00, weekends from 10:00",
+    "tr": "Hafta içi 17:00'den, hafta sonu 10:00'dan itibaren",
+    "ru": "Будни с 17:00, выходные с 10:00",
+    "uk": "Будні з 17:00, вихідні з 10:00",
+    "de": "Mo–Fr ab 17:00 Uhr, am Wochenende ab 10:00 Uhr",
+    "pl": "Dni robocze od 17:00, weekendy od 10:00",
+    "es": "De lunes a viernes desde las 17:00, fines de semana desde las 10:00",
+    "fr": "En semaine à partir de 17\u00a0h, le week-end à partir de 10\u00a0h",
+}
+
+
 def main_label(lang):
-    """Подпись времени у крупной цены: при двух и трёх ценах — «с 17:00, в выходные»; одна цена — пусто."""
-    return PERIODS[lang][1] if prices_day() else ""
+    """Подпись времени у крупной цены: три цены — MAIN_THREE, две — «с 17:00, в выходные»; одна цена — пусто."""
+    if not prices_day():
+        return ""
+    return MAIN_THREE[lang] if prices_early() else PERIODS[lang][1]
 
 
 def hero_pair(lang, after_stamp=True):

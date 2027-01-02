@@ -81,7 +81,7 @@ def test_two_prices_evening_big_day_below(two, lang):
 
 
 def test_periods_cover_all_languages():
-    assert set(live.PERIODS) == set(live.COURT_W) == set(live.VAT) == set(live.LG)
+    assert set(live.PERIODS) == set(live.COURT_W) == set(live.VAT) == set(live.MAIN_THREE) == set(live.LG)
 
 
 def test_no_double_dot():
@@ -114,3 +114,7 @@ def test_three_prices_morning_in_line_and_calculator(three, lang):
     assert set(live.EARLY) == set(live.PERIODS_THREE) == set(live.LG)
     # первый экран: утро и день мелко, каждая со своим временем и кортом
     assert f'{live.EARLY[lang]}: 401&nbsp;₺ ({k} 1604&nbsp;₺) · {day}: 551&nbsp;₺ ({k} 2204&nbsp;₺)' in h
+    # крупная цена и кнопки: «будни с 17:00, выходные с 10:00» (CMO 09:55), не «с 17:00, в выходные»
+    m = live.MAIN_THREE[lang]
+    assert f'>{m}</p>' in h and f'>{m}:</p>' in h and f'{m} · {k} 2604&nbsp;₺' in h
+    assert f'>{live.PERIODS[lang][1]}</p>' not in h
