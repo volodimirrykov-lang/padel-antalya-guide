@@ -90,6 +90,19 @@ def _li(r, lang):
             + (f'<br><span class="km">{e(meta)}</span>' if meta else "") + (f'<br>{" · ".join(links)}' if links else "") + "</li>")
 
 
+SSYLKA = {"en": "{n} padel clubs in Antalya", "ru": "{n} падел-клубов Антальи", "tr": "Antalya’da {n} padel kulübü"}
+
+
+def ssylka(lang):
+    """Ссылка на список с первого экрана главной; число — сколько мест в списке."""
+    if lang not in LANGS: return ""
+    v7, drugie, oteli = spisok()
+    n = 1 + len(drugie) + len(oteli); t = SSYLKA[lang].format(n=n)
+    if lang == "ru":   # 21 падел-клуб, 24 падел-клуба, 25 падел-клубов
+        t = f"{n} " + ("падел-клуб" if n % 10 == 1 and n % 100 != 11 else "падел-клуба" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "падел-клубов") + " Антальи"
+    return f'<a href="#kluby">{escape(t)}</a>'
+
+
 def blok(lang):
     """HTML блока (без обёртки секции); для языков вне LANGS — пусто."""
     if lang not in LANGS:

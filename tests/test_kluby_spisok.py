@@ -41,3 +41,18 @@ def test_pages_have_block():
     for f in ("index.html", "ru/index.html", "tr/index.html", "best-padel-antalya/index.html",
               "ru/best-padel-antalya/index.html", "tr/best-padel-antalya/index.html"):
         assert (ROOT / "docs" / f).read_text(encoding="utf-8").count('id="kluby"') == 1, f
+
+
+def test_public_data_has_only_shown_fields():
+    """Репозиторий открытый: внутренние заметки CMO (pometka, источники, «не ставить») в гид не кладём (Codex 02.01)."""
+    assert set(kluby.DATA) == {"_meta", "kluby"}
+    assert all(set(r) <= {"zona", "klub", "rayon", "adres", "karta", "korty", "krysha", "chasy", "sayt", "status", "pri_otele"} and r["status"] != "не ставить" for r in kluby.DATA["kluby"])
+
+
+def test_short_mobile_subtitle_keeps_ad_mark():
+    sys.path.insert(0, str(ROOT / "src" / "otkrytka" / "inner"))
+    import obolochka as ob
+    for l, w in (("de", "Werbung"), ("pl", "reklama"), ("tr", "Reklam")):
+        assert w in ob.KOR[l]
+        h = (ROOT / "docs" / l / "padel-lessons-antalya" / "index.html").read_text(encoding="utf-8")
+        assert f'<small class="kr">{ob.KOR[l]}</small>' in h

@@ -71,11 +71,13 @@ def golova(lang, title, desc, adresa, schema=None, css_extra='', head=''):
 # ---------- шапка
 LOGO = f'<svg viewBox="0 0 60 60" width="42" height="42" aria-hidden="true"><clipPath id="lg"><rect x="4" y="4" width="52" height="52" rx="4"/></clipPath><g clip-path="url(#lg)"><rect width="60" height="60" fill="{C["peach"]}"/>{ball(35,26,14,C["coral"],K,2.2)}<path d="M0 36L15 20L25 33L33 27L46 40H60V60H0Z" fill="{C["td"]}"/><path d="M0 46Q8 41 15 46T30 46T45 46T60 46V60H0Z" fill="{C["tl"]}"/></g><rect x="4" y="4" width="52" height="52" rx="4" fill="none" stroke="{K}" stroke-width="4"/></svg>'
 RAZDELY = (('t','tour'),('c','clubs'),('p','price'),('u','lh'),('g','gds'))
+# короткая подпись шапки на телефоне (de, pl, tr — длинная не влезает); пометка «реклама» видна и здесь (Codex/Dev 02.01)
+KOR = {'de': 'V7 Padel · Werbung', 'pl': 'V7 Padel · reklama', 'tr': 'V7 Padel · Reklam'}
 def shapka(lang, adresa, aktiv=''):
     """aktiv: 't' турниры, 'c' клубы, 'p' цены, 'u' уроки, 'g' гиды или ''."""
     nav = ''.join(f'<a href="{dom(lang)}#{a}"' + (' aria-current="true"' if a == aktiv else '') + f'>{esc(W(k, lang))}</a>' for a, k in RAZDELY)
     ls = ''.join(f'<a href="{u}" lang="{l}" hreflang="{l}"' + (' aria-current="true"' if l == lang else '') + f' aria-label="{pravki.LN[l]}">{l.upper()}</a>' for l, u in adresa.items())
-    m = MENU[lang]; kor = '<small class="kr">V7 Padel</small>' if lang in ('de','pl','tr') else ''   # на телефоне длинная подпись не влезает в строку
+    m = MENU[lang]; kor = f'<small class="kr">{KOR[lang]}</small>' if lang in KOR else ''   # на телефоне длинная подпись не влезает в строку
     return (f'<div class="in top"><a class="logo" href="{dom(lang)}">{LOGO}<span>Padel Antalya<small>{esc(W("sub", lang))}</small>{kor}</span></a>'
             f'<nav class="nav" aria-label="{m}">{nav}</nav><div class="lang" role="group" aria-label="{YAZ[lang]}">{ls}</div>'
             f'<details class="lm" name="top"><summary aria-label="{YAZ[lang]}: {lang.upper()}">{lang.upper()}<span aria-hidden="true">▾</span></summary><div role="group" aria-label="{YAZ[lang]}">{ls}</div></details>'

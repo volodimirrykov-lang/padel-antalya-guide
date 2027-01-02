@@ -1,11 +1,7 @@
 {
  "_meta": {
   "date": "2027-01-02",
-  "owner": "CMO",
-  "dlya": "padelantalya.org",
-  "pravilo": "korty заполнено только при двух источниках либо сайте самой площадки; иначе null, варианты в istochniki",
-  "v7": "V7 первым, звёздочка у названия и сноска внизу (владелец, через Hub 02.01 11:41)",
-  "istochnik_fajla": "CMO ~/projects/CMO/docs/seo/kluby-antalyi-2027-01-02.json (02.01.2027); правки — только по слову CMO"
+  "istochnik": "таблица CMO (внутренняя, с источниками и заметками); здесь — только показываемые поля"
  },
  "kluby": [
   {
@@ -19,13 +15,6 @@
    "chasy": "08:00–23:00",
    "sayt": "https://v7padel.com/",
    "status": "подтверждено",
-   "istochniki": [
-    "наш реестр registry.json",
-    "https://www.kechipadel.com/kortlar/v7padel-antalya",
-    "Google Places"
-   ],
-   "pometka": "Наш клуб. 4x4 Uncalı по этому адресу в каталогах тот же клуб, отдельно не ставить",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -39,13 +28,6 @@
    "chasy": "06:00–01:00",
    "sayt": null,
    "status": "подтверждено",
-   "istochniki": [
-    "https://matchabit.com/ru/clubs/turkey/antalya/padel",
-    "https://play.lumosoft.net/tesis/antalya/antalya-padel-club",
-    "Google Places"
-   ],
-   "pometka": "padeltr и kechipadel пишут 2, похоже на старое",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -59,13 +41,6 @@
    "chasy": null,
    "sayt": "https://padelpark.tr/padel-park-lara/",
    "status": "подтверждено",
-   "istochniki": [
-    "https://padelpark.tr/padel-park-lara/",
-    "https://matchabit.com/ru/guides/padel-v-antalii",
-    "Google Places"
-   ],
-   "pometka": "Часы расходятся: kechipadel 06:30–01:00. Часы не писать",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -79,13 +54,6 @@
    "chasy": null,
    "sayt": "https://padelpark.tr/padel-park-efeler/",
    "status": "подтверждено",
-   "istochniki": [
-    "https://padelpark.tr/padel-park-efeler/",
-    "https://matchabit.com/ru/guides/padel-v-antalii",
-    "Google Places"
-   ],
-   "pometka": "Часы расходятся: kechipadel 07:00–01:00. Часы не писать",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -99,13 +67,6 @@
    "chasy": "08:00–00:00",
    "sayt": "https://campdpadel.com/",
    "status": "подтверждено",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii",
-    "https://padeltr.com/camp-d-padel",
-    "Google Places"
-   ],
-   "pometka": "Часы совпали: Google и kortrehberi",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -119,13 +80,6 @@
    "chasy": null,
    "sayt": "https://cosmossportscenter.com/branslar/padel",
    "status": "подтверждено",
-   "istochniki": [
-    "https://cosmossportscenter.com/branslar/padel",
-    "https://matchabit.com/ru/guides/padel-v-antalii",
-    "Google Places"
-   ],
-   "pometka": "Cosmos, GD Academy и Nirvana Tennis & Padel одно место, ставить один раз. Часы не писать: у карточек Google разные",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -139,14 +93,6 @@
    "chasy": null,
    "sayt": null,
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://play.lumosoft.net/tesis/antalya/terra-padel",
-    "https://padeltr.com/terra-padel",
-    "https://matchabit.com/ru/guides/padel-v-antalii",
-    "Google Places"
-   ],
-   "pometka": "3 парных подтверждены. Одиночный корт (всего 4) называет только Matchabit",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -160,13 +106,6 @@
    "chasy": null,
    "sayt": "https://www.letsstayhotels.com/en/lets-padel-2",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii",
-    "https://www.kechipadel.com/kortlar/lets-padel",
-    "Google Places"
-   ],
-   "pometka": "Корт открыт и гостям отеля, и городу (сайт отеля). Дом: Google 11, сайт отеля 9. Часы: Google до 21:00, kortrehberi до 22:00",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -180,14 +119,6 @@
    "chasy": null,
    "sayt": null,
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (3)",
-    "https://padeltr.com/lara-padel-club (2)",
-    "https://www.kechipadel.com/kortlar/lara-padel-club (2)",
-    "Google Places"
-   ],
-   "pometka": "Кортов 3 или 2. Крыша: kechipadel и kortrehberi «kapalı», у нас «открытые». В гиде сейчас 2. Адрес верен",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -201,12 +132,6 @@
    "chasy": null,
    "sayt": "https://joyclubsocialhub.com.tr/",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://joyclubsocialhub.com.tr/ (адрес)",
-    "https://matchabit.com/ru/guides/padel-v-antalii (1)"
-   ],
-   "pometka": "Число кортов (1) есть только в Matchabit. Kechipadel ещё пишет «скоро открытие»",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -220,50 +145,7 @@
    "chasy": null,
    "sayt": "https://www.akrahotels.com/en/hotels/akra-antalya/sport-and-activities/akrafit/",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://www.akrahotels.com/en/hotels/akra-antalya/sport-and-activities/akrafit/ (падел есть)",
-    "https://play.lumosoft.net/tesis/antalya/akrafit-padel (2 крытых)",
-    "https://matchabit.com/ru/guides/padel-v-antalii (1)"
-   ],
-   "pometka": "Кортов 2 или 1. По kortrehberi только для членов клуба",
-   "provereno": "2027-01-02",
    "pri_otele": true
-  },
-  {
-   "zona": "Анталья",
-   "klub": "Raw Beach House",
-   "rayon": "Muratpaşa, Güzeloba",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (1)"
-   ],
-   "pometka": "Один источник",
-   "provereno": "2027-01-02",
-   "pri_otele": false
-  },
-  {
-   "zona": "Анталья",
-   "klub": "Antalyaspor Tenis Akademisi",
-   "rayon": "Döşemealtı, Yeşilbayır",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (1)"
-   ],
-   "pometka": "Один источник",
-   "provereno": "2027-01-02",
-   "pri_otele": false
   },
   {
    "zona": "Анталья",
@@ -276,11 +158,6 @@
    "chasy": null,
    "sayt": "https://www.titanic.com.tr/titanic-deluxe-lara/experiences/sports",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://www.titanic.com.tr/titanic-deluxe-lara/experiences/sports"
-   ],
-   "pometka": "Число с сайта отеля, второго источника нет. Отель",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -294,47 +171,6 @@
    "chasy": null,
    "sayt": "https://www.delphinhotel.com/en/delphin-be-grand-resort/sports-fitness",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://www.delphinhotel.com/en/delphin-be-grand-resort/sports-fitness"
-   ],
-   "pometka": "Сайт отеля: «the padel court», платно. Второго источника нет",
-   "provereno": "2027-01-02",
-   "pri_otele": true
-  },
-  {
-   "zona": "Анталья",
-   "klub": "Rixos Downtown Antalya",
-   "rayon": "Muratpaşa",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://www.unixpadel.com/references/turkey-antalya-rixos/"
-   ],
-   "pometka": "Есть только у строителя корта",
-   "provereno": "2027-01-02",
-   "pri_otele": true
-  },
-  {
-   "zona": "Анталья",
-   "klub": "Trendy Perge Resort",
-   "rayon": "Aksu, Kundu",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://trendy.com.tr/trendy-perge-resort-suites/aktiviteler/"
-   ],
-   "pometka": "Отель падел называет, числа кортов нет",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -348,12 +184,6 @@
    "chasy": null,
    "sayt": "https://www.corneliaresort.com/EN/Cornelia-Diamond-Luxury-Golf-Resort-Spa-Hotel-Belek-Antalya/sport",
    "status": "подтверждено",
-   "istochniki": [
-    "https://www.corneliaresort.com/EN/Cornelia-Diamond-Luxury-Golf-Resort-Spa-Hotel-Belek-Antalya/sport",
-    "https://matchabit.com/ru/guides/padel-v-antalii"
-   ],
-   "pometka": "Отель. Kortrehberi пишет 2, сайт отеля 1",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -367,13 +197,6 @@
    "chasy": "07:00–04:00",
    "sayt": "https://www.courthausbelek.com/",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (2)",
-    "https://padeltr.com/court-haus-belek (3)",
-    "Google Places"
-   ],
-   "pometka": "Кортов 2 или 3: возможно, третий теннисный. Часы 07:00–04:00 совпали на сайте клуба и в Google",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -387,13 +210,6 @@
    "chasy": "09:00–23:00",
    "sayt": null,
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://play.lumosoft.net/tesis/antalya/phoenix-padel-club (1)",
-    "https://padeltr.com/phoenix-padel-club (2)",
-    "Google Places"
-   ],
-   "pometka": "Кортов 1 или 2. Часы 09:00–23:00 совпали",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -407,12 +223,6 @@
    "chasy": null,
    "sayt": "https://www.megasaraytennisacademy.com/",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://www.megasaraytennisacademy.com/ (6, ниже на той же странице 2)",
-    "https://matchabit.com/ru/guides/padel-v-antalii (9)"
-   ],
-   "pometka": "Кортов 6, 2 или 9",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -426,12 +236,6 @@
    "chasy": null,
    "sayt": "https://www.regnumhotels.com/en/sports/padel-tennis",
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://www.regnumhotels.com/en/sports/padel-tennis (4 парных и 1 одиночный)",
-    "https://www.kechipadel.com/kortlar/regnum-carya (4 и 2)"
-   ],
-   "pometka": "Сайт отеля не говорит, в каком из двух отелей корты",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -445,12 +249,6 @@
    "chasy": null,
    "sayt": null,
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://www.kechipadel.com/kortlar/gloria-golf-resort-padel (1)",
-    "https://www.mediterrapadel.com/en/reference/19/panoramic-padel-court-project-in-gloria-golf-resort-belek-antalya"
-   ],
-   "pometka": "Строитель корт подтверждает, число называет только каталог",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -464,85 +262,6 @@
    "chasy": null,
    "sayt": null,
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (2)",
-    "https://www.kechipadel.com/kortlar/calista-luxury-resort-belek-tennis-padel (числа нет)"
-   ],
-   "pometka": "Число в одном источнике",
-   "provereno": "2027-01-02",
-   "pri_otele": true
-  },
-  {
-   "zona": "Белек",
-   "klub": "Rixos Premium Belek",
-   "rayon": "Serik, Belek",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (2)",
-    "https://www.kechipadel.com/kortlar/rixos-premium-belek (скоро)"
-   ],
-   "pometka": "Один каталог пишет 2, другой «планируется»",
-   "provereno": "2027-01-02",
-   "pri_otele": true
-  },
-  {
-   "zona": "Белек",
-   "klub": "Titanic Belek",
-   "rayon": "Serik, Kadriye",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (2)"
-   ],
-   "pometka": "Один источник",
-   "provereno": "2027-01-02",
-   "pri_otele": true
-  },
-  {
-   "zona": "Белек",
-   "klub": "Sirene Belek",
-   "rayon": "Serik, Kadriye",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://www.kechipadel.com/kortlar/sirene-belek-hotel (2)"
-   ],
-   "pometka": "Один источник",
-   "provereno": "2027-01-02",
-   "pri_otele": true
-  },
-  {
-   "zona": "Белек",
-   "klub": "Güral Premier Belek",
-   "rayon": "Serik, Belek",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://www.kechipadel.com/kortlar/gural-premier-belek-padel (3)"
-   ],
-   "pometka": "Один источник; наш замер 12.10 на сайте академии падела не нашёл",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -556,30 +275,6 @@
    "chasy": null,
    "sayt": null,
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://www.kechipadel.com/kortlar/maxx-royal-kemer-resort-padel (1)",
-    "https://kortrehberi.com/kortlar/antalya-padel-kortlari (1)"
-   ],
-   "pometka": "Каталоги могли списать друг у друга; сайт отеля не открылся",
-   "provereno": "2027-01-02",
-   "pri_otele": true
-  },
-  {
-   "zona": "Кемер",
-   "klub": "DoubleTree by Hilton Kemer",
-   "rayon": "Kemer",
-   "adres": null,
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (1)"
-   ],
-   "pometka": "Один источник",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -593,12 +288,6 @@
    "chasy": null,
    "sayt": null,
    "status": "подтверждено",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii",
-    "https://play.lumosoft.net/tesis/antalya/ali-bey-club-manavgat-padel"
-   ],
-   "pometka": "Отель",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -612,12 +301,6 @@
    "chasy": null,
    "sayt": null,
    "status": "есть расхождение или нет второго источника числа",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (2)",
-    "Google Places"
-   ],
-   "pometka": "Google: академия временно закрыта",
-   "provereno": "2027-01-02",
    "pri_otele": true
   },
   {
@@ -631,13 +314,6 @@
    "chasy": null,
    "sayt": "https://alanyapadelacademy.com/",
    "status": "подтверждено",
-   "istochniki": [
-    "https://matchabit.com/ru/clubs/turkey/antalya/padel",
-    "https://padeltr.com/alanya-padel-academy",
-    "Google Places"
-   ],
-   "pometka": "Часы расходятся: Google 09:00–22:00, Matchabit 07:00–23:00. Часы не писать",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -651,13 +327,6 @@
    "chasy": "07:00–23:00",
    "sayt": "https://alanyapadelacademy.com/",
    "status": "подтверждено",
-   "istochniki": [
-    "https://matchabit.com/ru/clubs/turkey/antalya/padel",
-    "https://play.lumosoft.net/tesis/antalya/alanya-padel-academy-oba",
-    "Google Places"
-   ],
-   "pometka": "Часы 07:00–23:00 совпали",
-   "provereno": "2027-01-02",
    "pri_otele": false
   },
   {
@@ -671,38 +340,7 @@
    "chasy": "08:00–23:00",
    "sayt": "https://neopadelclub.com/",
    "status": "подтверждено",
-   "istochniki": [
-    "https://neopadelclub.com/",
-    "https://play.lumosoft.net/tesis/antalya/neo-padel-club",
-    "Google Places"
-   ],
-   "pometka": "Часы 08:00–23:00 совпали. В нашей базе стоит 6, устарело",
-   "provereno": "2027-01-02",
-   "pri_otele": false
-  },
-  {
-   "zona": "Аланья",
-   "klub": "Alanya Sports Club",
-   "rayon": "Alanya, Oba",
-   "adres": "Oba, Tosunlar Cd. No:12, 07460 Alanya/Antalya",
-   "karta": null,
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "не ставить",
-   "istochniki": [
-    "https://matchabit.com/ru/guides/padel-v-antalii (2)"
-   ],
-   "pometka": "Один источник",
-   "provereno": "2027-01-02",
    "pri_otele": false
   }
- ],
- "ne_stavit": [
-  "Padel Park Arena (Döşemealtı): закрыт навсегда, команда V7 подтвердила 26.12; каталоги его ещё показывают",
-  "Antalya Padel Center, Antalya Padel Park, Corendon, Hey Padel, Baia Lara, Ducale Lara, Liberty Lara, Voyage Kundu: нет второго надёжного следа",
-  "Fener Semt Spor: строится",
-  "Mediterra: производитель кортов, не клуб"
  ]
 }
