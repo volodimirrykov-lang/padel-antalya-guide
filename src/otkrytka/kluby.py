@@ -14,7 +14,8 @@ from pathlib import Path
 DATA = json.loads((Path(__file__).resolve().parents[1] / "kluby_antalyi.json").read_text(encoding="utf-8"))
 LANGS = ("en", "ru", "tr")
 # Ali Bey Resort Sorgun: Google Places 02.01 — «временно закрыто»; гостя туда не ведём, пока CMO не подтвердит
-SKIP = {"Ali Bey Resort Sorgun"}
+SKIP = {"Ali Bey Resort Sorgun",   # Google Places 02.01: «временно закрыто» (CMO: не возвращать)
+        "Gloria Golf Resort"}     # ни адреса, ни карты, ни сайта — гостю нечего взять (CMO 11:53)
 
 ZONA = {"Анталья": {"en": "Antalya", "ru": "Анталья", "tr": "Antalya"},
         "Белек": {"en": "Belek", "ru": "Белек", "tr": "Belek"},
@@ -23,21 +24,24 @@ ZONA = {"Анталья": {"en": "Antalya", "ru": "Анталья", "tr": "Antal
         "Аланья": {"en": "Alanya", "ru": "Аланья", "tr": "Alanya"}}
 KRYSHA = {"открытые": {"en": "outdoor", "ru": "открытые", "tr": "açık"},
           "открытый": {"en": "outdoor", "ru": "открытый", "tr": "açık"},
-          "под крышей": {"en": "covered", "ru": "под крышей", "tr": "kapalı"},
+          "под крышей": {"en": "covered", "ru": "под крышей", "tr": "çatılı"},
           "открытые, на крыше ТЦ TerraCity": {"en": "outdoor, on the roof of TerraCity mall", "ru": "открытые, на крыше ТЦ TerraCity", "tr": "açık, TerraCity AVM'nin çatısında"},
           "3 под крышей, открыты с боков; 1 открытый": {"en": "3 covered with open sides, 1 outdoor", "ru": "3 под крышей, открыты с боков; 1 открытый", "tr": "3'ü çatılı (yanları açık), 1'i açık"}}
-NAME = {"отель ": {"en": "hotel ", "ru": "отель ", "tr": "otel "}}
+NAME = {"en": r"\1 hotel", "ru": r"отель \1", "tr": r"\1 oteli"}   # «отель Akra Antalya» → «Akra Antalya hotel/oteli»
 UI = {
-    "en": dict(h="All padel clubs in Antalya and nearby", order="Our club comes first, the others are listed by area.",
-               hotels="Courts at hotels", korty="Courts", krysha="Roof", chasy="Hours", na="not stated", karta="Map", sayt="Website",
+    "en": dict(h="Padel clubs in and around Antalya", order="Our club comes first, the others are listed by area.",
+               hotels="Courts at hotels", korty="Courts", krysha="Type", chasy="Hours", unk="If we could not confirm something, we left it out. Please ask the club.",
+               hotnote="Not every hotel lets in outside players. Check before you go.", city="open to non-guests too", karta="Map", sayt="Website",
                checked="Checked on {d}: club websites, court directories, Google Maps. Spotted a mistake? Message us.",
                star="* This guide is run by V7 Padel Antalya."),
-    "ru": dict(h="Все падел-клубы Антальи и окрестностей", order="Сначала наш клуб, остальные — по районам.",
-               hotels="Корты при отелях", korty="Корты", krysha="Крыша", chasy="Часы", na="не указано", karta="Карта", sayt="Сайт",
+    "ru": dict(h="Падел-клубы Антальи и окрестностей", order="Сначала наш клуб, остальные — по районам.",
+               hotels="Корты при отелях", korty="Корты", krysha="Тип", chasy="Часы", unk="Чего не смогли проверить, того не пишем: уточняйте у клуба.",
+               hotnote="Не каждый отель пускает игроков со стороны. Уточните до поездки.", city="открыт и для города", karta="Карта", sayt="Сайт",
                checked="Проверено {d}: сайты клубов, каталоги кортов, Google Карты. Нашли ошибку — напишите нам.",
                star="* Гид ведёт V7 Padel Antalya."),
-    "tr": dict(h="Antalya ve çevresindeki tüm padel kulüpleri", order="Önce kendi kulübümüz, diğerleri bölgelere göre.",
-               hotels="Otellerdeki kortlar", korty="Kort", krysha="Çatı", chasy="Saatler", na="belirtilmemiş", karta="Harita", sayt="Site",
+    "tr": dict(h="Antalya ve çevresindeki padel kulüpleri", order="Önce kendi kulübümüz, diğerleri bölgelere göre.",
+               hotels="Otellerdeki kortlar", korty="Kort", krysha="Kort tipi", chasy="Saatler", unk="Doğrulayamadığımız bilgileri yazmadık, lütfen kulübe sorun.",
+               hotnote="Her otel dışarıdan oyuncu kabul etmez. Gitmeden önce sorun.", city="otel dışından gelenlere de açık", karta="Harita", sayt="Web sitesi",
                checked="{d} tarihinde kontrol edildi: kulüp siteleri, kort rehberleri, Google Haritalar. Hata gördünüz mü? Bize yazın.",
                star="* Bu rehberi V7 Padel Antalya hazırlıyor."),
 }
@@ -59,9 +63,7 @@ def spisok():
 
 def _name(r, lang):
     n = V7_NAME + "*" if r["klub"].startswith("V7") else r["klub"]
-    for a, tr in NAME.items():
-        n = n.replace(a, tr[lang])
-    return n
+    return re.sub(r"отель ([^,)]+)", NAME[lang], n)
 
 
 def _korty(n, lang):
@@ -73,16 +75,19 @@ def _korty(n, lang):
 
 def _li(r, lang):
     u = UI[lang]; e = lambda s: escape(s, quote=False)
-    kr = _korty(r["korty"], lang) if r.get("korty") else u["na"]
-    ro = KRYSHA[r["krysha"]][lang] if r.get("krysha") else u["na"]
-    ch = r.get("chasy") or u["na"]
-    meta = f'{u["korty"]}: {kr} · {u["krysha"]}: {ro} · {u["chasy"]}: {ch}'
+    # неизвестное не печатаем (CMO 11:53): поле без значения просто скрыто, под списком — одна строка об этом
+    parts = []
+    if r.get("korty"): parts.append(f'{u["korty"]}: {_korty(r["korty"], lang)}')
+    if r.get("krysha"): parts.append(f'{u["krysha"]}: {KRYSHA[r["krysha"]][lang]}')
+    if r.get("chasy"): parts.append(f'{u["chasy"]}: {r["chasy"]}')
+    if r["klub"] == "Let's Padel": parts.append(u["city"])   # сайт отеля: корт открыт и гостям, и городу
+    meta = " · ".join(parts)
     links = []
     if r.get("karta"): links.append(f'<a href="{escape(r["karta"])}" rel="nofollow noopener">{u["karta"]}</a>')
     if r.get("sayt"): links.append(f'<a href="{escape(r["sayt"])}" rel="nofollow noopener">{u["sayt"]}</a>')
     return (f'<li><b>{e(_name(r, lang))}</b> <span class="kr">{e(r["rayon"])}</span>'
             + (f'<br><span class="ka">{e(r["adres"])}</span>' if r.get("adres") else "")
-            + f'<br><span class="km">{e(meta)}</span>' + (f'<br>{" · ".join(links)}' if links else "") + "</li>")
+            + (f'<br><span class="km">{e(meta)}</span>' if meta else "") + (f'<br>{" · ".join(links)}' if links else "") + "</li>")
 
 
 def blok(lang):
@@ -96,8 +101,8 @@ def blok(lang):
         if grp:
             out += f'<h4>{ZONA[z][lang]}</h4><ul class="kll">' + "".join(_li(r, lang) for r in grp) + "</ul>"
     if oteli:
-        out += f'<h4>{escape(u["hotels"])}</h4><ul class="kll">' + "".join(_li(r, lang) for r in oteli) + "</ul>"
-    out += f'<p class="kc">{escape(u["checked"].format(d=_date(lang)))}</p><p class="kc">{escape(u["star"])}</p></div>'
+        out += f'<h4>{escape(u["hotels"])}</h4><p class="ko">{escape(u["hotnote"])}</p><ul class="kll">' + "".join(_li(r, lang) for r in oteli) + "</ul>"
+    out += f'<p class="kc">{escape(u["unk"])}</p><p class="kc">{escape(u["checked"].format(d=_date(lang)))}</p><p class="kc">{escape(u["star"])}</p></div>'
     return out
 
 

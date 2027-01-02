@@ -25,11 +25,12 @@ def test_only_allowed_places_no_prices_no_ratings():
 
 
 def test_unknown_number_not_guessed():
-    """korty пусто — «не указано», число не подставляем (Lara Padel Club: 2 или 3)."""
+    """korty пусто — поле скрыто, число не подставляем (Lara Padel Club: 2 или 3); «не указано» не печатаем (CMO 11:53)."""
     lara = next(r for r in kluby.DATA["kluby"] if r["klub"] == "Lara Padel Club")
     assert lara["korty"] is None
     li = re.search(r"<li><b>Lara Padel Club</b>.*?</li>", kluby.blok("ru"))[0]
-    assert "Корты: не указано" in li
+    assert "Корты" not in li and "не указано" not in kluby.blok("ru")
+    assert "Чего не смогли проверить" in kluby.blok("ru")
 
 
 def test_other_languages_empty_until_translated():
