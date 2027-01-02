@@ -3583,7 +3583,7 @@
     "faqs": [
      [
       "Gibt es in Lara einen Padelclub?",
-      "Ja. Der Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) hat 2 Freiluft-Padelplätze und einen Pickleballplatz; Buchung über die App BallBall."
+      "Ja. Der Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) hat 2 Freiluft-Padelplätze und einen Pickleballplatz; Buchung über die App BallBall, Telefon {lara_phone}."
      ],
      [
       "Gibt es überdachte Padelplätze in der Nähe von Lara?",
@@ -3607,7 +3607,7 @@
     "faqs": [
      [
       "Czy w Larze jest klub padla?",
-      "Tak. Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) ma 2 odkryte korty do padla i kort do pickleballa; rezerwacja przez aplikację BallBall."
+      "Tak. Lara Padel Club (Güzeloluk, 1885 Sk. No: 38, Muratpaşa) ma 2 odkryte korty do padla i kort do pickleballa; rezerwacja przez aplikację BallBall, telefon {lara_phone}."
      ],
      [
       "Czy w pobliżu Lary są zadaszone korty do padla?",
