@@ -73,6 +73,11 @@ def _korty(n, lang):
     return f"{n} kort" if lang == "tr" else f"{n} court" + ("" if n == 1 else "s")
 
 
+def kid(name):
+    """якорь строки клуба: «Padel Park Lara» → kl-padel-park-lara (на него ведут метки карты первого экрана)"""
+    return "kl-" + re.sub(r"[^a-z0-9]+", "-", name.lower().split(" (")[0]).strip("-")
+
+
 def _li(r, lang):
     u = UI[lang]; e = lambda s: escape(s, quote=False)
     # неизвестное не печатаем (CMO 11:53): поле без значения просто скрыто, под списком — одна строка об этом
@@ -85,7 +90,7 @@ def _li(r, lang):
     links = []
     if r.get("karta"): links.append(f'<a href="{escape(r["karta"])}" rel="nofollow noopener">{u["karta"]}</a>')
     if r.get("sayt"): links.append(f'<a href="{escape(r["sayt"])}" rel="nofollow noopener">{u["sayt"]}</a>')
-    return (f'<li><b>{e(_name(r, lang))}</b> <span class="kr">{e(r["rayon"])}</span>'
+    return (f'<li id="{kid(r["klub"])}"><b>{e(_name(r, lang))}</b> <span class="kr">{e(r["rayon"])}</span>'
             + (f'<br><span class="ka">{e(r["adres"])}</span>' if r.get("adres") else "")
             + (f'<br><span class="km">{e(meta)}</span>' if meta else "") + (f'<br>{" · ".join(links)}' if links else "") + "</li>")
 
@@ -103,8 +108,16 @@ def ssylka(lang):
     return f'<a href="#kluby">{escape(t)}</a>'
 
 
-def blok(lang):
-    """HTML блока (без обёртки секции); для языков вне LANGS — пусто."""
+def _zona(h, telo, n, svernut):
+    if not svernut:
+        return f"<h4>{h}</h4>{telo}"
+    return f'<details class="kz"><summary><h4>{h} <small>({n})</small></h4></summary>{telo}</details>'
+
+
+def blok(lang, svernut=False):
+    """HTML блока (без обёртки секции); для языков вне LANGS — пусто.
+    svernut: на главной зоны и отели свёрнуты (владелец f513d5: длинное сворачивать; Dev 02.01 — список ≈5 экранов),
+    открыта только зона, где есть метки карты (Анталья); на «лучших клубах» — всё открыто."""
     if lang not in LANGS:
         return ""
     u = UI[lang]; v7, drugie, oteli = spisok()
@@ -112,13 +125,13 @@ def blok(lang):
     for z in ZONA:
         grp = [r for r in drugie if r["zona"] == z]
         if grp:
-            out += f'<h4>{ZONA[z][lang]}</h4><ul class="kll">' + "".join(_li(r, lang) for r in grp) + "</ul>"
+            out += _zona(ZONA[z][lang], f'<ul class="kll">' + "".join(_li(r, lang) for r in grp) + "</ul>", len(grp), svernut and z != "Анталья")
     if oteli:
-        out += f'<h4>{escape(u["hotels"])}</h4><p class="ko">{escape(u["hotnote"])}</p><ul class="kll">' + "".join(_li(r, lang) for r in oteli) + "</ul>"
+        out += _zona(escape(u["hotels"]), f'<p class="ko">{escape(u["hotnote"])}</p><ul class="kll">' + "".join(_li(r, lang) for r in oteli) + "</ul>", len(oteli), svernut)
     out += f'<p class="kc">{escape(u["unk"])}</p><p class="kc">{escape(u["checked"].format(d=_date(lang)))}</p><p class="kc">{escape(u["star"])}</p></div>'
     return out
 
 
 CSS = (".kl{margin:28px 0 0;text-align:left}.kl h3{margin:0 0 6px}.kl h4{margin:18px 0 6px}.kl .ko,.kl .kc{font-size:.9em;opacity:.85;margin:4px 0}"
        ".kll{list-style:none;margin:0;padding:0}.kll li{padding:10px 0;border-bottom:1px solid rgba(0,0,0,.12);overflow-wrap:anywhere;line-height:1.4}"
-       ".kll .kr{opacity:.8}.kll .ka,.kll .km{font-size:.9em}.kll a{text-decoration:underline}")
+       ".kll .kr{opacity:.8}.kll .ka,.kll .km{font-size:.9em}.kll a{text-decoration:underline}.kz summary{cursor:pointer;list-style:revert}.kz summary h4{display:inline;margin:0}.kz{margin:16px 0 0}")
