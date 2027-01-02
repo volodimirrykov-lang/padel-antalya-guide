@@ -7,11 +7,11 @@ import obolochka as ob
 from obolochka import C, I, K, Y, W, live, tp, raketka
 import dni
 HERE = Path(__file__).resolve().parent
-DAY = dict(en=('today','tomorrow'), tr=('bugün','yarın'), ru=('сегодня','завтра'), uk=('сьогодні','завтра'))
+DAY = dict(en=('today','tomorrow'), tr=('bugün','yarın'), ru=('сегодня','завтра'), uk=('сьогодні','завтра'), de=('heute','morgen'), pl=('dziś','jutro'), es=('hoy','mañana'), fr=('aujourd’hui','demain'))
 SLOVO = dict(en='TOURNAMENTS', tr='TURNUVALAR')   # первое слово заголовка тут не о теме; ru и uk начинаются с «Турниры»
 DENGI = dict(ru='Запись на racket.id; у турниров своя цена участия, она указана там.', uk='Запис на racket.id; у турнірів своя ціна участі, її вказано там.')
-OPEN_MP = dict(ru=', на V7 Antalya Open — в MatchPoint;', uk=', на V7 Antalya Open — у MatchPoint;', en=', for V7 Antalya Open in MatchPoint;', tr=', V7 Antalya Open için MatchPoint’te;')
-NET = dict(en='no games', tr='oyun yok', ru='игр нет', uk='ігор немає')
+OPEN_MP = dict(ru=', на V7 Antalya Open — в MatchPoint;', uk=', на V7 Antalya Open — у MatchPoint;', en=', for V7 Antalya Open in MatchPoint;', tr=', V7 Antalya Open için MatchPoint’te;', de=', für V7 Antalya Open in MatchPoint;', pl=', na V7 Antalya Open w MatchPoint;', es=', para V7 Antalya Open en MatchPoint;', fr=', pour le V7 Antalya Open sur MatchPoint\u00a0;')
+NET = dict(en='no games', tr='oyun yok', ru='игр нет', uk='ігор немає', de='keine Spiele', pl='brak gier', es='sin partidos', fr='pas de parties')
 
 # ---------- значки игр 80×80: один контур 3,5
 P = f'stroke="{I}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"'
@@ -43,7 +43,7 @@ def shagi(s):
     """Три шага из существующей строки how_text: по предложениям, а если их два, последнее делится у «или»."""
     p = re.split(r'(?<=[.!])\s+', s.strip())
     if len(p) == 2:
-        m = re.search(r'(?:,| —)\s+(or|veya|или|або)\s', p[1])
+        m = re.search(r'(?:,| —)\s+(or|veya|или|або|oder|lub|o|ou)\s', p[1])
         if m: a, b = p[1][:m.start()], p[1][m.start(1):]; p = [p[0], a + '.', b[0].upper() + b[1:]]
     return p
 
@@ -97,7 +97,7 @@ def render(lang, events, gen):
             + f'<div class="in lst">{lead}<p class="none"{" hidden" if events else ""} data-t="{esc(t["none"])}">{"" if events else esc(t["none"])}</p>\n{days}</div></div>')
     # как участвовать
     dengi = DENGI.get(lang) or re.split(r'(?<=\.)\s+', w('tp'))[1]
-    if tp.open_signup(events): dengi = dengi.replace(';', OPEN_MP[lang], 1)
+    if tp.open_signup(events): dengi = re.sub(r'[\u00a0\u202f ]?;', lambda m: OPEN_MP[lang], dengi, count=1)   # fr: узкий пробел перед «;» уходит вместе с ним
     q, a = w('tf0').split('? ', 1); q += '?'
     how = ('<ol class="sh">' + ''.join(f'<li>{esc(x)}</li>' for x in shagi(tp.how_text(lang, events))) + f'</ol><p class="ex">{esc(dengi)}</p>'
            f'<a class="btn" href="{WA}" rel="nofollow">{ob.WI}<span>{esc(t["cta"])}</span></a><p class="tf">{esc(q)} <a href="{live.guide_href("padel-lessons-antalya", lang)[0]}">{esc(a)}</a></p>')
