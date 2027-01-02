@@ -204,7 +204,11 @@ def chislo_mest():
     return len(drugie) + len(oteli)
 
 
+<<<<<<< HEAD
 def otkrytki(lang, page='', stamps=None, star=True, notall=False):
+=======
+def otkrytki(lang, page='', stamps=None):
+>>>>>>> origin/main
     """Блок «Ещё корты по районам» для главной: details-открытки с маркой темы (марку берём со страницы — как в «Гидах»)."""
     v7, drugie, oteli = spisok(); vse = drugie + oteli; e = lambda s: escape(s, quote=False)
     out = f'<div class="kl2" id="kluby"><h3>{e(OTK_H[lang])}</h3>'
@@ -222,10 +226,14 @@ def otkrytki(lang, page='', stamps=None, star=True, notall=False):
                 + (f'<p class="hn">{e(UI[lang]["hotnote"])}</p>' if all(r.get("pri_otele") for r in ks) else "") + f'<ul>{li}</ul></details>')
     js = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#kl-\"]');"
           "if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('details');if(d)d.open=true},true)</script>")   # метка карты открывает свою открытку
+<<<<<<< HEAD
     sn = UI[lang]["star"].rstrip(".")
     if not star: sn = sn.lstrip("* ")   # на странице без звёздочки у V7 — без знака
     if notall: out += f'<p class="na">{e(UI[lang]["notall"])}</p>'   # «Лучшие клубы» (CMO 12:36)
     return out + f'<p class="sn">{e(sn)}</p></div>' + js   # как в макете — без точки
+=======
+    return out + f'<p class="sn">{e(UI[lang]["star"].rstrip("."))}</p></div>' + js   # как в макете — без точки
+>>>>>>> origin/main
 
 
 CSS2 = (".kl2{margin-top:26px}.kl2 h3{font-size:24px;margin:0 0 12px}.otk{background:#FFF6E3;margin:0 0 12px;box-shadow:0 6px 14px rgba(11,58,66,.16)}"
@@ -234,4 +242,8 @@ CSS2 = (".kl2{margin-top:26px}.kl2 h3{font-size:24px;margin:0 0 12px}.otk{backgr
         ".ot small{display:block;font-size:14px;color:#A8431F;font-weight:600}.otk em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap;background:#105E5E;color:#FFF6E3;border-radius:6px;padding:7px 10px}"
         ".otk ul{list-style:none;margin:0;padding:2px 16px 12px;border-top:2px dashed #E2C896}.otk li{padding:11px 0;border-bottom:1px solid #EAD9B4}.otk li:last-child{border:0}"
         ".otk li b{display:block;font-size:16px}.otk li i{font-style:normal;font-size:14px;color:#A8431F;font-weight:600;display:block}.otk li span{font-size:14px}"
+<<<<<<< HEAD
         ".otk .hn{font-size:13px;margin:0;padding:10px 16px 0;border-top:2px dashed #E2C896}.otk .hn+ul{border-top:0}.sn{font-size:13px;margin:12px 0 0}.kl2 .na{font-size:15px;margin:4px 0 0;grid-column:1/-1}@media(min-width:900px){.kl2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.kl2 h3,.sn{grid-column:1/-1}}")
+=======
+        ".otk .hn{font-size:13px;margin:0;padding:10px 16px 0;border-top:2px dashed #E2C896}.otk .hn+ul{border-top:0}.sn{font-size:13px;margin:12px 0 0}@media(min-width:900px){.kl2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.kl2 h3,.sn{grid-column:1/-1}}")
+>>>>>>> origin/main
