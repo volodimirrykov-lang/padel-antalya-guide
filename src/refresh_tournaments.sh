@@ -12,9 +12,10 @@ python3 tournaments_page.py
 # (predvypusk п.154). Снимок старше 6 ч — build_home сам ничего не пишет.
 PYTHONDONTWRITEBYTECODE=1 python3 otkrytka/build_home.py ../docs --release
 cd ..
-if ! git diff --quiet HEAD -- docs/ || [ -n "$(git ls-files --others --exclude-standard docs/otk)" ]; then  # с HEAD: после отказа хука файлы уже в индексе (Dev 27.12)
+if ! git diff --quiet HEAD -- docs/ || [ -n "$(git ls-files --others --exclude-standard docs/otk docs/*/tournaments-antalya-this-week)" ]; then  # с HEAD: после отказа хука файлы уже в индексе (Dev 27.12)
     git add docs/tournaments-antalya-this-week docs/tr/tournaments-antalya-this-week \
             docs/ru/tournaments-antalya-this-week docs/uk/tournaments-antalya-this-week \
+            docs/{de,pl,es,fr}/tournaments-antalya-this-week \
             docs/index.html docs/{tr,ru,de,es,fr,uk,pl}/index.html docs/otk
     # Хуки коммита работают (27.12: --no-verify снят — хук SSoT больше не путает цену реестра с хардкодом;
     # проверено на пересборке турниров и недельной). Проверки гида гоняем и явно: понятная ошибка до коммита.

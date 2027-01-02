@@ -40,7 +40,7 @@ def test_inner_pages_use_shared_assets():
         refs = set(re.findall(r'url\((?!data:|["\']|#)([^)]+)\)', h) + re.findall(r'<(?:img|image|link rel="preload")[^>]*? (?:src|href)="(?!data:|#|http)([^"]+)"', h))
         assert refs and all(r.startswith(("../otk/t/", "../../otk/t/")) for r in refs), (p, refs)
         assert not [r for r in refs if not (p.parent / r).exists()], p
-    assert n == len(PAGES) + 4
+    assert n == len(PAGES) + 8   # турниры недели на 8 языках (es, fr, de, pl — 02.01)
 
 
 def test_only_known_phones_on_every_inner_page():
