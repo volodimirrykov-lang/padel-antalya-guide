@@ -30,10 +30,10 @@ TEMY = {
  'kids-padel-antalya': (_w('KIDS|ÇOCUKLAR|ДЕТЯМ|ДІТЯМ|KINDER|DZIECI|NIÑOS|ENFANTS'), 'kids', 'blue', 'g', {1: ('s4','g4'), 4: ('korzina','c_co')}),
  'what-is-padel': (_w('PADEL?|PADEL?|ПАДЕЛ?|ПАДЕЛ?|PADEL?|PADEL?|¿PÁDEL?|PADEL ?'), 'what', 'day', 'g', {1: ('m0','m1'), 4: ('s11','g11')}),
  'padel-racket-ball-guide': (_w('RACKET|RAKET|РАКЕТКА|РАКЕТКА|SCHLÄGER|RAKIETA|PALA|RAQUETTE'), 'racket', 'mint', 'g', {1: ('s3','g3'), 4: ('korzina','c_co')}),
- 'padel-lara-antalya': (_w('LARA|LARA|ЛАРА|ЛАРА|LARA|LARA|LARA|LARA'), 's6', 'day', 'g', {1: ('karta','lara'), 4: ('moneta','x1')}),
- 'padel-belek': (_w('BELEK|BELEK|БЕЛЕК|БЕЛЕК|BELEK|BELEK|BELEK|BELEK'), 's7', 'blue', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
- 'padel-kemer': (_w('KEMER|KEMER|КЕМЕР|КЕМЕР|KEMER|KEMER|KEMER|KEMER'), 's8', 'mint', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
- 'padel-side': (_w('SIDE|SİDE|СИДЕ|СІДЕ|SIDE|SIDE|SIDE|SIDE'), 's9', 'gold', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
+ 'padel-lara-antalya': (_w('LARA|LARA|ЛАРА|ЛАРА|LARA|LARA|LARA|LARA'), 's6', 'day', 'g', {1: ('karta','lara')}),   # 02.01 районы: вопроса о цене здесь нет
+ 'padel-belek': (_w('BELEK|BELEK|БЕЛЕК|БЕЛЕК|BELEK|BELEK|BELEK|BELEK'), 's7', 'blue', 'g', {3: ('beach','kon')}),
+ 'padel-kemer': (_w('KEMER|KEMER|КЕМЕР|КЕМЕР|KEMER|KEMER|KEMER|KEMER'), 's8', 'mint', 'g', {3: ('beach','kon')}),
+ 'padel-side': (_w('SIDE|SİDE|СИДЕ|СІДЕ|SIDE|SIDE|SIDE|SIDE'), 's9', 'gold', 'g', {3: ('beach','kon')}),
  'padel-sarisu-antalya': (_w('SARISU|SARISU|САРЫСУ|САРИСУ|SARISU|SARISU|SARISU|SARISU'), 's10', 'gold', 'g', {1: ('beach','kon'), 4: ('moneta','x1'), 5: ('solo','x3')}),
  'konyaalti-padel-kortlari': (_w('KONYAALTI|KONYAALTI|КОНЬЯАЛТЫ|КОНЬЯАЛТИ|KONYAALTI|KONYAALTI|KONYAALTI|KONYAALTI'), 's10', 'day', 'g', {1: ('beach','kon'), 4: ('chasy','hrs'), 5: ('korzina','c_co')}),
  'english-speaking-padel-coach-antalya': (_w('COACH|ANTRENÖR|ТРЕНЕР|ТРЕНЕР|TRAINER|TRENER|ENTRENADOR|COACH'), 'lesson', 'gold', 'u', {1: ('korzina','c_co'), 2: ('m2','m3'), 3: ('racket','g3')}),
@@ -134,6 +134,9 @@ def voprosy(faqs, pics, lang, link, shire=False):
 def kluby_sekciya(slug, lang, bg):
     """Открытки районов на «лучших клубах»."""
     sys.path.insert(0, str(HERE.parent)); import kluby
+    if slug in kluby.RAYONY and slug in MARK:   # страница района: «Корты рядом»
+        r = kluby.ryadom(slug, lang, ob.marka(*MARK[slug][:2])[len('<span class="stp">'):-len('</span>')])
+        return f'<section class="qs perf" style="--bg:{bg};--prev:{bg}"><div class="in">{r}</div></section>' if r else ''
     if slug != 'best-padel-antalya' or lang not in kluby.LANGS: return ''
     # те же четыре открытки, что на главной (Hub 12:21); марки — как в списке «Гиды»
     st = {s: ob.marka(*MARK[s][:2])[len('<span class="stp">'):-len('</span>')] for s in ('padel-lara-antalya', 'padel-belek', 'padel-side', 'padel-kemer') if s in MARK}

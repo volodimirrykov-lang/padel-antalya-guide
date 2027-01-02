@@ -235,3 +235,34 @@ CSS2 = (".kl2{margin-top:26px}.kl2 h3{font-size:24px;margin:0 0 12px}.otk{backgr
         ".otk ul{list-style:none;margin:0;padding:2px 16px 12px;border-top:2px dashed #E2C896}.otk li{padding:11px 0;border-bottom:1px solid #EAD9B4}.otk li:last-child{border:0}"
         ".otk li b{display:block;font-size:16px}.otk li i{font-style:normal;font-size:14px;color:#A8431F;font-weight:600;display:block}.otk li span{font-size:14px}"
         ".otk .hn{font-size:13px;margin:0;padding:10px 16px 0;border-top:2px dashed #E2C896}.otk .hn+ul{border-top:0}.sn{font-size:13px;margin:12px 0 0}.kl2 .na{font-size:15px;margin:4px 0 0;grid-column:1/-1}@media(min-width:900px){.kl2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.kl2 h3,.sn{grid-column:1/-1}}")
+
+
+# ── Страницы районов: «Корты рядом» — места из таблицы (задача 270102-1318-e3badb) ──
+RAYON_H = _t("Courts nearby", "Корты рядом", "Yakındaki kortlar", "Plätze in der Nähe", "Pistas cerca", "Terrains à proximité", "Корти поруч", "Korty w pobliżu")
+RAYONY = {  # слаг темы: подпись, отбор
+    "padel-lara-antalya": (_t("Lara, Kundu and the east of the city", "Лара, Кунду и восток города", "Lara, Kundu ve şehrin doğusu", "Lara, Kundu und der Osten der Stadt",
+                              "Lara, Kundu y el este de la ciudad", "Lara, Kundu et l’est de la ville", "Лара, Кунду і схід міста", "Lara, Kundu i wschód miasta"),
+                           lambda r: r["rayon"].startswith(("Muratpaşa", "Aksu"))),
+    "padel-belek": (_t("Belek and Kadriye", "Белек и Кадрие", "Belek ve Kadriye", "Belek und Kadriye", "Belek y Kadriye", "Belek et Kadriye", "Белек і Кадріє", "Belek i Kadriye"),
+                    lambda r: r["zona"] == "Белек"),
+    "padel-kemer": (_t("Kemer", "Кемер", "Kemer", "Kemer", "Kemer", "Kemer", "Кемер", "Kemer"), lambda r: r["zona"] == "Кемер"),
+    "padel-side": (_t("Manavgat and Alanya", "Манавгат и Аланья", "Manavgat ve Alanya", "Manavgat und Alanya", "Manavgat y Alanya",
+                      "Manavgat et Alanya", "Манавгат і Аланья", "Manavgat i Alanya"), lambda r: r["zona"] in ("Сиде", "Аланья")),
+}
+
+
+def ryadom(slug, lang, stamp=""):
+    """Открытка «Корты рядом» на странице района: открыта, без ссылок у других мест; при отелях — строка-предупреждение."""
+    if slug not in RAYONY or lang not in LANGS: return ""
+    sub, f = RAYONY[slug]; e = lambda s: escape(s, quote=False)
+    v7, drugie, oteli = spisok(); ks = [r for r in drugie + oteli if f(r)]
+    if not ks: return ""
+    li = ""
+    for r in ks:
+        fx = [x for x in (_korty(r["korty"], lang) if r.get("korty") else "", KRYSHA[r["krysha"]][lang] if r.get("krysha") else "") if x]
+        li += f'<li><b>{e(_name(r, lang))}</b><i>{e(r["rayon"])}</i>' + (f'<span>{e(" · ".join(fx))}</span>' if fx else "") + "</li>"
+    hn = f'<p class="hn">{e(UI[lang]["hotnote"])}</p>' if any(r.get("pri_otele") for r in ks) else ""
+    return (f'<div class="kl2 kr" id="kluby"><h3>{e(RAYON_H[lang])}</h3><details class="otk" open><summary>'
+            + (f'<span class="stp">{stamp}</span>' if stamp else "")
+            + f'<span class="ot"><b>{e(sub[lang])}</b></span><em>{_mest(len(ks), lang)}</em></summary>{hn}<ul>{li}</ul></details>'
+            + '</div>')   # «не все клубы города» здесь не ставим: страница не о городе
