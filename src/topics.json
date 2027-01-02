@@ -4358,7 +4358,7 @@
       "У Сарису корту поки немає. У V7 Padel Antalya (Коньяалти) гра вчотирьох коштує {court_60_pp} TL з людини за 60 хвилин (весь корт {court_60| } TL), {court_90_pp} TL з людини за 90 хвилин (корт {court_90| } TL) і {court_120_pp| } TL з людини за 2 години (корт {court_120| } TL). Ціна за корт цілком, тож удвох чи втрьох кожен платить більше."
      ],
      [
-      "Я сам, чи зможу зіграти?",
+      "Я без компанії, чи зможу зіграти?",
       "Так. У клубі проводять відкриті ігри, де гравців без пари збирають у четвірку за рівнем. Напишіть у WhatsApp, вкажіть рівень і зручні дні."
      ]
     ]
@@ -4744,12 +4744,12 @@
       "Tutuş, kortta pozisyon, temel vuruşlar ve duvarların kullanımı — padeli tenisten ayıran kısım. Çoğu kişi ilk saatin sonunda sayı oynamaya başlıyor."
      ],
      [
-      "Kendi raketim gerekli mi?",
+      "Kendi raketime ihtiyacım var mı?",
       "Hayır, ders için raket ve topları kulüp veriyor; ücrete dahil. Kort ayakkabınızı getirin, gerisi oyunu sevdiğinizden emin olana kadar bekleyebilir."
      ],
      [
       "Turist olarak tek bir ders alabilir miyim?",
-      "Evet — tek seferlik bireysel ve grup dersleri üyelik olmadan alınabiliyor. Yazın birkaç gün önceden rezervasyon yapın: sınırlayan kort değil, antrenörün programı."
+      "Evet — tek seferlik bireysel ve grup dersleri üyelik olmadan alınabiliyor. Yazın birkaç gün önceden rezervasyon yapın: kısıtlayan kort değil, antrenörün programı."
      ],
      [
       "Dersler ne kadar?",
@@ -4786,9 +4786,9 @@
     ]
    },
    "uk": {
-    "title": "Тренер з падела з англійською в Анталії ({year})",
+    "title": "Англомовний тренер з падела в Анталії ({year})",
     "desc": "Потрібен тренер з падела, який говорить англійською? Де знайти в Анталії, що на першому занятті, ціни і як записатися.",
-    "h1": "Тренер з падела з англійською в Анталії",
+    "h1": "Англомовний тренер з падела в Анталії",
     "intro": "Щоб вчитися паделу в Анталії, турецька не потрібна: у головному клубі міста тренують англійською і турецькою, а разове заняття беруть без жодного членства.",
     "faqs": [
      [
@@ -4804,7 +4804,7 @@
       "Ні, ракетки і м'ячі на занятті дає клуб, вони входять у ціну. Візьміть кросівки для корту, решту можна купувати пізніше, коли зрозумієте, що гра ваша."
      ],
      [
-      "Чи можна одне заняття як турист?",
+      "Чи можуть туристи взяти одне заняття?",
       "Так, разові індивідуальні та групові заняття доступні без абонемента. Влітку краще записатися за кілька днів: обмеження — розклад тренера, а не корти."
      ],
      [
