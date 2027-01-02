@@ -128,7 +128,7 @@ def _g(m):
     return f'<a{a} href="{u}"'+('' if own else ' hreflang="en"')
 for _k in T:  # ссылки на гиды внутри текстов (7: «с ребёнком»)
     if 'data-g=' in T[_k][LANG]: T[_k][LANG]=re.sub(r'<a((?: class="[^"]*")?(?: style="[^"]*")?) data-g="([\w-]+)"',_g,T[_k][LANG])
-R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA='[]',SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,MAPW=wide(RU('h1s'),RU('h1b')),MAPT=tall(RU('h1s'),RU('h1b')),TK=tk,NX=nx,NEAR=near,STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=fin(),
+R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MPU=ocenka.MP,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA='[]',SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,MAPW=wide(RU('h1s'),RU('h1b')),MAPT=tall(RU('h1s'),RU('h1b')),TK=tk,NX=nx,NEAR=near,STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=fin(),
  LGU=LANG.upper(),LANGS=''.join(f'<a href="{live.rel(LANG,l)}" lang="{l}" hreflang="{l}"'+(' aria-current="true"' if l==LANG else '')+f' aria-label="{pravki.LN[l]}">{l.upper()}</a>' for l in LG),
  HEADX=live.head_extra(LANG,RU('title'),RU('meta'),RU('h1')),MORE=f'{RU("more")} (+{HID})',MAPS=live.MAPS,CONTACT=live.contact_line(),
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url(LANG)}">',
