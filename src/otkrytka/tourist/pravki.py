@@ -109,14 +109,7 @@ w1=r('Hello! I’m on my own and looking for an open game. My padel experience: 
  'Dzień dobry! Jestem bez ekipy i szukam otwartej gry. Moje doświadczenie w padlu: '),
 # 10. Где играть: не «три клуба», Padel Park — под крышей
 ch=r('Where to play','Nerede oynanır?','Где играть','Wo spielen','Dónde jugar','Où jouer','Де грати','Gdzie grać'),
-cn=r('Clubs we have checked. There are more courts in the city and at Belek hotels.',
- 'Bilgilerini kontrol ettiğimiz kulüpler. Şehirde ve Belek otellerinde başka kortlar da var.',
- 'Клубы, которые мы проверили. Есть и другие корты: в городе и в отелях Белека.',
- 'Clubs, die wir geprüft haben. Weitere Plätze gibt es in der Stadt und in Hotels in Belek.',
- 'Clubes que hemos comprobado. Hay más pistas en la ciudad y en hoteles de Belek.',
- 'Des clubs que nous avons vérifiés. Il y a d’autres terrains en ville et dans les hôtels de Belek.',
- 'Клуби, які ми перевірили. Є й інші корти: у місті та в готелях Белека.',
- 'Kluby, które sprawdziliśmy. Są też inne korty: w mieście i w hotelach w Belek.'),
+cn=r('Where you can play in Antalya.','Antalya’da nerede oynanır.','Где можно поиграть в Анталье.','Wo man in Antalya spielen kann.','Dónde jugar en Antalya.','Où jouer à Antalya.','Де можна пограти в Анталії.','Gdzie można zagrać w Antalyi.'),
 ppp=r('Covered and outdoor courts in three places.','Üç noktada üstü kapalı ve açık kortlar.','Корты под крышей и открытые, в трёх местах.','Überdachte und offene Plätze an drei Orten.','Pistas techadas y al aire libre en tres sitios.','Terrains couverts et extérieurs à trois adresses.','Корти під дахом і відкриті, у трьох місцях.','Korty zadaszone i odkryte w trzech miejscach.'),
 # 11. Схема кортов вслух
 sca=r('3 courts under a roof, 1 open-air court','3 kort üstü kapalı, 1 kort açık havada','3 корта под крышей, 1 под открытым небом','3 überdachte Plätze, 1 Platz unter freiem Himmel','3 pistas techadas, 1 al aire libre','3 terrains couverts, 1 en plein air','3 корти під дахом, 1 просто неба','3 korty pod dachem, 1 na świeżym powietrzu'),

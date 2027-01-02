@@ -204,7 +204,7 @@ def chislo_mest():
     return len(drugie) + len(oteli)
 
 
-def otkrytki(lang, page='', stamps=None):
+def otkrytki(lang, page='', stamps=None, star=True):
     """Блок «Ещё корты по районам» для главной: details-открытки с маркой темы (марку берём со страницы — как в «Гидах»)."""
     v7, drugie, oteli = spisok(); vse = drugie + oteli; e = lambda s: escape(s, quote=False)
     out = f'<div class="kl2" id="kluby"><h3>{e(OTK_H[lang])}</h3>'
@@ -222,7 +222,9 @@ def otkrytki(lang, page='', stamps=None):
                 + (f'<p class="hn">{e(UI[lang]["hotnote"])}</p>' if all(r.get("pri_otele") for r in ks) else "") + f'<ul>{li}</ul></details>')
     js = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#kl-\"]');"
           "if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('details');if(d)d.open=true},true)</script>")   # метка карты открывает свою открытку
-    return out + f'<p class="sn">{e(UI[lang]["star"].rstrip("."))}</p></div>' + js   # как в макете — без точки
+    sn = UI[lang]["star"].rstrip(".")
+    if not star: sn = sn.lstrip("* ")   # на странице без звёздочки у V7 — без знака
+    return out + f'<p class="sn">{e(sn)}</p></div>' + js   # как в макете — без точки
 
 
 CSS2 = (".kl2{margin-top:26px}.kl2 h3{font-size:24px;margin:0 0 12px}.otk{background:#FFF6E3;margin:0 0 12px;box-shadow:0 6px 14px rgba(11,58,66,.16)}"
