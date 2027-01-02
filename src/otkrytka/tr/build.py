@@ -34,7 +34,7 @@ T.update(fee='Katılım ücreti racket.id’de',nxt='Her seviyeye açık sırada
  a_t1='Mavi kortta vuruşa hazırlanan bir kadın, arkadan',c_t1='sıra bizde',
  a_f1='Maçtan sonra kort kenarında masada oturan iki kadın',c_f1='maç bitti, sohbet bitmedi')
 # Hub 26.12 09:40: шесть переделок — общие тексты из tourist/ocenka.py
-for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq','sar_t','sar_d','sar_b','sar_m','w6','m4p'): T[_k]=ocenka.N[_k]['tr']
+for _k in ('ppl','ppe','kep','tf0','rv','disc','ppd','ppp','j_4','qh','qp','gm','ga','tf','mp','l1','pq','w4','w5','lq','sar_t','sar_d','sar_b','sar_m','w6','m4p','svb','svc'): T[_k]=ocenka.N[_k]['tr']
 T['more']='Bu haftanın tüm oyunları';T['ppp']='İki noktada üstü kapalı ve açık kortlar.'
 for _k,_c in ocenka.CODES.items(): T[_k]=ocenka.code1(T[_k],_c)
 if not any(g['free'] and 'BEGINNER' in g['title'].upper() for g in __import__('live').games()[0]): T['tf']=T['tf0']
@@ -150,7 +150,7 @@ R=dict(
  F_f2=im('f2','(max-width:600px) 170px,330px','','c_f2'),
  XT=XT,SPI=f'<svg viewBox="0 6 140 158" style="background:{sb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{si}</svg>',DEFS=DEFS.replace('href="img/','href="'+AP+'img/'),LOGO=logo,WI=WI,PM=PM,
  HERO=hero.eve()+hero.eve(True),MAPW=wide(T['h1s'],T['h1b']),MAPT=tall(T['h1s'],T['h1b']),TUR='<svg class="tur" viewBox="0 0 330 200" aria-hidden="true">'+hero.turunc(6,14,1,0)+'</svg>',
- EVE=EVE,PHR=str(PHR),MOR=MOR,MORE=f'{T["more"]} (+{HIDE})' if HIDE else '',NX=nx,NEAR=near,MIN=MIN,GRV=ocenka.GRV,MPL=T['mp'].replace('{mp}',f'<a href="{ocenka.MP}">Matchpoint</a>'),STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
+ EVE=EVE,PHR=str(PHR),MOR=MOR,MORE=f'{T["more"]} (+{HIDE})' if HIDE else '',NX=nx,NEAR=near,MIN=MIN,GRV=ocenka.GRV,MPU=ocenka.MP,MPL=T['mp'].replace('{mp}',f'<a href="{ocenka.MP}">Matchpoint</a>'),STAMPS=stl,ICL=ICL,ICP=ICP,CI=CI,COURT=ctop(),FIN=hero.fin(),
  LANGS=''.join(f'<a href="#top" lang="tr" aria-current="true">TR</a>' if l=='tr' else f'<a href="{live.rel("tr",l)}" lang="{l}" hreflang="{l}" aria-label="{LNT[l]}">{l.upper()}</a>' for l in LG),
  HEADX=live.head_extra('tr',T['title'],T['meta'],T['h1']),MAPS=live.MAPS,CONTACT=live.contact_line(),WAU=WA,
  ALT=''.join(f'<link rel="alternate" hreflang="{l}" href="{live.page_url(l)}">' for l in live.LG)+f'<link rel="alternate" hreflang="x-default" href="{live.page_url("en")}"><link rel="canonical" href="{live.page_url("tr")}">',

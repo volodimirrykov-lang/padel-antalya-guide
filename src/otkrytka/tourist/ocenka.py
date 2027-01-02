@@ -131,6 +131,16 @@ mp=r('You can see available times on {mp} without signing in; to book there, you
  'Les créneaux libres sont visibles dans l’appli {mp} sans connexion\xa0; pour y réserver, créez un compte.',
  'Вільні години видно в застосунку {mp} без входу; щоб забронювати там, створіть акаунт.',
  'Wolne godziny widać w aplikacji {mp} bez logowania; żeby tam zarezerwować, załóż konto.'),
+# кнопка «Свободные часы» контуром рядом с WhatsApp (Hub 11:38, слова CMO 02.01 11:43; ссылка проверена без входа на iPhone 13 в 14:4x)
+svb=r('See free times','Boş saatleri gör','Свободные часы','Freie Zeiten','Ver horas libres','Voir les créneaux libres','Вільні години','Wolne godziny'),
+svc=r('No login needed to look. To book there, you need to register',
+ 'Bakmak için üyelik gerekmez, oradan rezervasyon için kayıt gerekir. Site İngilizce',
+ 'Смотреть можно без входа, для брони там нужна регистрация. Сайт на английском',
+ 'Ansehen ohne Anmeldung, zum Buchen dort ist eine Registrierung nötig. Seite auf Englisch',
+ 'Puedes mirar sin iniciar sesión; para reservar allí hay que registrarse. Web en inglés',
+ 'Consultation sans connexion\xa0; pour réserver sur ce site, il faut s’inscrire. Site en anglais',
+ 'Дивитися можна без входу, для бронювання там потрібна реєстрація. Сайт англійською',
+ 'Sprawdzisz bez logowania, do rezerwacji na tej stronie potrzebna jest rejestracja. Strona po angielsku'),
 # цена урока: место есть, сумма — из clubs_data.pricing.lesson_60, как цена корта; суммы нет — честное «скажем в WhatsApp»
 # predvypusk 26.12 п.128: по реестру (_training_includes) корт, ракетки и мячи входят в цену урока
 lpx=r('A 60-minute lesson is {x} ₺, court, rackets and balls included.','60 dakikalık ders {x} ₺; kort, raket ve toplar dahil.','Урок 60 минут стоит {x} ₺, корт, ракетки и мячи входят.','Eine 60-Minuten-Stunde kostet {x} ₺, Platz, Schläger und Bälle inklusive.','Una clase de 60 minutos cuesta {x} ₺, con pista, palas y pelotas incluidas.','Un cours de 60 minutes coûte {x} ₺, terrain, raquettes et balles compris.','Урок 60 хвилин коштує {x} ₺, корт, ракетки й м’ячі входять.','Lekcja 60 minut kosztuje {x} ₺, kort, rakiety i piłki w cenie.'),
