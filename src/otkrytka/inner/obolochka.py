@@ -103,6 +103,7 @@ def scena_pered(korty=True):
 def _sv(o): return f'<svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{o}</svg>'
 def reklama(lang):
     """Полная строка о рекламе (для турецкого пока показывается английская, как на живом гиде)."""
+    return ''   # 02.01 Legal/Hub: строки на первом экране нет — «гид клуба V7 Padel · реклама» в шапке, полная — в подвале
     d = _shown_lang(lang)
     return f'<p class="dis v7-disclosure" role="note"{"" if d == lang else f" lang={d}"}>{esc(DISCLOSURE[d], quote=False)}</p>'
 def oblozhka(lang, slovo, stroka='', bilet='', scena=None, szadi='', h1=''):

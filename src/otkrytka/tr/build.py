@@ -159,7 +159,10 @@ R=dict(
 for i in range(7): R[f'W{i}']=WA+quote(T[f'w{i}'])
 R['W4']=WA+quote(T['w4'].replace('{t}',T['m60']))
 h=open('src.html',encoding='utf8').read()
+import kluby   # полный список клубов Антальи (владелец 02.01): en, ru, tr
+R['KLUBY']=kluby.blok('tr')
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)
+if R['KLUBY']: h=h.replace('</style>',kluby.CSS+'</style>',1)
 h=re.sub(r'\{\{(\w+)\}\}',lambda m:T[m[1]].replace(' ₺','&nbsp;₺'),h)
 h=re.sub(r'<a((?: class="[^"]*")?(?: style="[^"]*")?) data-g="([\w-]+)"',_g,h)
 h=re.sub(r'/\*[^*]*\*/\n?','',h)

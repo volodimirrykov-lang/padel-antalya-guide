@@ -139,7 +139,10 @@ R=dict(**PHS,XT=XT,GRV=ocenka.GRV,MIN=MIN,YL=YL,MPL=MPL,LQ=RU('lq'),PGS='{}',SLA
 for i in (0,1,2,3,5,6): R[f'W{i}']=WA+quote(RU(f'w{i}'))
 R['W4']=WA+quote(RU('w4').replace('{t}',RU('m60')))
 h=open('src.html',encoding='utf8').read()
+import kluby   # полный список клубов Антальи (владелец 02.01): en, ru, tr
+R['KLUBY']=kluby.blok(LANG)
 for k,v in R.items(): h=h.replace('{{'+k+'}}',v)
+if R['KLUBY']: h=h.replace('</style>',kluby.CSS+'</style>',1)
 h=re.sub(r'\{\{(\w+)\}\}',lambda m:RU(m[1]),h)
 h=re.sub(r'<a((?: class="[^"]*")?(?: style="[^"]*")?) data-g="([\w-]+)"',_g,h)
 assert 'data-g=' not in h and '{{' not in h
