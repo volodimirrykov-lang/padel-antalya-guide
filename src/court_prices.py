@@ -11,7 +11,7 @@ PHRASES = json.loads((Path(__file__).parent / "court_prices_2027.json").read_tex
 # длинные раньше: короткая турецкая фраза входит в длинную
 PHRASES.sort(key=lambda p: -len(p["old"]))
 # Слово «праздники» в ценах не пишем ни на одном языке (Delivery и hub-agents 29.12): тест test_no_holiday_word_anywhere.
-_SEP = {"en": ",", "tr": ".", "de": ".", "ru": " ", "uk": " ", "pl": " "}
+_SEP = {"en": ",", "tr": ".", "de": ".", "ru": " ", "uk": " ", "pl": " ", "es": ".", "fr": "\u202f"}
 
 
 def two_prices(pricing):

@@ -456,7 +456,7 @@ def render(code, path, native):
     return canonical
 
 
-TOPIC_LANGS = ["tr", "ru", "uk", "de", "pl"]  # de/pl добавлены 17.08: топ-2 и топ-4 туристов Антальи  # варианты помимо en; контент — ключи topic["tr"], topic["ru"], topic["uk"]
+TOPIC_LANGS = ["tr", "ru", "uk", "de", "pl", "es", "fr"]  # de/pl добавлены 17.08: топ-2 и топ-4 туристов Антальи  # варианты помимо en; контент — ключи topic["tr"], topic["ru"], topic["uk"]
 TOPIC_UI = {
     "en": {"back": "← Antalya padel guide", "back_url": "/", "see": 'See the full <a href="{home}">Antalya padel guide</a> for all clubs, prices and how to book.',
            "footer": "Padel Antalya Guide — maintained by the V7 Padel Antalya team · Facts last checked: {d}", "wa": "WhatsApp — book a court / ask a question"},
@@ -470,6 +470,10 @@ TOPIC_UI = {
            "footer": "Padel Antalya Guide — prowadzony przez zespół V7 Padel Antalya · Fakty sprawdzone: {d}", "wa": "WhatsApp — zarezerwuj kort / zadaj pytanie"},
     "uk": {"back": "← Гід із падела в Анталії", "back_url": "/uk/", "see": 'Усі клуби, ціни та бронювання — у <a href="{home}">гіді з падела в Анталії</a>.',
            "footer": "Padel Antalya Guide — веде команда V7 Padel Antalya · Факти перевірено: {d}", "wa": "WhatsApp — забронювати корт / поставити запитання"},
+    "es": {"back": "← Guía de pádel en Antalya", "back_url": "/es/", "see": 'Todos los clubes, precios y cómo reservar, en la <a href="{home}">guía de pádel en Antalya</a>.',
+           "footer": "Padel Antalya Guide — mantenida por el equipo de V7 Padel Antalya · Datos verificados: {d}", "wa": "WhatsApp — reservar pista / hacer una pregunta"},
+    "fr": {"back": "← Guide du padel à Antalya", "back_url": "/fr/", "see": 'Tous les clubs, les tarifs et la réservation\u00a0: voir le <a href="{home}">guide du padel à Antalya</a>.',
+           "footer": "Padel Antalya Guide — tenu par l'équipe de V7 Padel Antalya · Informations vérifiées le\u00a0: {d}", "wa": "WhatsApp — réserver un terrain / poser une question"},
 }
 
 def _fill_facts(text):
@@ -480,6 +484,9 @@ def _fill_facts(text):
     hours_open, _, hours_close = hours_range.partition("–")
     text = (text.replace("{phone}", v7.get("phone", "")).replace("{hours_range}", hours_range)
             .replace("{hours_open}", hours_open).replace("{hours_close}", hours_close))
+    # номер Lara Padel Club — тоже из clubs_data (es/fr, Security 31.12: только страницы из NEIGHBOR_PATHS)
+    if "{lara_phone}" in text:
+        text = text.replace("{lara_phone}", next(c for c in CLUBS if c["name"] == "Lara Padel Club")["phone"])
     # две или три цены корта (утро до 10:00 / будни до 17:00 / остальное время) — фразы из court_prices_2027.json, только когда
     # sync_registry принёс дневную цену и дату её начала; иначе остаётся фраза с одной ценой
     text = court_prices.apply(text, v7.get("pricing"))
@@ -525,6 +532,12 @@ PRICE_UI = {
     "uk": {"cap": "V7 Padel Анталія — ціни на корти (TL)", "dur": "Тривалість", "court": "За корт", "pp": "З людини (4 гравці)",
            "rows": ["60 хвилин", "90 хвилин", "2 години"],
            "note": "Корт бронюється цілком; ціна з людини — при грі вчотирьох. Ракетки та м'ячі можна взяти напрокат у клубі. Відсоткових знижок немає."},
+    "es": {"cap": "V7 Padel Antalya — precios de pista (TL)", "dur": "Duración", "court": "Por pista", "pp": "Por persona (4 jugadores)",
+           "rows": ["60 minutos", "90 minutos", "2 horas"],
+           "note": "La pista se reserva entera; el precio por persona es para cuatro jugadores. Las palas y las pelotas se alquilan en el club. Sin descuentos porcentuales."},
+    "fr": {"cap": "V7 Padel Antalya — tarifs des terrains (TL)", "dur": "Durée", "court": "Par terrain", "pp": "Par personne (4\u00a0joueurs)",
+           "rows": ["60 minutes", "90 minutes", "2 heures"],
+           "note": "Le terrain se réserve en entier\u00a0; le prix par personne s'entend pour quatre joueurs. Raquettes et balles se louent au club. Pas de remises en pourcentage."},
 }
 
 
@@ -545,6 +558,10 @@ PRICE_PERIODS = {
            "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja w dzień roboczy przekracza 17:00, cena jest liczona według godzin."),
     "uk": ("Будні до 17:00", "Будні з 17:00, вихідні", "з людини вчотирьох",
            "Ціни з KDV, діють з {d}. Якщо в будні бронювання переходить через 17:00, ціна рахується за часом."),
+    "es": ("Entre semana antes de las 17:00", "Entre semana desde las 17:00, fines de semana", "por persona, a cuatro",
+           "Precios con IVA incluido, válidos desde el {d}. Si una reserva entre semana pasa de las 17:00, el precio se calcula por franjas."),
+    "fr": ("En semaine avant 17\u00a0h", "En semaine à partir de 17\u00a0h, le week-end", "par personne, à quatre",
+           "Prix TVA comprise, valables à partir du {d}. Si une réservation en semaine dépasse 17\u00a0h, le prix est calculé par créneau."),
 }
 
 # три цены (с 01.01.2027, Демид 28.12): утро до 10:00 каждый день, будни 10:00–17:00, остальное время.
@@ -561,6 +578,10 @@ PRICE_PERIODS_THREE = {
            "Ceny zawierają VAT i obowiązują od {d}. Jeśli rezerwacja przekracza 10:00 lub w dni robocze 17:00, cena jest liczona według godzin."),
     "uk": ("До 10:00, щодня", "Будні 10:00–17:00", "Будні з 17:00, вихідні з 10:00",
            "Ціни з KDV, діють з {d}. Якщо бронювання переходить через 10:00 або в будні через 17:00, ціна рахується за часом."),
+    "es": ("Antes de las 10:00, todos los días", "Entre semana 10:00–17:00", "Entre semana desde las 17:00, fines de semana desde las 10:00",
+           "Precios con IVA incluido, válidos desde el {d}. Si una reserva pasa de las 10:00, o de las 17:00 entre semana, el precio se calcula por franjas."),
+    "fr": ("Avant 10\u00a0h, tous les jours", "En semaine 10\u00a0h–17\u00a0h", "En semaine à partir de 17\u00a0h, le week-end à partir de 10\u00a0h",
+           "Prix TVA comprise, valables à partir du {d}. Si une réservation dépasse 10\u00a0h, ou 17\u00a0h en semaine, le prix est calculé par créneau."),
 }
 
 

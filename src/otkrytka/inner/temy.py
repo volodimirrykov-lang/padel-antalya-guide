@@ -11,35 +11,36 @@ b = ob.live._gb                       # src/build.py: единственный �
 esc = b.esc; W = ob.W
 MAIN = next(c for c in b.CLUBS if c.get('primary'))
 PRICE = 'padel-court-prices-antalya'
+NBFR = "\u00a0"   # fr: пробел перед двоеточием, как в остальном тексте (Dev 31.12)
 LGS = ['en'] + b.TOPIC_LANGS
-_w = lambda s: dict(zip(('en', 'tr', 'ru', 'uk', 'de', 'pl'), s.split('|')))
-# slug: слово на открытке (en|tr|ru|uk|de|pl), сцена, оттенок неба, раздел шапки, вставки {номер вопроса: (рисунок по его теме, ключ готовой подписи новой главной)}
+_w = lambda s: dict(zip(('en', 'tr', 'ru', 'uk', 'de', 'pl', 'es', 'fr'), s.split('|')))
+# slug: слово на открытке (en|tr|ru|uk|de|pl|es|fr), сцена, оттенок неба, раздел шапки, вставки {номер вопроса: (рисунок по его теме, ключ готовой подписи новой главной)}
 TEMY = {
- 'best-padel-antalya': (_w('CLUBS|KULÜPLER|КЛУБЫ|КЛУБИ|CLUBS|KLUBY'), 'beach', 'day', 'c', {1: ('roof','rh'), 7: ('karta','x0')}),
- 'padel-antalya-tourists': (_w('VISITORS|MİSAFİRLER|ГОСТЯМ|ГОСТЯМ|GÄSTE|GOŚCIE'), 'beach', 'blue', 'g', {1: ('roof','rh'), 4: ('korzina','c_co')}),
- PRICE: (_w('PRICES|FİYATLAR|ЦЕНЫ|ЦІНИ|PREISE|CENY'), 'sails', 'gold', 'p', {1: ('quad','four'), 4: ('duo','opp')}),
- 'padel-lessons-antalya': (_w('LESSONS|DERSLER|УРОКИ|УРОКИ|TRAINING|LEKCJE'), 'lesson', 'mint', 'u', {1: ('korzina','c_co'), 4: ('kids','g4')}),
- 'padel-antalya-open-play': (_w('SOLO|PARTNERSİZ|БЕЗ ПАРЫ|БЕЗ ПАРИ|SOLO|SOLO'), 'solo', 'gold', 'g', {1: ('m0','m1'), 4: ('quad','c_four')}),
- 'padel-tournaments-antalya': (_w('TOURNAMENTS|TURNUVALAR|ТУРНИРЫ|ТУРНІРИ||'), 'cup', 'day', 't', {1: ('m0','m1'), 4: ('cup','c_win'), 7: ('karta','x0')}),
- 'padel-in-turkey': (_w('TÜRKİYE|TÜRKİYE|ТУРЦИЯ|ТУРЕЧЧИНА||'), 's11', 'mint', 'g', {1: ('s10','kon'), 4: ('beach','y2')}),
- 'padel-rules-how-to-play': (_w('RULES|KURALLAR|ПРАВИЛА|ПРАВИЛА||'), 'rules', 'day', 'g', {1: ('m0','m1'), 2: ('m2','m3'), 3: ('m1','m2')}),
- 'padel-vs-tennis': (_w('VS TENNIS|FARKLAR|РАЗНИЦА|РІЗНИЦЯ||'), 'tennis', 'mint', 'g', {1: ('m1','m2'), 4: ('quad','c_four')}),
- 'padel-court-booking-antalya': (_w('BOOKING|REZERVASYON|БРОНЬ|БРОНЮВАННЯ|BUCHEN|REZERWACJA'), 'roof', 'gold', 'g', {1: ('kalendar','j_p'), 4: ('roof','rh'), 5: ('chasy','hrs')}),
- 'indoor-padel-antalya': (_w('COVERED|ÇATI ALTI|ПОД КРЫШЕЙ|ПІД ДАХОМ||'), 'roof', 'blue', 'g', {1: ('s5','g5'), 4: ('beach','rh')}),
- 'kids-padel-antalya': (_w('KIDS|ÇOCUKLAR|ДЕТЯМ|ДІТЯМ||'), 'kids', 'blue', 'g', {1: ('s4','g4'), 4: ('korzina','c_co')}),
- 'what-is-padel': (_w('PADEL?|PADEL?|ПАДЕЛ?|ПАДЕЛ?||'), 'what', 'day', 'g', {1: ('m0','m1'), 4: ('s11','g11')}),
- 'padel-racket-ball-guide': (_w('RACKET|RAKET|РАКЕТКА|РАКЕТКА||'), 'racket', 'mint', 'g', {1: ('s3','g3'), 4: ('korzina','c_co')}),
- 'padel-lara-antalya': (_w('LARA|LARA|ЛАРА|ЛАРА||'), 's6', 'day', 'g', {1: ('karta','lara'), 4: ('moneta','x1')}),
- 'padel-belek': (_w('BELEK|BELEK|БЕЛЕК|БЕЛЕК||'), 's7', 'blue', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
- 'padel-kemer': (_w('KEMER|KEMER|КЕМЕР|КЕМЕР||'), 's8', 'mint', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
- 'padel-side': (_w('SIDE|SİDE|СИДЕ|СІДЕ||'), 's9', 'gold', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
- 'padel-sarisu-antalya': (_w('SARISU|SARISU|САРЫСУ|САРИСУ||'), 's10', 'gold', 'g', {1: ('beach','kon'), 4: ('moneta','x1'), 5: ('solo','x3')}),
- 'konyaalti-padel-kortlari': (_w('KONYAALTI|KONYAALTI|КОНЬЯАЛТЫ|КОНЬЯАЛТИ||'), 's10', 'day', 'g', {1: ('beach','kon'), 4: ('chasy','hrs'), 5: ('korzina','c_co')}),
- 'english-speaking-padel-coach-antalya': (_w('COACH|ANTRENÖR|ТРЕНЕР|ТРЕНЕР||'), 'lesson', 'gold', 'u', {1: ('korzina','c_co'), 2: ('m2','m3'), 3: ('racket','g3')}),
+ 'best-padel-antalya': (_w('CLUBS|KULÜPLER|КЛУБЫ|КЛУБИ|CLUBS|KLUBY|CLUBES|CLUBS'), 'beach', 'day', 'c', {1: ('roof','rh'), 7: ('karta','x0')}),
+ 'padel-antalya-tourists': (_w('VISITORS|MİSAFİRLER|ГОСТЯМ|ГОСТЯМ|GÄSTE|GOŚCIE|VISITANTES|VISITEURS'), 'beach', 'blue', 'g', {1: ('roof','rh'), 4: ('korzina','c_co')}),
+ PRICE: (_w('PRICES|FİYATLAR|ЦЕНЫ|ЦІНИ|PREISE|CENY|PRECIOS|TARIFS'), 'sails', 'gold', 'p', {1: ('quad','four'), 4: ('duo','opp')}),
+ 'padel-lessons-antalya': (_w('LESSONS|DERSLER|УРОКИ|УРОКИ|TRAINING|LEKCJE|CLASES|COURS'), 'lesson', 'mint', 'u', {1: ('korzina','c_co'), 4: ('kids','g4')}),
+ 'padel-antalya-open-play': (_w('SOLO|PARTNERSİZ|БЕЗ ПАРЫ|БЕЗ ПАРИ|SOLO|SOLO|SIN PAREJA|EN SOLO'), 'solo', 'gold', 'g', {1: ('m0','m1'), 4: ('quad','c_four')}),
+ 'padel-tournaments-antalya': (_w('TOURNAMENTS|TURNUVALAR|ТУРНИРЫ|ТУРНІРИ|||TORNEOS|TOURNOIS'), 'cup', 'day', 't', {1: ('m0','m1'), 4: ('cup','c_win'), 7: ('karta','x0')}),
+ 'padel-in-turkey': (_w('TÜRKİYE|TÜRKİYE|ТУРЦИЯ|ТУРЕЧЧИНА|||TURQUÍA|TURQUIE'), 's11', 'mint', 'g', {1: ('s10','kon'), 4: ('beach','y2')}),
+ 'padel-rules-how-to-play': (_w('RULES|KURALLAR|ПРАВИЛА|ПРАВИЛА|||REGLAS|RÈGLES'), 'rules', 'day', 'g', {1: ('m0','m1'), 2: ('m2','m3'), 3: ('m1','m2')}),
+ 'padel-vs-tennis': (_w('VS TENNIS|FARKLAR|РАЗНИЦА|РІЗНИЦЯ|||VS TENIS|VS TENNIS'), 'tennis', 'mint', 'g', {1: ('m1','m2'), 4: ('quad','c_four')}),
+ 'padel-court-booking-antalya': (_w('BOOKING|REZERVASYON|БРОНЬ|БРОНЮВАННЯ|BUCHEN|REZERWACJA|RESERVA|RÉSERVER'), 'roof', 'gold', 'g', {1: ('kalendar','j_p'), 4: ('roof','rh'), 5: ('chasy','hrs')}),
+ 'indoor-padel-antalya': (_w('COVERED|ÇATI ALTI|ПОД КРЫШЕЙ|ПІД ДАХОМ|||CUBIERTO|COUVERT'), 'roof', 'blue', 'g', {1: ('s5','g5'), 4: ('beach','rh')}),
+ 'kids-padel-antalya': (_w('KIDS|ÇOCUKLAR|ДЕТЯМ|ДІТЯМ|||NIÑOS|ENFANTS'), 'kids', 'blue', 'g', {1: ('s4','g4'), 4: ('korzina','c_co')}),
+ 'what-is-padel': (_w('PADEL?|PADEL?|ПАДЕЛ?|ПАДЕЛ?|||¿PÁDEL?|PADEL ?'), 'what', 'day', 'g', {1: ('m0','m1'), 4: ('s11','g11')}),
+ 'padel-racket-ball-guide': (_w('RACKET|RAKET|РАКЕТКА|РАКЕТКА|||PALA|RAQUETTE'), 'racket', 'mint', 'g', {1: ('s3','g3'), 4: ('korzina','c_co')}),
+ 'padel-lara-antalya': (_w('LARA|LARA|ЛАРА|ЛАРА|||LARA|LARA'), 's6', 'day', 'g', {1: ('karta','lara'), 4: ('moneta','x1')}),
+ 'padel-belek': (_w('BELEK|BELEK|БЕЛЕК|БЕЛЕК|||BELEK|BELEK'), 's7', 'blue', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
+ 'padel-kemer': (_w('KEMER|KEMER|КЕМЕР|КЕМЕР|||KEMER|KEMER'), 's8', 'mint', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
+ 'padel-side': (_w('SIDE|SİDE|СИДЕ|СІДЕ|||SIDE|SIDE'), 's9', 'gold', 'g', {1: ('beach','kon'), 4: ('moneta','x1')}),
+ 'padel-sarisu-antalya': (_w('SARISU|SARISU|САРЫСУ|САРИСУ|||SARISU|SARISU'), 's10', 'gold', 'g', {1: ('beach','kon'), 4: ('moneta','x1'), 5: ('solo','x3')}),
+ 'konyaalti-padel-kortlari': (_w('KONYAALTI|KONYAALTI|КОНЬЯАЛТЫ|КОНЬЯАЛТИ|||KONYAALTI|KONYAALTI'), 's10', 'day', 'g', {1: ('beach','kon'), 4: ('chasy','hrs'), 5: ('korzina','c_co')}),
+ 'english-speaking-padel-coach-antalya': (_w('COACH|ANTRENÖR|ТРЕНЕР|ТРЕНЕР|||ENTRENADOR|COACH'), 'lesson', 'gold', 'u', {1: ('korzina','c_co'), 2: ('m2','m3'), 3: ('racket','g3')}),
 }
 # в некоторых переводах вопросов больше или меньше, чем в английском
 INACHE = {('what-is-padel','tr'): {1: ('m0','m1'), 2: ('s1','g1'), 5: ('s11','g11')}}
-SHIRE = {('best-padel-antalya', l) for l in ('en','tr','ru','uk','pl','de')}   # вопрос 2: список клубов по районам, карточка во всю ширину
+SHIRE = {('best-padel-antalya', l) for l in ('en','tr','ru','uk','pl','de','es','fr')}   # вопрос 2: список клубов по районам, карточка во всю ширину
 FILL = ['var(--apr)', 'var(--tl)', '#F2A58A', '#F3C98B', '#BBDDE0', '#F6B26B', '#A9D3C2']
 FON = [('var(--paper)', 'paper'), ('var(--sky)', 'sky'), ('#F6DFB9', 'sand2')]
 CSS = (HERE/'temy.css').read_text(encoding='utf-8')
@@ -55,7 +56,7 @@ MARK = {'best-padel-antalya': (*ob.MARKI['vybor'][2:], 'x0'), PRICE: (*ob.MARKI[
         'padel-rules-how-to-play': _S(0,'g0'), 'padel-vs-tennis': _S(1,'g1'), 'what-is-padel': _S(2,'g2'), 'padel-racket-ball-guide': _S(3,'g3'), 'kids-padel-antalya': _S(4,'g4'),
         'indoor-padel-antalya': _S(5,'g5'), 'english-speaking-padel-coach-antalya': (ob.C['teal'], _rech, 'y0'), 'konyaalti-padel-kortlari': _S(10,'kon'), 'padel-sarisu-antalya': (ob.C['coral'], _sar, 'y3'),
         'padel-lara-antalya': _S(6,'lara'), 'padel-belek': _S(7,'belek'), 'padel-kemer': _S(8,'kemer'), 'padel-side': _S(9,'side'), 'padel-in-turkey': _S(11,'g11')}
-CHTENIE = dict(en='Breadcrumb', tr='Sayfa yolu', ru='Путь к странице', uk='Шлях до сторінки', de='Pfad', pl='Ścieżka')
+CHTENIE = dict(en='Breadcrumb', tr='Sayfa yolu', ru='Путь к странице', uk='Шлях до сторінки', de='Pfad', pl='Ścieżka', es='Ruta de la página', fr='Fil d’Ariane')
 
 def shirina(w): return max(len(w) + (len(re.findall('[ЮЖШЩФМ]', w)) if len(w) > 9 else 0), 4)   # длинное слово с широкими буквами мельчает раньше
 
@@ -102,7 +103,7 @@ def bilet(slug, lang, link):
         when = (b.PRICE_PERIODS_THREE[lang][0] if three else b.PRICE_PERIODS[lang][0]) if two else ''
         # владелец 28.12 (1016): у цены с человека всегда цена корта рядом
         a = (f'<i>{esc(ui["rows"][0])}</i><b>{pr[k + "_pp"]} TL</b><span>{esc(lab)}'
-             + f'<br>{esc(ui["court"])}: {pr[k]} TL' + (f'<br>{esc(when)}' if two else '') + '</span>')
+             + f'<br>{esc(ui["court"])}{NBFR if lang == "fr" else ""}: {pr[k]} TL' + (f'<br>{esc(when)}' if two else '') + '</span>')
     else:
         a = f'<i>V7 Padel Antalya</i><b>{esc(MAIN["hours"].replace(" daily", ""))}</b><span>{esc(MAIN["address"])}</span>'
     return f'<div class="tk"><div class="a">{a}</div><div class="b">{btn}</div></div>'

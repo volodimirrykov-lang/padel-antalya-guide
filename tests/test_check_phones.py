@@ -229,5 +229,19 @@ def test_neighbor_paths_exact_no_glob():
     sys.path.insert(0, str(SRC.parent))
     import check_phones
     extra = [p for p in check_phones.NEIGHBOR_PATHS if "lara" in p or "best-padel" in p]
-    assert len(extra) == 10 and all("*" not in p and "?" not in p for p in extra)
+    assert len(extra) == 14 and all("*" not in p and "?" not in p for p in extra)   # +4 es/fr (Security 31.12)
     assert "docs/kids-padel-antalya/index.html" not in check_phones.NEIGHBOR_PATHS
+    # пятая страница es — номер соседа не разрешён (Security 31.12)
+    assert "docs/es/padel-court-prices-antalya/index.html" not in check_phones.NEIGHBOR_PATHS
+    assert not [p for p in check_phones.NEIGHBOR_PATHS if p.startswith(("docs/es/", "docs/fr/")) and p.count("/") == 3
+                and not p.endswith(("padel-lara-antalya/index.html", "best-padel-antalya/index.html"))]
+
+
+def test_neighbor_on_fifth_es_page_fails(nrepo):
+    """Security 31.12: номер Lara на es/fr только на 4 страницах; на любой другой es — отказ."""
+    other = "docs/es/padel-court-prices-antalya/index.html"
+    write(nrepo, ".pd-gate.json", gate(["docs/kids/index.html", "docs/index.html", "src/clubs_data.json", other]))
+    write(nrepo, other, f"<p>{CLUB} {NB}</p>")
+    git(nrepo, "add", "-A")
+    r = strict(nrepo)
+    assert r.returncode == 1 and other in r.stderr
