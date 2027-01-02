@@ -19,19 +19,6 @@
   },
   {
    "zona": "Анталья",
-   "klub": "Antalya Padel Club",
-   "rayon": "Muratpaşa",
-   "adres": "Zümrütova, Yalı Cd. No:204, 07200 Muratpaşa/Antalya",
-   "karta": "https://maps.google.com/?cid=4270818176171397551",
-   "korty": 4,
-   "krysha": "открытые",
-   "chasy": "06:00–01:00",
-   "sayt": null,
-   "status": "подтверждено",
-   "pri_otele": false
-  },
-  {
-   "zona": "Анталья",
    "klub": "Padel Park Lara",
    "rayon": "Muratpaşa, Lara",
    "adres": "Denizim Park İçi, Ermenek, 2272. Sk. No:107, 07230 Muratpaşa/Antalya",
@@ -107,19 +94,6 @@
    "sayt": "https://www.letsstayhotels.com/en/lets-padel-2",
    "status": "есть расхождение или нет второго источника числа",
    "pri_otele": true
-  },
-  {
-   "zona": "Анталья",
-   "klub": "Lara Padel Club",
-   "rayon": "Muratpaşa, Lara",
-   "adres": "Güzeloluk, 1885. Sk. No:38, 07200 Muratpaşa/Antalya",
-   "karta": "https://maps.google.com/?cid=188702451278547923",
-   "korty": null,
-   "krysha": null,
-   "chasy": null,
-   "sayt": null,
-   "status": "есть расхождение или нет второго источника числа",
-   "pri_otele": false
   },
   {
    "zona": "Анталья",

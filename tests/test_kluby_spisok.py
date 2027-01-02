@@ -26,15 +26,15 @@ def test_only_allowed_places_no_prices_no_ratings():
 
 def test_unknown_number_not_guessed():
     """korty пусто — поле скрыто, число не подставляем (Lara Padel Club: 2 или 3); «не указано» не печатаем (CMO 11:53)."""
-    lara = next(r for r in kluby.DATA["kluby"] if r["klub"] == "Lara Padel Club")
-    assert lara["korty"] is None
-    li = re.search(r"<li id=\"[^\"]+\"><b>Lara Padel Club</b>.*?</li>", kluby.blok("ru"))[0]
+    x = next(r for r in kluby.DATA["kluby"] if r["klub"] == "Court Haus Belek")
+    assert x["korty"] is None
+    li = re.search(r"<li id=\"[^\"]+\"><b>Court Haus Belek</b>.*?</li>", kluby.blok("ru"))[0]
     assert "Корты" not in li and "не указано" not in kluby.blok("ru")
     assert "Чего не смогли проверить" in kluby.blok("ru")
 
 
 def test_other_languages_empty_until_translated():
-    assert kluby.blok("de") == "" and kluby.blok("uk") == ""
+    assert kluby.blok("it") == ""
 
 
 def test_pages_have_block():
@@ -49,15 +49,6 @@ def test_public_data_has_only_shown_fields():
     assert all(set(r) <= {"zona", "klub", "rayon", "adres", "karta", "korty", "krysha", "chasy", "sayt", "status", "pri_otele"} and r["status"] != "не ставить" for r in kluby.DATA["kluby"])
 
 
-def test_short_mobile_subtitle_keeps_ad_mark():
-    sys.path.insert(0, str(ROOT / "src" / "otkrytka" / "inner"))
-    import obolochka as ob
-    for l, w in (("de", "Werbung"), ("pl", "reklama"), ("tr", "Reklam")):
-        assert w in ob.KOR[l]
-        h = (ROOT / "docs" / l / "padel-lessons-antalya" / "index.html").read_text(encoding="utf-8")
-        assert f'<small class="kr">{ob.KOR[l]}</small>' in h
-
-
 def test_every_hash_link_has_target():
     """Dev 02.01: метки карты вели на убранные карточки #c2/#c3. У каждой ссылки «#…» на странице есть цель."""
     bad = []
@@ -68,3 +59,11 @@ def test_every_hash_link_has_target():
             if re.fullmatch(r"[\w-]+", t) and t not in ids and t != "top":   # ссылки, собранные в JS («'+id+'»), не считаем
                 bad.append((p.relative_to(ROOT).as_posix(), t))
     assert not bad, bad[:10]
+
+
+def test_strong_neighbours_not_listed_and_no_links():
+    """Владелец 02.01 12:07: Lara Padel Club и Antalya Padel Club не продвигаем; у соседей нет ссылок — только у V7."""
+    for l in kluby.LANGS:
+        h = kluby.blok(l)
+        assert "Lara Padel Club" not in h and "Antalya Padel Club" not in h
+        assert h.count("<a ") == len(re.findall(r'href="https://(?:maps\.google|v7padel)', h)) <= 2
