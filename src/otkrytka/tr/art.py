@@ -219,7 +219,7 @@ def mapart(m=False):
         mts=ridge([(-40,300),(40,176),(96,220),(168,120),(240,196),(318,150),(400,226),(470,196),(560,262),(640,300)],330,'#7FB9A8','#4F9C93',21,snow=C['cream'],snowy=168)+ridge([(-40,330),(30,268),(110,330),(190,282),(280,344),(360,318),(450,372)],400,'#35908A','#1D7472',22)
         bt=boat(420,560,.8)+boat(1160,590,.7,sail2=C['apr'])+boat(700,500,.42)
         pal=palm(610,362,92,10,.52,C['teal'],C['td'],C['brick'],3)+palm(655,372,70,-8,.42,C['teal'],C['td'],C['brick'],4)+palm(1290,456,86,-8,.5,C['teal'],C['td'],C['brick'],5)+palm(1330,462,64,8,.4,C['teal'],C['td'],C['brick'],6)+palm(960,424,70,8,.42,C['teal'],C['td'],C['brick'],7)
-        pins=[(470,358,'V7 Padel Antalya','Коньяалты',1),(1080,410,'Lara Padel Club','Муратпаша / Лара',0),(1230,300,'Padel Park','Лара, Дюзагач, Эфелер',0)]
+        pins=[(470,358,'V7 Padel Antalya','Коньяалты',1),(1230,300,'Padel Park','Лара, Дюзагач, Эфелер',0)]
         fs=27
     else:
         W,Hh=780,820
@@ -229,7 +229,7 @@ def mapart(m=False):
         mts=ridge([(-30,300),(30,196),(84,240),(150,140),(220,216),(290,180),(370,270),(430,330)],350,'#7FB9A8','#4F9C93',21,snow=C['cream'],snowy=188)+ridge([(-30,350),(40,296),(110,356),(180,318),(270,400)],420,'#35908A','#1D7472',22)
         bt=boat(330,740,.9)+boat(640,700,.7,sail2=C['apr'])
         pal=palm(300,488,110,8,.6,C['teal'],C['td'],C['brick'],3)+palm(700,526,110,-8,.6,C['teal'],C['td'],C['brick'],5)
-        pins=[(150,470,'V7 Padel Antalya','Коньяалты',1),(560,494,'Lara Padel Club','Муратпаша / Лара',0),(560,250,'Padel Park','Лара, Дюзагач, Эфелер',0)]
+        pins=[(150,470,'V7 Padel Antalya','Коньяалты',1),(560,494,'Padel Park','Лара, Дюзагач, Эфелер',0)]
         fs=31
     o=f'<rect width="{W}" height="{Hh}" fill="{C["sea"]}"/>'+waves(0,W,470,Hh,C['tl'],31,40,.7)+waves(0,W,470,Hh,C['td'],32,22,.4)
     o+=f'<path d="{land}" fill="{C["tl"]}" opacity=".55" transform="translate(0 24)"/><path d="{land}" fill="{C["cream"]}" transform="translate(0 9)"/><path d="{land}" fill="{C["sand"]}"/>'+stip(f'<path d="{land}" fill="FILL"/>','brick','dn',.28)
@@ -250,7 +250,7 @@ def mapart(m=False):
         c=C['coral'] if own else C['td'];w=(len(t)*.60+1.6)*fs;w2=(len(s2)*.52)*(fs-5)+fs*1.6;w=max(w,w2);h=fs*2.9;yy=y-46-h
         xx=max(12,min(W-12-w,x-w/2))
         o+=f'<g class="pin"><path d="M{x-13} {y-52}L{x} {y-10}L{x+13} {y-52}Z" fill="{c}"/><rect x="{xx:.0f}" y="{yy:.0f}" width="{w:.0f}" height="{h:.0f}" rx="10" fill="{c}"/><text x="{xx+w/2:.0f}" y="{yy+fs*1.32:.0f}" text-anchor="middle" font-family="Jost" font-weight="800" font-size="{fs}" fill="{C["ink"] if own else C["cream"]}">{t}</text><text x="{xx+w/2:.0f}" y="{yy+fs*2.32:.0f}" text-anchor="middle" font-family="Jost" font-weight="600" font-size="{fs-5}" fill="{C["ink"] if own else C["cream"]}">{s2}</text></g>'+ball(x,y,13,"#E5FF2B",C['td'],2)
-    return f'<svg viewBox="0 {-170 if m else 0} {W} {Hh+(170 if m else 0)}" role="img" aria-label="Схема побережья Антальи: V7 Padel Antalya в Коньяалты, Lara Padel Club и Padel Park в районе Лары">{o}</svg>'
+    return f'<svg viewBox="0 {-170 if m else 0} {W} {Hh+(170 if m else 0)}" role="img" aria-label="Схема побережья Антальи: V7 Padel Antalya в Коньяалты, Padel Park в районе Лары">{o}</svg>'
 def sail(k):
     """парусник цены; k = 1, 1.5, 2: высота паруса пропорциональна времени"""
     h=150*k+60;w=150+22*k;b=300-0

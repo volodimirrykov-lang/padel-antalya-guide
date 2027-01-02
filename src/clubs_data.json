@@ -2,7 +2,7 @@
  "_meta": {
   "purpose": "Source of truth для padelantalya.org. Меняешь факт ЗДЕСЬ → перегенерируешь все языковые страницы build.py. Клубы — только verified (WebSearch/registry V7).",
   "updated": "2026-10-10",
-  "verified_note": "V7 — из registry.json (Оля 29-30.05). Lara — WebSearch IG+Yandex 31.05. Mediterra — производитель, не клуб. Camp D — удалён 01.06 по решению Володимира. Padel Park — padelpark.tr + padelpark.tr/iletisim (CMO 10.10.2026: 3 локации, телефон, онлайн-бронь; число кортов на сайте не указано — не пишем)."
+  "verified_note": "V7 — из registry.json (Оля 29-30.05). Mediterra — производитель, не клуб. Camp D — удалён 01.06 по решению Володимира. Padel Park — сайт клуба (CMO 10.10.2026: 3 локации, телефон, онлайн-бронь; число кортов на сайте не указано — не пишем)."
  },
  "clubs": [
   {
@@ -126,28 +126,6 @@
    }
   },
   {
-   "name": "Lara Padel Club",
-   "primary": false,
-   "area": "Muratpaşa / Lara",
-   "type": "Outdoor",
-   "address": "Güzeloluk, 1885 Sk. No: 38, Muratpaşa, Antalya",
-   "courts": "2 outdoor padel + 1 pickleball",
-   "hours": "",
-   "phone": "+90 555 744 49 69",
-   "phone_verified": {
-    "date": "2026-12-25",
-    "source": "Google Places (карточка клуба)",
-    "by": "Hub 25.12 20:13 — номер верный, оставить; Security 20:19",
-    "number": "+90 555 744 49 69"
-   },
-   "booking": "BallBall app",
-   "instagram": "larapadel_club",
-   "website": "",
-   "price": "",
-   "lat": null,
-   "lng": null
-  },
-  {
    "name": "Padel Park",
    "primary": false,
    "area": "Lara · Efeler (Kepez/Konyaaltı)",
@@ -156,9 +134,9 @@
    "courts": "courts at 2 locations",
    "hours": "",
    "phone": "",
-   "booking": "online — booking.padelpark.tr",
+   "booking": "online",
    "instagram": "",
-   "website": "https://padelpark.tr",
+   "website": "",
    "price": "",
    "lat": null,
    "lng": null

@@ -19,11 +19,6 @@ TEXT = {
         "pl": "4 korty panoramiczne (3 zadaszone z otwartymi bokami — cień i ochrona przed deszczem, naturalny przewiew, to nie zamknięta klimatyzowana hala; 1 odkryty)",
         "es": "4 panorámicas (3 cubiertas con laterales abiertos — sombra y protección contra la lluvia, ventilación natural, no es un pabellón cerrado con aire acondicionado; 1 al aire libre)",
         "fr": "4 panoramiques (3 couverts, aux côtés ouverts — ombre et abri contre la pluie, aération naturelle, pas une salle fermée climatisée ; 1 en plein air)"},
-    "2 outdoor padel + 1 pickleball": {
-        "tr": "2 açık padel kortu + 1 pickleball kortu", "ru": "2 открытых падел-корта + 1 для пиклбола",
-        "uk": "2 відкриті падел-корти + 1 для піклболу", "de": "2 Padelplätze im Freien + 1 Pickleballplatz",
-        "pl": "2 odkryte korty do padla + 1 do pickleballa", "es": "2 pistas de pádel al aire libre + 1 de pickleball",
-        "fr": "2 terrains de padel en plein air + 1 de pickleball"},
     # Padel Park: Arena (Döşemealtı) в Google «закрыто навсегда» (Research 26.12) — две площадки; крытые корты Lara не пишем (обещание на январь)
     "courts at 2 locations": {
         "tr": "2 tesiste kortlar", "ru": "корты на 2 площадках",
@@ -45,14 +40,9 @@ TEXT = {
         "uk": "застосунок Matchpoint / WhatsApp", "de": "Matchpoint-App / WhatsApp",
         "pl": "aplikacja Matchpoint / WhatsApp", "es": "app Matchpoint / WhatsApp",
         "fr": "application Matchpoint / WhatsApp"},
-    "BallBall app": {
-        "tr": "BallBall uygulaması", "ru": "приложение BallBall", "uk": "застосунок BallBall",
-        "de": "BallBall-App", "pl": "aplikacja BallBall", "es": "app BallBall", "fr": "application BallBall"},
-    "online — booking.padelpark.tr": {
-        "tr": "online — booking.padelpark.tr", "ru": "онлайн — booking.padelpark.tr",
-        "uk": "онлайн — booking.padelpark.tr", "de": "online — booking.padelpark.tr",
-        "pl": "online — booking.padelpark.tr", "es": "en línea — booking.padelpark.tr",
-        "fr": "en ligne — booking.padelpark.tr"},
+    "online": {
+        "tr": "online", "ru": "онлайн", "uk": "онлайн", "de": "online", "pl": "online",
+        "es": "en línea", "fr": "en ligne"},
 }
 
 DAILY = {"en": "daily", "tr": "her gün", "ru": "ежедневно", "uk": "щодня", "de": "täglich",

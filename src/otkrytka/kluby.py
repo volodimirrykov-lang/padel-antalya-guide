@@ -220,7 +220,7 @@ def otkrytki(lang, page):
                 + f'<span class="ot"><b>{e(h[lang])}</b><small>{e(sub[lang])}</small></span><em>{_mest(len(ks), lang)}</em></summary><ul>{li}</ul></details>')
     js = ("<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#kl-\"]');"
           "if(!a)return;var t=document.getElementById(a.getAttribute('href').slice(1)),d=t&&t.closest('details');if(d)d.open=true},true)</script>")   # метка карты открывает свою открытку
-    return out + f'<p class="sn">{e(UI[lang]["star"])}</p></div>' + js
+    return out + f'<p class="sn">{e(UI[lang]["star"].rstrip("."))}</p></div>' + js   # как в макете — без точки
 
 
 CSS2 = (".kl2{margin-top:26px}.kl2 h3{font-size:24px;margin:0 0 12px}.otk{background:#FFF6E3;margin:0 0 12px;box-shadow:0 6px 14px rgba(11,58,66,.16)}"
