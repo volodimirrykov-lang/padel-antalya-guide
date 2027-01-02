@@ -660,9 +660,17 @@ _VOLATILE = re.compile(r"data:[\w.+/-]*(?:;[\w.+-]+=[^;,\s]*)*;base64,[A-Za-z0-9
                        r"|20\d\d-\d\d-\d\d(T[\d:.+Z-]*)?|\d\d\.\d\d\.20\d\d|\b\d\d\.\d\d\.?,? \d\d:\d\d\b|\b\d\d\.\d\d\.\d\d\b|_20\d\d-\d\d-\d\d")  # + штемпель внутренних «26.12.26» (Codex #126726)
 
 
+FP_VERSION = 2   # 02.01 (Hub 11:39, CMO): отпечаток — ТЕКСТ <main>, а не весь HTML. Меню языков, hreflang, подвал,
+                 # стили и ссылки меняются у всех страниц разом — от этого у всех 184 была одна дата, и Google ей не верит.
+
+
 def page_fingerprint(html):
     import hashlib
-    return hashlib.sha256(_VOLATILE.sub("", html).encode("utf-8")).hexdigest()[:16]
+    m = re.search(r"<main\b[^>]*>(.*)</main>", html, re.S)
+    body = m.group(1) if m else html
+    body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", body, flags=re.S)   # разметка, рисунки, штемпель
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
+    return hashlib.sha256(_VOLATILE.sub("", text).encode("utf-8")).hexdigest()[:16]
 
 
 def url_file(u):
@@ -681,11 +689,13 @@ def honest_lastmod(urls, today=None):
         f = url_file(u)
         fp = page_fingerprint(f.read_text(encoding="utf-8")) if f.exists() else ""
         old = store.get(u)
+        if old and len(old) < 3:   # запись старого отпечатка (весь HTML): дату сохраняем, отпечаток переводим на текст
+            old = store[u] = [fp, old[1], FP_VERSION]
         if old and old[0] == fp:
             out[u] = old[1]
         else:
             out[u] = today
-            store[u] = [fp, today]
+            store[u] = [fp, today, FP_VERSION]
     LASTMOD_FILE.write_text(json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return out
 
