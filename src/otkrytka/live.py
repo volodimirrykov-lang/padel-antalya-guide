@@ -106,21 +106,21 @@ def _rows(pr, s=""):
 
 def prices():
     """[(минуты, с человека, корт)] из clubs_data.pricing; нет цен — исключение, страницу не собираем.
-    При двух ценах (будни до 17:00 и остальное время) — дневная: она крупно, вечерняя строкой ниже (two_line)."""
+    Главная (крупная) цена на главных — вечер будней и выходные, пара владельца «600 с человека · 2 400 корт»
+    (02.01.2027: 550 без времени читалось как цена на любой час). Одна цена в данных — она."""
+    return _rows(_pricing())
+
+
+def prices_day():
+    """Дневная цена будней (до 17:00, при трёх ценах — 10:00–17:00) [(минуты, с человека, корт)]; одна цена — None."""
     pr = _pricing()
-    return _rows(pr, "_day") if court_prices.two_prices(pr) else _rows(pr)
+    return _rows(pr, "_day") if court_prices.two_prices(pr) else None
 
 
 def prices_early():
     """Цена до 10:00 каждый день [(минуты, с человека, корт)] (с 01.01.2027, Демид 28.12); нет утренней — None."""
     pr = _pricing()
     return _rows(pr, "_early") if court_prices.three_prices(pr) else None
-
-
-def prices_eve():
-    """Цена с 17:00 и в выходные [(минуты, с человека, корт)]; одна цена в данных — None."""
-    pr = _pricing()
-    return _rows(pr) if court_prices.two_prices(pr) else None
 
 
 # Подписи двух цен на главной: (крупная цена, строка ниже). Слова — как в таблице цен гида (build.PRICE_PERIODS)
@@ -160,35 +160,72 @@ VAT = {"en": "VAT included", "tr": "KDV dahil", "ru": "С KDV", "uk": "З KDV", 
        "es": "IVA incluido", "fr": "TVA comprise"}
 
 
-def two_line(lang):
-    """Строка под крупной ценой при двух ценах: обе цены с человека и корт; одна цена — пусто (страница как раньше).
-    data-q/data-c — те же метки, что у крупной цены: их обновляет общий JS при смене длительности."""
-    eve = prices_eve()
-    if not eve:
+# подпись крупной цены при трёх ценах (CMO 02.01 09:55): «с 17:00, в выходные» читалось как «все выходные 600»,
+# а до 10:00 в выходные — утренняя цена. При двух ценах утра нет — там PERIODS[lang][1].
+MAIN_THREE = {
+    "en": "Weekdays from 17:00, weekends from 10:00",
+    "tr": "Hafta içi 17:00'den, hafta sonu 10:00'dan itibaren",
+    "ru": "Будни с 17:00, выходные с 10:00",
+    "uk": "Будні з 17:00, вихідні з 10:00",
+    "de": "Mo–Fr ab 17:00 Uhr, am Wochenende ab 10:00 Uhr",
+    "pl": "Dni robocze od 17:00, weekendy od 10:00",
+    "es": "De lunes a viernes desde las 17:00, fines de semana desde las 10:00",
+    "fr": "En semaine à partir de 17\u00a0h, le week-end à partir de 10\u00a0h",
+}
+
+
+def main_label(lang):
+    """Подпись времени у крупной цены: три цены — MAIN_THREE, две — «с 17:00, в выходные»; одна цена — пусто."""
+    if not prices_day():
         return ""
-    (_, dp, dc), (_, ep, ec) = prices()[0], eve[0]
+    return MAIN_THREE[lang] if prices_early() else PERIODS[lang][1]
+
+
+def hero_pair(lang, after_stamp=True):
+    """Первый экран главной: к крупной цене с человека — корт и время; ниже мелко утро и день со своим временем.
+    Одна цена в данных — пусто (страница как раньше). Числа статичны: в первом экране длительность не меняется.
+    after_stamp: на 7 языках строка идёт за штампом цены (order:3, как у .pst); у турецкой штампа нет."""
+    day = prices_day()
+    if not day:
+        return ""
+    (_, mp, mc), (_, dp, dc), early = prices()[0], day[0], prices_early()
+    k = COURT_W[lang]
+    small = (f'{EARLY[lang]}: {early[0][1]}&nbsp;₺ ({k} {early[0][2]}&nbsp;₺) · ' if early else '')
+    small += f'{(PERIODS_THREE if early else PERIODS)[lang][0]}: {dp}&nbsp;₺ ({k} {dc}&nbsp;₺)'
+    return (f'<p class="pst2" style="{"order:3;" if after_stamp else ""}margin:8px 0 0;font-size:15px;line-height:1.3;font-weight:700">'
+            f'{main_label(lang)} · {k} {mc}&nbsp;₺<br><span style="font-weight:600;font-size:13px">{small}</span></p>')
+
+
+def two_line(lang):
+    """Строка под крупной ценой при двух ценах: каждая цена со своим временем, с человека и корт; одна цена — пусто.
+    Крупно — вечер (data-q/data-c, как у крупной цены); дневная — data-e/data-ec, утро — data-a/data-ac;
+    все метки обновляет общий JS при смене длительности."""
+    day = prices_day()
+    if not day:
+        return ""
+    (_, mp, mc), (_, dp, dc) = prices()[0], day[0]
     early = prices_early()
-    day, rest = (PERIODS_THREE if early else PERIODS)[lang]
+    dlab, rest = (PERIODS_THREE if early else PERIODS)[lang]
     k = COURT_W[lang]
     a = (f'{EARLY[lang]}: <b><span data-a>{early[0][1]}</span>&nbsp;₺</b> ({k} <span data-ac>{early[0][2]}</span>&nbsp;₺). '
          if early else '')
-    return (f'<p class="pr2" style="margin:0 0 14px">{a}{day}: <b><span data-q>{dp}</span>&nbsp;₺</b> ({k} <span data-c>{dc}</span>&nbsp;₺). '
-            f'{rest}: <b><span data-e>{ep}</span>&nbsp;₺</b> ({k} <span data-ec>{ec}</span>&nbsp;₺). {VAT[lang]}.</p>')
+    return (f'<p class="pr2" style="margin:0 0 14px">{a}{dlab}: <b><span data-e>{dp}</span>&nbsp;₺</b> ({k} <span data-ec>{dc}</span>&nbsp;₺). '
+            f'{rest}: <b><span data-q>{mp}</span>&nbsp;₺</b> ({k} <span data-c>{mc}</span>&nbsp;₺). {VAT[lang]}.</p>')
 
 
 def two_js(idx):
-    """Кусок JS: при смене длительности обновить вечернюю цену и корт; одна цена — пусто."""
+    """Кусок JS: при смене длительности обновить дневную цену и корт (data-e), утро (data-a); одна цена — пусто."""
     return ((f";$('[data-e]',e=>e.textContent=P[{idx}][3]);$('[data-ec]',e=>e.textContent=P[{idx}][4])"
-             if prices_eve() else "")
+             if prices_day() else "")
             + (f";$('[data-a]',e=>e.textContent=P[{idx}][5]);$('[data-ac]',e=>e.textContent=P[{idx}][6])"
                if prices_early() else ""))
 
 
 def pj_rows():
-    """Строки калькулятора: (минуты, с человека, корт, вечер с человека, вечер корт, утро с человека, утро корт);
-    нет второй или третьей цены — соответствующие None."""
-    eve, early = prices_eve(), prices_early()
-    return [(m, pp, c, *(eve[i][1:] if eve else (None, None)), *(early[i][1:] if early else (None, None)))
+    """Строки калькулятора: (минуты, с человека, корт, день с человека, день корт, утро с человека, утро корт);
+    первая пара — крупная цена (вечер при двух-трёх ценах); нет второй или третьей цены — соответствующие None."""
+    day, early = prices_day(), prices_early()
+    return [(m, pp, c, *(day[i][1:] if day else (None, None)), *(early[i][1:] if early else (None, None)))
             for i, (m, pp, c) in enumerate(prices())]
 
 
